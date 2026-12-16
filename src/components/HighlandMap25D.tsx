@@ -289,8 +289,10 @@ export const HighlandMap25D: React.FC<HighlandMap25DProps> = ({
 
                 const pinFill = done ? '#166534' : unlocked ? '#9A2E20' : '#292524';
                 const pinStroke = isSelected ? '#FDE68A' : done ? '#86EFAC' : '#D97706';
-                const labelText = loc.mapLabel || loc.name;
-                const tagWidth = Math.max(98, Math.round(labelText.length * 5.6 + 18));
+                const ethnicName = ETHNIC_GROUP_MAP[loc.primaryEthnicGroup]?.name || '';
+                const localityName = loc.mapLabel || loc.name;
+                const maxLen = Math.max(ethnicName.length, localityName.length);
+                const tagWidth = Math.max(104, Math.round(maxLen * 6.2 + 20));
 
                 return (
                   <g
@@ -306,47 +308,61 @@ export const HighlandMap25D: React.FC<HighlandMap25DProps> = ({
                     }}
                   >
                     {isSelected && (
-                      <circle r="19" fill={loc.highlightColor} fillOpacity="0.24" />
+                      <circle r="21" fill={loc.highlightColor} fillOpacity="0.26" />
                     )}
                     <circle
-                      r={isSelected ? 13 : 11}
+                      r={isSelected ? 14 : 12}
                       fill={pinFill}
                       stroke={pinStroke}
-                      strokeWidth={isSelected ? 2.2 : 1.4}
+                      strokeWidth={isSelected ? 2.4 : 1.4}
                     />
                     <text
                       x="0"
-                      y="3.5"
+                      y="4"
                       textAnchor="middle"
                       fill="#FBF9F5"
-                      fontSize="9.5"
+                      fontSize="10"
                       fontWeight="700"
                       fontFamily="ui-monospace, monospace"
                     >
                       0{loc.chapterNumber}
                     </text>
 
+                    {/* Ethnic Name on Top (Larger, Bold Gold) & Locality Name Below */}
                     <rect
                       x={-tagWidth / 2}
-                      y="15"
+                      y="17"
                       width={tagWidth}
-                      height="16"
-                      rx="4"
+                      height="30"
+                      rx="5"
                       fill="#12100E"
-                      fillOpacity="0.92"
+                      fillOpacity="0.94"
                       stroke={isSelected ? '#F59E0B' : '#3A3430'}
-                      strokeWidth="0.85"
+                      strokeWidth="1"
                     />
+                    {/* Ethnic Group Name (Top, Larger, Gold) */}
                     <text
                       x="0"
-                      y="25.5"
+                      y="28"
                       textAnchor="middle"
-                      fill={isSelected ? '#FDE68A' : '#E7E0D3'}
-                      fontSize="8.5"
-                      fontWeight={isSelected ? '700' : '600'}
+                      fill="#FDE68A"
+                      fontSize="10"
+                      fontWeight="700"
                       fontFamily="sans-serif"
                     >
-                      {labelText}
+                      {ethnicName}
+                    </text>
+                    {/* Locality Name (Bottom, Smaller, Light Gray) */}
+                    <text
+                      x="0"
+                      y="40"
+                      textAnchor="middle"
+                      fill="#D6CEBE"
+                      fontSize="8"
+                      fontWeight="500"
+                      fontFamily="sans-serif"
+                    >
+                      {localityName}
                     </text>
                   </g>
                 );

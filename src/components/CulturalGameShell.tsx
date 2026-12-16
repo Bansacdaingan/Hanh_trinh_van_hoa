@@ -696,7 +696,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                       </p>
 
                       <h1 className="font-serif text-2xl sm:text-4xl font-semibold text-[#FBF9F5] leading-tight [text-wrap:balance]">
-                        Hành Trình Khám Phá Văn Hóa Tây Quảng Ngãi
+                        Hành Trình Miền Di Sản Tây Quảng Ngãi
                       </h1>
 
                       <div className="flex flex-wrap items-center gap-3 pt-1">

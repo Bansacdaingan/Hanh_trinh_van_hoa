@@ -1,6 +1,6 @@
 {
-  "name": "Hành Trình Khám Phá Văn Hóa Tây Quảng Ngãi",
-  "description": "Trang thông tin văn hóa tương tác và trò chơi khám phá bản sắc 7 dân tộc thiểu số Tây Quảng Ngãi: Xơ Đăng, Ba Na, Giẻ Triêng, Brâu, Rơ Măm, Hrê và Gia Rai.",
+  "name": "Hành Trình Miền Di Sản Tây Quảng Ngãi",
+  "description": "Trang thông tin văn hóa tương tác và khám phá bản sắc 7 dân tộc thiểu số Tây Quảng Ngãi: Xơ Đăng, Ba Na, Giẻ Triêng, Brâu, Rơ Măm, Hrê và Gia Rai.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

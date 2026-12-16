@@ -258,7 +258,7 @@ export const EthnicFolkloreModal: React.FC<EthnicFolkloreModalProps> = ({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#44403C] hover:bg-[#292524] text-xs font-medium text-[#FBF9F5] cursor-pointer whitespace-nowrap min-h-[38px]"
           >
             <X className="w-4 h-4" />
-            <span className="hidden sm:inline">Quay lại trò chơi (Esc)</span>
+            <span className="hidden sm:inline">Quay lại (Esc)</span>
             <span className="sm:hidden">Đóng</span>
           </button>
         </div>

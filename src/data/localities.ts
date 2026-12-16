@@ -2,18 +2,18 @@ import type { LocalityData } from '../types/cultural';
 
 export const LOCALITIES: LocalityData[] = [
   {
-    "id": "dak-glei",
+    "id": "dak-pek",
     "chapterNumber": 1,
-    "name": "Đăk Glei – Đèo Lò Xo & Đỉnh Ngọc Linh Bắc",
-    "mapLabel": "Đăk Glei",
+    "name": "Đăk Pék – Đèo Lò Xo & Đỉnh Ngọc Linh Bắc",
+    "mapLabel": "Đăk Pék",
     "mapSubLabel": "Cửa ngõ Đèo Lò Xo",
     "recognizedSpecialty": {
-      "name": "Hồng đẳng sâm Đăk Glei",
+      "name": "Hồng đẳng sâm Đăk Pék",
       "badgeLabel": "Đặc sản núi cao",
       "iconType": "hong-dang-sam",
       "certificationNote": "Dược liệu quý dưới tán rừng già quanh dãy Ngọc Linh phía Bắc."
     },
-    "administrativeNote": "Vùng núi cao cực Bắc Tây Quảng Ngãi (thuộc khu vực Đăk Glei – Kon Tum cũ).",
+    "administrativeNote": "Vùng núi cao cực Bắc Tây Quảng Ngãi (thuộc khu vực Đăk Pék – Kon Tum cũ).",
     "subRegionLabel": "Đèo Lò Xo · Thượng nguồn sông Pô Kô",
     "elevationOrTerrain": "Địa hình núi cao 1.000–2.400 m, thung lũng hẹp Pô Kô",
     "ethnicGroups": [
@@ -33,10 +33,10 @@ export const LOCALITIES: LocalityData[] = [
       "Lễ hội Cha Kchah (Ăn than mới) rước lửa thiêng và vòng múa Xoang đoàn kết."
     ],
     "culturalStoryTitle": "Tiếng ống nứa Đinh Tút nơi thượng nguồn Pô Kô",
-    "culturalStory": "Trên triền núi Đăk Glei quanh năm mây phủ, người Giẻ Triêng và người Xơ Đăng cùng nhau dựng nên những mái nhà rông uốn khum như chiếc mai rùa. Mỗi mùa Cha Kchah về, ngọn lửa mới được thắp lên giữa sàn nhà rông, tiếng Đinh Tút ngân dài hòa cùng bước chân múa Xoang nối vòng bền chặt.",
+    "culturalStory": "Trên triền núi Đăk Pék quanh năm mây phủ, người Giẻ Triêng và người Xơ Đăng cùng nhau dựng nên những mái nhà rông uốn khum như chiếc mai rùa. Mỗi mùa Cha Kchah về, ngọn lửa mới được thắp lên giữa sàn nhà rông, tiếng Đinh Tút ngân dài hòa cùng bước chân múa Xoang nối vòng bền chặt.",
     "image": "/src/assets/images/bg_highland_dawn_1796909610506.jpg",
-    "imageCaption": "Núi rừng vùng cao Đăk Glei – cửa ngõ Đèo Lò Xo lúc bình minh.",
-    "sourceNote": "Tư liệu địa chí & văn hóa vùng Đăk Glei – Bắc Tây Nguyên."
+    "imageCaption": "Núi rừng vùng cao Đăk Pék – cửa ngõ Đèo Lò Xo lúc bình minh.",
+    "sourceNote": "Tư liệu địa chí & văn hóa vùng Đăk Pék – Bắc Tây Nguyên."
   },
   {
     "id": "bo-y-ngoc-hoi",
@@ -79,18 +79,18 @@ export const LOCALITIES: LocalityData[] = [
   {
     "id": "tu-mo-rong-dak-to",
     "chapterNumber": 3,
-    "name": "Tu Mơ Rông – Đăk Tô & Sườn Tây Ngọc Linh",
-    "mapLabel": "Tu Mơ Rông · Đăk Tô",
-    "mapSubLabel": "Thủ phủ Sâm Ngọc Linh",
+    "name": "Đăk Hà – Đăk Tô – Tu Mơ Rông & Sườn Tây Ngọc Linh",
+    "mapLabel": "Đăk Hà · Đăk Tô · Tu Mơ Rông",
+    "mapSubLabel": "Không gian văn hóa Xơ Đăng",
     "recognizedSpecialty": {
       "name": "Sâm Ngọc Linh & Cà phê xứ lạnh",
       "badgeLabel": "Quốc bảo Việt Nam",
       "iconType": "sam-ngoc-linh-caphe",
       "certificationNote": "Sâm Ngọc Linh sinh trưởng dưới tán rừng nguyên sinh độ cao trên 1.200 m."
     },
-    "administrativeNote": "Trung tâm dãy Ngọc Linh phía Tây – vùng cư trú cốt lõi của người Xơ Đăng.",
-    "subRegionLabel": "Sườn Tây Ngọc Linh · Thung lũng Đăk Tô",
-    "elevationOrTerrain": "Rừng nguyên sinh cao 1.100–2.598 m quanh đỉnh Ngọc Linh",
+    "administrativeNote": "Vùng liên kết Đăk Hà – Đăk Tô – Tu Mơ Rông – vùng cư trú cốt lõi của người Xơ Đăng.",
+    "subRegionLabel": "Sườn Tây Ngọc Linh · Thung lũng Đăk Hà – Đăk Tô",
+    "elevationOrTerrain": "Rừng nguyên sinh cao 1.100–2.598 m quanh đỉnh Ngọc Linh và thung lũng",
     "ethnicGroups": [
       "xo-dang"
     ],
@@ -100,17 +100,17 @@ export const LOCALITIES: LocalityData[] = [
     "labelY": 168,
     "mapColor": "#172A40",
     "highlightColor": "#2585D0",
-    "shortDescription": "Cái nôi văn hóa Xơ Đăng dưới chân đỉnh Ngọc Linh, nổi tiếng với đàn ống vỗ Klong Put, nghề rèn truyền thống Tơ-đrá và thổ cẩm sọc ngang đa sắc sóng sin hoa nhỏ.",
+    "shortDescription": "Cái nôi văn hóa Xơ Đăng từ Đăk Hà, Đăk Tô đến Tu Mơ Rông dưới chân đỉnh Ngọc Linh, nổi tiếng với đàn ống vỗ Klong Put, nghề rèn Tơ-đrá và thổ cẩm sọc ngang đa sắc sóng sin hoa nhỏ.",
     "culturalHighlights": [
       "Thổ cẩm Xơ Đăng phối màu xanh đậm, đỏ, xanh lá, xanh nước biển cùng đường cong hình sin hoa nhỏ.",
-      "Nhạc cụ Klong Put vỗ hơi bằng tay tạo âm trầm ấm của phụ nữ Xơ Đăng.",
+      "Nhạc cụ Klong Put vỗ hơi bằng tay tạo âm trầm ấm đặc trưng của phụ nữ Xơ Đăng vùng Đăk Hà – Tu Mơ Rông.",
       "Lễ cúng máng nước giữ rừng đầu nguồn gắn với vòng múa Xoang cầu nguồn nước mát."
     ],
-    "culturalStoryTitle": "Nhịp Klong Put dưới tán rừng Ngọc Linh",
-    "culturalStory": "Dưới tán rừng già Tu Mơ Rông nơi cây Sâm Ngọc Linh sinh trưởng, người Xơ Đăng gửi gắm lòng biết ơn rừng thiêng qua lễ cúng máng nước và tiếng vỗ Klong Put êm dịu. Đêm hội về, sắc áo xanh đậm sọc đa sắc rực lên bên bếp lửa cùng vòng múa Xoang rộn rã.",
+    "culturalStoryTitle": "Nhịp Klong Put từ Đăk Hà, Đăk Tô đến đại ngàn Tu Mơ Rông",
+    "culturalStory": "Dưới tán rừng già từ Đăk Hà, Đăk Tô ngược lên Tu Mơ Rông nơi cây Sâm Ngọc Linh sinh trưởng, người Xơ Đăng gửi gắm lòng biết ơn rừng thiêng qua lễ cúng máng nước và tiếng vỗ Klong Put êm dịu. Đêm hội về, sắc áo xanh đậm sọc đa sắc rực lên bên bếp lửa cùng vòng múa Xoang rộn rã.",
     "image": "/src/assets/images/hero_tay_quang_ngai_1796053462937.jpg",
-    "imageCaption": "Đại ngàn Ngọc Linh và không gian sinh hoạt văn hóa Xơ Đăng Tu Mơ Rông.",
-    "sourceNote": "Tư liệu văn hóa Xơ Đăng huyện Tu Mơ Rông và Đăk Tô."
+    "imageCaption": "Đại ngàn Ngọc Linh và không gian sinh hoạt văn hóa Xơ Đăng vùng Đăk Hà, Đăk Tô, Tu Mơ Rông.",
+    "sourceNote": "Tư liệu văn hóa Xơ Đăng khu vực Đăk Hà, Đăk Tô và Tu Mơ Rông."
   },
   {
     "id": "mang-den-kon-plong",
@@ -190,17 +190,17 @@ export const LOCALITIES: LocalityData[] = [
   {
     "id": "sa-thay-lang-le",
     "chapterNumber": 6,
-    "name": "Sa Thầy – Làng Le & Cộng đồng Rơ Măm",
-    "mapLabel": "Sa Thầy · Làng Le",
-    "mapSubLabel": "Quê hương người Rơ Măm",
+    "name": "Sa Thầy – Xã Mô Rai & Cộng đồng Rơ Măm",
+    "mapLabel": "Sa Thầy · Xã Mô Rai",
+    "mapSubLabel": "Cư trú của người Rơ Măm",
     "recognizedSpecialty": {
-      "name": "Mật ong rừng & Nếp thơm Làng Le",
+      "name": "Mật ong rừng & Nếp thơm Mô Rai",
       "badgeLabel": "Đặc sản Sa Thầy",
       "iconType": "mat-ong-nep",
-      "certificationNote": "Gạo nếp nương gắn liền với lễ hội Mở kho lúa truyền thống Làng Le."
+      "certificationNote": "Gạo nếp nương gắn liền với lễ hội Mở kho lúa truyền thống tại xã Mô Rai."
     },
-    "administrativeNote": "Vùng Tây Sa Thầy (xã Mô Rai – Làng Le), nơi cư trú của dân tộc Rơ Măm.",
-    "subRegionLabel": "Thung lũng Mô Rai · Làng Le",
+    "administrativeNote": "Vùng Tây Sa Thầy (xã Mô Rai), nơi cư trú tập trung của dân tộc Rơ Măm rất ít người.",
+    "subRegionLabel": "Thung lũng Mô Rai · Xã Mô Rai",
     "elevationOrTerrain": "Rừng khộp chuyển tiếp và thung lũng ven suối Tây Sa Thầy",
     "ethnicGroups": [
       "ro-mam",
@@ -212,17 +212,17 @@ export const LOCALITIES: LocalityData[] = [
     "labelY": 238,
     "mapColor": "#36322B",
     "highlightColor": "#E5DEC9",
-    "shortDescription": "Vùng đất thiêng Làng Le của cộng đồng Rơ Măm rất ít người, nổi bật với thổ cẩm màu trắng bông mộc viền đen đỏ, nhà sàn hai cầu thang và lễ hội Mở kho lúa.",
+    "shortDescription": "Vùng đất xã Mô Rai của cộng đồng dân tộc Rơ Măm rất ít người, nổi bật với thổ cẩm màu trắng bông mộc viền đen đỏ, nhà sàn hai cầu thang và lễ hội Mở kho lúa.",
     "culturalHighlights": [
-      "Thổ cẩm Rơ Măm sử dụng sắc trắng bông tự nhiên mộc mạc điểm viền đen – đỏ tinh tế.",
-      "Lễ Mở kho lúa (Pơ Rơ) tôn vinh hạt thóc mới và sự đùm bọc giữa các gia đình trong làng.",
-      "Điệu múa Xoang Làng Le nhịp khoan thai theo tiếng trống da trâu và dàn chiêng trầm."
+      "Thổ cẩm Rơ Măm tại xã Mô Rai sử dụng sắc trắng bông tự nhiên mộc mạc điểm viền đen – đỏ tinh tế.",
+      "Lễ Mở kho lúa (Pơ Rơ) tôn vinh hạt thóc mới và sự đùm bọc giữa các gia đình người Rơ Măm.",
+      "Điệu múa Xoang xã Mô Rai nhịp khoan thai theo tiếng trống da trâu và dàn chiêng trầm."
     ],
-    "culturalStoryTitle": "Sắc trắng bông mộc trong ngày Mở kho lúa Làng Le",
-    "culturalStory": "Ở Làng Le bình yên giữa rừng Mô Rai, mỗi mùa lúa chín bà con Rơ Măm lại mặc trang phục thổ cẩm màu trắng bông mộc thanh khiết. Khi tiếng trống da trâu gióng lên báo hiệu kho lúa mở cửa, vòng múa Xoang ấm tình cộng đồng lại xoay tròn không dứt.",
+    "culturalStoryTitle": "Sắc trắng bông mộc trong ngày Mở kho lúa tại xã Mô Rai",
+    "culturalStory": "Ở xã Mô Rai bình yên giữa đại ngàn Tây Sa Thầy, mỗi mùa lúa chín bà con Rơ Măm lại mặc trang phục thổ cẩm màu trắng bông mộc thanh khiết. Khi tiếng trống da trâu gióng lên báo hiệu kho lúa mở cửa, vòng múa Xoang ấm tình cộng đồng Rơ Măm lại xoay tròn không dứt.",
     "image": "/src/assets/images/harvest_festival_ritual_1796053465129.jpg",
-    "imageCaption": "Lễ hội Mở kho lúa và sinh hoạt cộng đồng tại Làng Le, Sa Thầy.",
-    "sourceNote": "Hồ sơ bảo tồn văn hóa dân tộc Rơ Măm tại Làng Le, Sa Thầy."
+    "imageCaption": "Lễ hội Mở kho lúa và sinh hoạt cộng đồng của người Rơ Măm tại xã Mô Rai, Sa Thầy.",
+    "sourceNote": "Hồ sơ bảo tồn văn hóa dân tộc Rơ Măm tại xã Mô Rai, Sa Thầy."
   },
   {
     "id": "sa-thay-jrai",
