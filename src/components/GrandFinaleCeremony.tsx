@@ -91,7 +91,7 @@ export const GrandFinaleCeremony: React.FC<GrandFinaleCeremonyProps> = ({
   onReplayAnimation,
   onOpenCampfireGame,
   onContinue,
-  continueLabel = 'Xem tổng kết hành trình 8 chương'
+  continueLabel = 'Xem tổng kết hành trình 7 chương'
 }) => {
   const [animCycle, setAnimCycle] = useState(0);
   const prefersReducedMotion = useReducedMotion();
@@ -114,7 +114,7 @@ export const GrandFinaleCeremony: React.FC<GrandFinaleCeremonyProps> = ({
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#F59E0B]">
               <Flame className="w-4 h-4 text-[#F59E0B]" />
-              8/8 Chương · 160 Câu Hỏi
+              7/7 Chương · Di sản Tây Quảng Ngãi
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#FBF9F5]">
               Người giữ lửa của Đại Ngàn
@@ -546,7 +546,7 @@ export const GrandFinaleCeremony: React.FC<GrandFinaleCeremonyProps> = ({
           <div className="flex items-center gap-2.5">
             <Sparkles className="w-4 h-4 text-[#F59E0B] shrink-0" />
             <p className="text-xs sm:text-sm font-medium text-[#D6CEBE]">
-              Chinh phục 8/8 miền di sản · Ngọn lửa đoàn kết 7 dân tộc
+              Chinh phục 7/7 miền di sản · Ngọn lửa đoàn kết 7 dân tộc
             </p>
           </div>
 

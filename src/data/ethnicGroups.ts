@@ -14,9 +14,9 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
     ],
     "languageFamily": "Nam Á (Môn – Khơ Me)",
     "primaryLocalities": [
-      "Tu Mơ Rông – Đăk Tô",
-      "Đăk Glei",
-      "Kon Plông"
+      "Xã Măng Ri – Xã Đăk Tô – Xã Đăk Hà",
+      "Xã Đăk Pek",
+      "Xã Măng Đen – Xã Kon Plông"
     ],
     "accentHex": "#2585D0",
     "secondaryHex": "#C82828",
@@ -30,7 +30,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
       "soundProfile": "xo-dang",
       "description": "Nhạc cụ ống nứa vỗ tay tạo cộng hưởng hơi ấm trầm của phụ nữ Xơ Đăng bên nương rẫy và bếp lửa nhà rông."
     },
-    "shortSummary": "Cộng đồng cư dân bản địa đông đảo vùng núi cao Ngọc Linh – Tu Mơ Rông – Đăk Tô, nổi tiếng với nghề rèn truyền thống, nhà rông và làn điệu Klong Put.",
+    "shortSummary": "Cộng đồng cư dân bản địa đông đảo vùng núi cao Ngọc Linh – Xã Măng Ri – Xã Đăk Tô – Xã Đăk Hà, nổi tiếng với nghề rèn truyền thống, nhà rông và làn điệu Klong Put.",
     "heroImage": "/src/assets/images/hero_tay_quang_ngai_1796053462937.jpg",
     "heroImageCaption": "Không gian núi rừng Ngọc Linh và mái nhà rông truyền thống vùng cư trú Xơ Đăng.",
     "sections": {
@@ -152,8 +152,8 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
     ],
     "languageFamily": "Nam Á (Môn – Khơ Me)",
     "primaryLocalities": [
-      "Kon Tum – Đăk Bla",
-      "Măng Đen – Kon Plông"
+      "Phường Kon Tum – Xã Đăk Rve",
+      "Xã Măng Đen – Xã Kon Plông"
     ],
     "accentHex": "#B45309",
     "secondaryHex": "#1E3A2F",
@@ -284,22 +284,22 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
     ],
     "languageFamily": "Nam Á (Môn – Khơ Me)",
     "primaryLocalities": [
-      "Đăk Glei",
-      "Ngọc Hồi"
+      "Xã Đăk Pek",
+      "Xã Bờ Y – Xã Ngọc Hồi"
     ],
     "accentHex": "#9A6324",
     "secondaryHex": "#27272A",
     "patternMotif": "turtle-chevron",
     "patternName": "Sọc ngang & Hoa văn mai rùa hình thoi",
-    "patternMeaning": "Hình thoi mai rùa và các sọc ngang đa sắc biểu trưng cho sự bền bỉ, vững chãi giữa dãy núi cao Đăk Glei.",
+    "patternMeaning": "Hình thoi mai rùa và các sọc ngang đa sắc biểu trưng cho sự bền bỉ, vững chãi giữa dãy núi cao Xã Đăk Pek.",
     "architectureType": "nha-rong-gie-trieng",
     "architectureLabel": "Nhà rông Giẻ Triêng mái vòm khum hình mai rùa",
     "signatureInstrument": {
       "name": "Nhạc cụ Đinh Tút (Ống nứa thổi)",
       "soundProfile": "gie-trieng",
-      "description": "Dàn ống nứa thổi tập thể từ 6–8 người tạo nên hợp âm vang vọng núi rừng trong những ngày hội Đăk Glei."
+      "description": "Dàn ống nứa thổi tập thể từ 6–8 người tạo nên hợp âm vang vọng núi rừng trong những ngày hội Xã Đăk Pek."
     },
-    "shortSummary": "Cư dân vùng biên giới phía Bắc Đăk Glei – Đèo Lò Xo với nhà rông mái khum hình mai rùa, dàn nhạc ống thổi Đinh Tút và lễ hội Cha Kchah.",
+    "shortSummary": "Cư dân vùng biên giới phía Bắc Xã Đăk Pek – Đèo Lò Xo với nhà rông mái khum hình mai rùa, dàn nhạc ống thổi Đinh Tút và lễ hội Cha Kchah.",
     "heroImage": "/src/assets/images/rattan_basketry_craft_1796053465357.jpg",
     "heroImageCaption": "Nghề đan lát mây tre và chế tác nhạc cụ Đinh Tút của đồng bào Giẻ Triêng.",
     "sections": {
@@ -407,7 +407,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
     ],
     "languageFamily": "Nam Á (Môn – Khơ Me)",
     "primaryLocalities": [
-      "Bờ Y – Ngọc Hồi"
+      "Xã Bờ Y – Xã Ngọc Hồi"
     ],
     "accentHex": "#DC2626",
     "secondaryHex": "#141210",
@@ -421,9 +421,9 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
       "soundProfile": "brau",
       "description": "Chỉ gồm hai chiếc chiêng đồng cổ nhưng tạo được âm bồi sâu thẳm như tiếng sấm và tiếng gió đại ngàn."
     },
-    "shortSummary": "Một trong những dân tộc ít người nhất Việt Nam sinh sống tập trung tại làng Đăk Mế (Bờ Y – Ngọc Hồi), lưu giữ báu vật Chiêng Tha và đàn K’long.",
-    "heroImage": "/src/assets/images/gong_cultural_space_1796053463883.jpg",
-    "heroImageCaption": "Cộng đồng Brâu làng Đăk Mế gìn giữ báu vật Chiêng Tha tại ngã ba Đông Dương.",
+    "shortSummary": "Một trong những dân tộc ít người nhất Việt Nam sinh sống tập trung tại làng Đăk Mế (Xã Bờ Y – Xã Ngọc Hồi), lưu giữ báu vật Chiêng Tha và đàn K’long.",
+    "heroImage": "/src/assets/images/brocade_weaving_heritage_1796053462692.jpg",
+    "heroImageCaption": "Sắc phục thổ cẩm Brâu và hoa văn truyền thống tại làng Đăk Mế (Xã Bờ Y – Xã Ngọc Hồi).",
     "sections": {
       "costumeAndBrocade": {
         "title": "Thổ cẩm Brâu (Đen phối đỏ & Sóng nước)",
@@ -532,7 +532,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
     ],
     "languageFamily": "Nam Á (Môn – Khơ Me)",
     "primaryLocalities": [
-      "Sa Thầy – Làng Le"
+      "Xã Sa Thầy – Xã Mô Rai"
     ],
     "accentHex": "#E5DEC9",
     "secondaryHex": "#1C1917",
@@ -657,7 +657,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
     ],
     "languageFamily": "Nam Á (Môn – Khơ Me)",
     "primaryLocalities": [
-      "Măng Đen – Kon Plông",
+      "Xã Măng Đen – Xã Kon Plông",
       "Đông Tây Quảng Ngãi"
     ],
     "accentHex": "#991B1B",
@@ -783,8 +783,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
     ],
     "languageFamily": "Nam Đảo (Malayo – Polynesian)",
     "primaryLocalities": [
-      "Sa Thầy – Gia Rai",
-      "Ia Tơi – Ia H’Drai"
+      "Xã Ia Tơi – Xã Sa Thầy"
     ],
     "accentHex": "#EA580C",
     "secondaryHex": "#1E293B",

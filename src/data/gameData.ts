@@ -346,27 +346,27 @@ export const ACHIEVEMENTS: Achievement[] = [
     "id": "first-step",
     "title": "Bước Chân Đầu Đại Ngàn",
     "description": "Hoàn thành trọn vẹn chương địa phương đầu tiên trên bản đồ Tây Quảng Ngãi.",
-    "conditionLabel": "Hoàn thành tối thiểu 1/8 chương",
+    "conditionLabel": "Hoàn thành tối thiểu 1/7 chương",
     "accentHex": "#86EFAC"
   },
   {
     "id": "gong-keeper",
     "title": "Người Giữ Nhịp Chiêng Biên Cương",
-    "description": "Chinh phục cả Đăk Glei (Đinh Tút) và Bờ Y – Ngọc Hồi (báu vật Chiêng Tha người Brâu).",
+    "description": "Chinh phục cả Xã Đăk Pek (Đinh Tút) và Xã Bờ Y – Xã Ngọc Hồi (báu vật Chiêng Tha người Brâu).",
     "conditionLabel": "Hoàn thành Chương 1 & Chương 2",
     "accentHex": "#DC2626"
   },
   {
     "id": "highland-architect",
     "title": "Nghệ Nhân Mái Rông Đại Ngàn",
-    "description": "Khám phá trọn vẹn miền Ngọc Linh Xơ Đăng (Tu Mơ Rông) và mái nhà rông Ba Na bên sông Đăk Bla.",
+    "description": "Khám phá trọn vẹn miền núi Ngọc Linh Xơ Đăng (Xã Măng Ri – Xã Đăk Tô – Xã Đăk Hà) và mái nhà rông Ba Na bên sông Đăk Bla.",
     "conditionLabel": "Hoàn thành Chương 3 & Chương 5",
     "accentHex": "#F59E0B"
   },
   {
     "id": "lang-teng-weaver",
     "title": "Sứ Giả Mắt Chim Làng Teng",
-    "description": "Hoàn thành hành trình cao nguyên Măng Đen – Kon Plông gắn với thổ cẩm Hrê Làng Teng.",
+    "description": "Hoàn thành hành trình cao nguyên Xã Măng Đen – Xã Kon Plông gắn với thổ cẩm Hrê Làng Teng.",
     "conditionLabel": "Hoàn thành Chương 4",
     "accentHex": "#991B1B"
   },
@@ -380,8 +380,8 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     "id": "master-explorer",
     "title": "Người giữ lửa của Đại Ngàn",
-    "description": "Chinh phục toàn bộ 8/8 chương (160 câu hỏi), mở khóa màn Vinh danh 7 chim thổ cẩm và Múa Xoang đống lửa 2D.",
-    "conditionLabel": "Hoàn thành trọn vẹn 8/8 chương",
+    "description": "Chinh phục toàn bộ 7/7 chương, mở khóa màn Vinh danh 7 chim thổ cẩm và Múa Xoang đống lửa 2D.",
+    "conditionLabel": "Hoàn thành trọn vẹn 7/7 chương",
     "accentHex": "#FDE68A"
   }
 ];

@@ -103,7 +103,7 @@ export const HighlandMap25D: React.FC<HighlandMap25DProps> = ({
               viewBox="0 0 480 470"
               className="w-full h-auto block drop-shadow-[0_24px_26px_rgba(0,0,0,0.75)]"
               role="img"
-              aria-label="Bản đồ tương tác 8 miền di sản văn hóa Tây Quảng Ngãi"
+              aria-label="Bản đồ tương tác 7 miền di sản văn hóa Tây Quảng Ngãi"
             >
               <defs>
                 <radialGradient id="map25d-glow" cx="52%" cy="46%" r="55%">
@@ -241,7 +241,7 @@ export const HighlandMap25D: React.FC<HighlandMap25DProps> = ({
               </g>
 
               <g pointerEvents="none">
-                <g transform="translate(338, 86)">
+                <g transform="translate(195, 42)">
                   <polygon points="0,-13 11,6 -11,6" fill="#292524" stroke="#FDE68A" strokeWidth="1.2" />
                   <polygon points="0,-13 5,-4 -5,-4" fill="#FDE68A" />
                   <rect
@@ -269,8 +269,8 @@ export const HighlandMap25D: React.FC<HighlandMap25DProps> = ({
                   </text>
                 </g>
                 <text
-                  x="194"
-                  y="24"
+                  x="98"
+                  y="74"
                   textAnchor="middle"
                   fill="#D6CEBE"
                   fontSize="8.5"
@@ -291,8 +291,8 @@ export const HighlandMap25D: React.FC<HighlandMap25DProps> = ({
                 const pinStroke = isSelected ? '#FDE68A' : done ? '#86EFAC' : '#D97706';
                 const ethnicName = ETHNIC_GROUP_MAP[loc.primaryEthnicGroup]?.name || '';
                 const localityName = loc.mapLabel || loc.name;
-                const maxLen = Math.max(ethnicName.length, localityName.length);
-                const tagWidth = Math.max(104, Math.round(maxLen * 6.2 + 20));
+                const maxLen = Math.max(ethnicName.length * 1.3, localityName.length);
+                const tagWidth = Math.max(92, Math.round(maxLen * 5.2 + 18));
 
                 return (
                   <g
@@ -331,35 +331,35 @@ export const HighlandMap25D: React.FC<HighlandMap25DProps> = ({
                     {/* Ethnic Name on Top (Larger, Bold Gold) & Locality Name Below */}
                     <rect
                       x={-tagWidth / 2}
-                      y="17"
+                      y="16"
                       width={tagWidth}
-                      height="30"
-                      rx="5"
+                      height="31"
+                      rx="6"
                       fill="#12100E"
-                      fillOpacity="0.94"
+                      fillOpacity="0.96"
                       stroke={isSelected ? '#F59E0B' : '#3A3430'}
-                      strokeWidth="1"
+                      strokeWidth={isSelected ? 1.6 : 1}
                     />
                     {/* Ethnic Group Name (Top, Larger, Gold) */}
                     <text
                       x="0"
-                      y="28"
+                      y="27.5"
                       textAnchor="middle"
                       fill="#FDE68A"
-                      fontSize="10"
+                      fontSize="10.5"
                       fontWeight="700"
                       fontFamily="sans-serif"
                     >
                       {ethnicName}
                     </text>
-                    {/* Locality Name (Bottom, Smaller, Light Gray) */}
+                    {/* Locality Name (Bottom, Smaller, Cream-White) */}
                     <text
                       x="0"
                       y="40"
                       textAnchor="middle"
-                      fill="#D6CEBE"
-                      fontSize="8"
-                      fontWeight="500"
+                      fill="#E7E0D3"
+                      fontSize="7.8"
+                      fontWeight="600"
                       fontFamily="sans-serif"
                     >
                       {localityName}

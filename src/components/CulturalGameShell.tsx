@@ -696,7 +696,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                       </p>
 
                       <h1 className="font-serif text-2xl sm:text-4xl font-semibold text-[#FBF9F5] leading-tight [text-wrap:balance]">
-                        Hành Trình Miền Di Sản Tây Quảng Ngãi
+                        Hành Trình Về Miền Di Sản Tây Quảng Ngãi
                       </h1>
 
                       <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -746,7 +746,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="font-mono text-xs text-[#F59E0B] uppercase tracking-wider">
-                      Bản đồ Khám phá · 8 Chương
+                      Bản đồ Khám phá · 7 Chương
                     </p>
                     <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#FBF9F5]">
                       Chọn miền di sản ({progress.completedLocalityIds.length}/{LOCALITIES.length})
@@ -776,7 +776,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                       }`}
                     >
                       <LayoutGrid className="w-3.5 h-3.5" />
-                      8 thẻ
+                      7 thẻ
                     </button>
                   </div>
                 </div>
@@ -1568,7 +1568,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                 {progress.completedLocalityIds.length >= LOCALITIES.length && (
                   <div className="p-4 rounded-lg border border-[#D97706]/40 bg-[#1C1917] flex flex-wrap items-center justify-between gap-3">
                     <span className="text-xs font-semibold text-[#F59E0B]">
-                      Người giữ lửa của Đại Ngàn · 8/8 chương
+                      Người giữ lửa của Đại Ngàn · 7/7 chương
                     </span>
                     <div className="flex flex-wrap items-center gap-2">
                       <button

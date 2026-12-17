@@ -395,7 +395,7 @@ export default function App() {
                     {allChaptersCompleted && (
                       <div className="p-4 rounded-xl border border-[#D97706]/50 bg-[#24201E] flex flex-wrap items-center justify-between gap-3">
                         <p className="font-serif text-base font-semibold text-[#FDE68A]">
-                          Người giữ lửa của Đại Ngàn · Hoàn tất 8/8 chương
+                          Người giữ lửa của Đại Ngàn · Hoàn tất 7/7 chương
                         </p>
                         <div className="flex flex-wrap items-center gap-2">
                           <button

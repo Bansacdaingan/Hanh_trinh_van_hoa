@@ -1316,7 +1316,7 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     "difficultyTier": "hieu-biet",
     "type": "music",
     "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Khi kết thúc hành trình 8 chương và bước vào trò chơi Múa Xoang quanh đống lửa, yếu tố nào giúp vòng múa Xoang giữ được sức sống mãnh liệt suốt bao thế kỷ?",
+    "prompt": "Khi kết thúc hành trình 7 chương và bước vào trò chơi Múa Xoang quanh đống lửa, yếu tố nào giúp vòng múa Xoang giữ được sức sống mãnh liệt suốt bao thế kỷ?",
     "options": [
       "Tính cộng đồng mở, dễ học, ai cũng có thể nắm tay hòa nhịp và gửi gắm niềm vui sống vào từng bước chân",
       "Chỉ những nghệ sĩ chuyên nghiệp học 10 năm mới được phép bước chân vào vòng",
@@ -1476,7 +1476,7 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
       "Chỉ mới xuất hiện sau khi xây dựng đường bê tông"
     ],
     "correctIndex": 0,
-    "explanation": "Hệ thống sông Pô Kô, Đăk Bla và Sê San là mạch nguồn sinh thái – văn hóa nuôi dưỡng các buôn làng dọc theo toàn bộ bản đồ địa hình 8 chương.",
+    "explanation": "Hệ thống sông Pô Kô, Đăk Bla và Sê San là mạch nguồn sinh thái – văn hóa nuôi dưỡng các buôn làng dọc theo toàn bộ bản đồ địa hình 7 chương.",
     "sourceCitation": "Địa lý nhân văn lưu vực sông Sê San",
     "provenance": "Tư liệu lịch sử",
     "points": 220
@@ -1544,7 +1544,7 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     "difficultyTier": "bac-thay",
     "type": "craft",
     "typeLabel": "Kinh tế di sản bền vững",
-    "prompt": "Hướng kết hợp nào giúp 8 vùng di sản từ Đăk Glei đến Ia Tơi – Ia H’Drai phát huy bền vững giá trị văn hóa trong kỷ nguyên số?",
+    "prompt": "Hướng kết hợp nào giúp các vùng di sản từ Xã Đăk Pek đến Xã Ia Tơi – Xã Sa Thầy phát huy bền vững giá trị văn hóa trong kỷ nguyên số?",
     "options": [
       "Gắn bảo tồn nghề dệt thổ cẩm – nhạc cụ – lễ hội với sản vật địa phương (Sâm Ngọc Linh, Hồng đẳng sâm, gạo dược liệu...) và giáo dục số tương tác",
       "Đóng cửa cách ly hoàn toàn mọi hoạt động giao lưu văn hóa",
@@ -1563,7 +1563,7 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     "difficultyTier": "bac-thay",
     "type": "music",
     "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Tổng kết suốt 8 chương di sản, vì sao hình tượng “7 sắc thổ cẩm nắm tay nhau trong vòng múa Xoang quanh đống lửa” lại trở thành biểu tượng kết màn cao đẹp nhất của hành trình?",
+    "prompt": "Tổng kết suốt 7 chương di sản, vì sao hình tượng “7 sắc thổ cẩm nắm tay nhau trong vòng múa Xoang quanh đống lửa” lại trở thành biểu tượng kết màn cao đẹp nhất của hành trình?",
     "options": [
       "Vì nó hội tụ đủ bản sắc riêng của 7 dân tộc (qua hoa văn trang phục), linh hồn âm nhạc (cồng chiêng – tre nứa) và tinh thần đại đoàn kết bình đẳng của đại ngàn",
       "Vì chỉ là hiệu ứng trang trí ngẫu nhiên không mang thông điệp văn hóa nào",

@@ -63,7 +63,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
   "xo-dang": {
     "ethnicId": "xo-dang",
     "archiveCode": "HS-XD-01",
-    "regionLabel": "Tu Mơ Rông · Đăk Tô · Ngọc Linh",
+    "regionLabel": "Xã Măng Ri · Xã Đăk Tô · Xã Đăk Hà · Núi Ngọc Linh",
     "heroCaption": "Không gian đại ngàn Ngọc Linh và mái nhà rông truyền thống của đồng bào Xơ Đăng.",
     "folkSongs": [
       {
@@ -198,7 +198,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
       "title": "Cư dân bản địa lâu đời quanh đỉnh Ngọc Linh",
       "summary": "Người Xơ Đăng thuộc ngữ hệ Nam Á (Môn – Khơ Me), cư trú bền vững trên những dải núi cao xung quanh khối núi Ngọc Linh.",
       "paragraphs": [
-        "Cộng đồng Xơ Đăng gồm nhiều nhóm địa phương gắn bó như Xơ Teng, Tơ-đrá, Mơ-nâm, Ca-dong và Hà Lăng. Mỗi nhóm thích nghi khéo léo với điều kiện địa hình từ đỉnh núi cao Tu Mơ Rông đến các thung lũng Đăk Tô, Đăk Hà và Kon Plông.",
+        "Cộng đồng Xơ Đăng gồm nhiều nhóm địa phương gắn bó như Xơ Teng, Tơ-đrá, Mơ-nâm, Ca-dong và Hà Lăng. Mỗi nhóm thích nghi khéo léo với điều kiện địa hình từ đỉnh núi cao Xã Măng Ri đến các thung lũng Xã Đăk Tô, Xã Đăk Hà và Xã Kon Plông.",
         "Trong lịch sử, người Xơ Đăng nổi tiếng với nghề rèn Tơ-đrá chế tác nông cụ sắc bén và luật tục nghiêm ngặt bảo vệ rừng đầu nguồn, coi rừng là nguồn sống chung của cả buôn làng."
       ],
       "milestones": [
@@ -247,7 +247,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
   "ba-na": {
     "ethnicId": "ba-na",
     "archiveCode": "HS-BN-02",
-    "regionLabel": "Kon Tum – Đăk Bla – Kon Klor",
+    "regionLabel": "Phường Kon Tum · Xã Đăk Rve · Lưu vực Đăk Bla",
     "heroCaption": "Không gian cồng chiêng và đàn T’rưng truyền thống của đồng bào Ba Na.",
     "folkSongs": [
       {
@@ -375,7 +375,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
   "gie-trieng": {
     "ethnicId": "gie-trieng",
     "archiveCode": "HS-GT-03",
-    "regionLabel": "Đăk Glei · Đèo Lò Xo · Thượng nguồn Pô Kô",
+    "regionLabel": "Xã Đăk Pek · Đèo Lò Xo · Thượng nguồn Pô Kô",
     "heroCaption": "Nghề đan lát thủ công và chế tác dàn ống thổi Đinh Tút của người Giẻ Triêng.",
     "folkSongs": [
       {
@@ -494,7 +494,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
   "brau": {
     "ethnicId": "brau",
     "archiveCode": "HS-BR-04",
-    "regionLabel": "Bờ Y · Ngọc Hồi · Làng Đăk Mế",
+    "regionLabel": "Xã Bờ Y · Xã Ngọc Hồi · Làng Đăk Mế",
     "heroCaption": "Bộ Chiêng Tha linh thiêng và sắc phục đen phối đỏ của người Brâu tại Đăk Mế.",
     "folkSongs": [
       {
@@ -603,7 +603,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
   "ro-mam": {
     "ethnicId": "ro-mam",
     "archiveCode": "HS-RM-05",
-    "regionLabel": "Sa Thầy · Mô Rai · Làng Le",
+    "regionLabel": "Xã Sa Thầy · Xã Mô Rai · Làng Le",
     "heroCaption": "Lễ hội Mở kho lúa và trang phục bông trắng mộc tại Làng Le của người Rơ Măm.",
     "folkSongs": [
       {
@@ -712,7 +712,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
   "hre": {
     "ethnicId": "hre",
     "archiveCode": "HS-HR-06",
-    "regionLabel": "Măng Đen · Kon Plông · Hành lang Làng Teng",
+    "regionLabel": "Xã Măng Đen · Xã Kon Plông · Hành lang Làng Teng",
     "heroCaption": "Nhà sàn truyền thống và khung cửi thổ cẩm mắt chim của đồng bào Hrê.",
     "folkSongs": [
       {
@@ -831,7 +831,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
   "gia-rai": {
     "ethnicId": "gia-rai",
     "archiveCode": "HS-JR-07",
-    "regionLabel": "Sa Thầy · Ia Tơi · Hạ lưu sông Sê San",
+    "regionLabel": "Xã Ia Tơi · Xã Sa Thầy · Hạ lưu sông Sê San",
     "heroCaption": "Hoa văn thổ cẩm cam đất – chàm và không gian cồng chiêng Gia Rai bên sông Sê San.",
     "folkSongs": [
       {
