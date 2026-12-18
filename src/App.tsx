@@ -24,7 +24,7 @@ const BrocadeWeaveModal = lazy(() =>
   import('./components/BrocadeWeaveModal').then((m) => ({ default: m.BrocadeWeaveModal }))
 );
 import type { FolkloreFocusTab } from './components/EthnicFolkloreModal';
-import { ACHIEVEMENTS } from './data/gameData';
+import { ACHIEVEMENTS, GAME_QUESTIONS } from './data/gameData';
 import { LOCALITIES } from './data/localities';
 import type { EthnicGroupId, PlayerProgress } from './types/cultural';
 import { audioEngine } from './utils/audioEngine';
@@ -45,11 +45,22 @@ const DEFAULT_PROGRESS: PlayerProgress = {
 };
 
 const VALID_LOCALITY_SET = new Set(LOCALITIES.map((l) => l.id));
+const VALID_QUESTION_ID_SET = new Set(GAME_QUESTIONS.map((q) => q.id));
+
+const LEGACY_LOCALITY_MAP: Record<string, string> = {
+  'dak-glei': 'dak-pek',
+  'sa-thay-jrai': 'sa-thay-ia-chim-ia-hdrai',
+  'ia-toi-ia-hdrai': 'sa-thay-ia-chim-ia-hdrai'
+};
+
+function mapLocalityId(id: string): string {
+  return LEGACY_LOCALITY_MAP[id] || id;
+}
 
 function computeAchievements(completedIds: string[]): string[] {
   const earned: string[] = [];
   if (completedIds.length >= 1) earned.push('first-step');
-  if (completedIds.includes('dak-glei') && completedIds.includes('bo-y-ngoc-hoi')) {
+  if (completedIds.includes('dak-pek') && completedIds.includes('bo-y-ngoc-hoi')) {
     earned.push('gong-keeper');
   }
   if (
@@ -76,18 +87,31 @@ function normalizeProgress(raw: unknown): PlayerProgress {
 
   const filteredBest: Record<string, number> = {};
   if (parsed.chapterBestScores && typeof parsed.chapterBestScores === 'object') {
-    for (const [k, v] of Object.entries(parsed.chapterBestScores)) {
+    for (const [rawKey, v] of Object.entries(parsed.chapterBestScores)) {
+      const k = mapLocalityId(rawKey);
       if (VALID_LOCALITY_SET.has(k) && typeof v === 'number' && Number.isFinite(v)) {
-        filteredBest[k] = Math.max(0, v);
+        filteredBest[k] = Math.max(filteredBest[k] || 0, Math.max(0, v));
       }
     }
   }
 
   const filteredUnlocked = Array.isArray(parsed.unlockedLocalityIds)
-    ? Array.from(new Set(parsed.unlockedLocalityIds.filter((id) => VALID_LOCALITY_SET.has(id))))
+    ? Array.from(
+        new Set(
+          parsed.unlockedLocalityIds
+            .map((id) => mapLocalityId(id))
+            .filter((id) => VALID_LOCALITY_SET.has(id))
+        )
+      )
     : [];
   const filteredCompleted = Array.isArray(parsed.completedLocalityIds)
-    ? Array.from(new Set(parsed.completedLocalityIds.filter((id) => VALID_LOCALITY_SET.has(id))))
+    ? Array.from(
+        new Set(
+          parsed.completedLocalityIds
+            .map((id) => mapLocalityId(id))
+            .filter((id) => VALID_LOCALITY_SET.has(id))
+        )
+      )
     : [];
 
   const totalScore = Object.values(filteredBest).reduce((sum, val) => sum + val, 0);
@@ -99,7 +123,9 @@ function normalizeProgress(raw: unknown): PlayerProgress {
     completedLocalityIds: filteredCompleted,
     chapterBestScores: filteredBest,
     answeredCorrectIds: Array.isArray(parsed.answeredCorrectIds)
-      ? Array.from(new Set(parsed.answeredCorrectIds))
+      ? Array.from(
+          new Set(parsed.answeredCorrectIds.filter((id) => VALID_QUESTION_ID_SET.has(id)))
+        )
       : [],
     unlockedAchievementIds: computeAchievements(filteredCompleted),
     totalAttempts: typeof parsed.totalAttempts === 'number' ? parsed.totalAttempts : 0,

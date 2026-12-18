@@ -101,6 +101,7 @@ interface SavedChapterSession {
   selectedOption: number | null;
   chapterPoints: number;
   chapterCorrectIds: string[];
+  correctStreak?: number;
 }
 
 interface CulturalGameShellProps {
@@ -158,6 +159,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [chapterPoints, setChapterPoints] = useState(0);
   const [chapterCorrectIds, setChapterCorrectIds] = useState<string[]>([]);
+  const [correctStreak, setCorrectStreak] = useState(0);
   const [transitionPayload, setTransitionPayload] = useState<TransitionPayload | null>(null);
   const [showQuizAudioSubtitle, setShowQuizAudioSubtitle] = useState(false);
   const [showStudyDetails, setShowStudyDetails] = useState(false);
@@ -183,7 +185,8 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
           questionIndex,
           selectedOption,
           chapterPoints,
-          chapterCorrectIds
+          chapterCorrectIds,
+          correctStreak
         }
       }));
     }
@@ -195,7 +198,8 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
     questionIndex,
     selectedOption,
     chapterPoints,
-    chapterCorrectIds
+    chapterCorrectIds,
+    correctStreak
   ]);
 
   const returnToMap = useCallback(() => {
@@ -256,6 +260,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
       setSelectedOption(null);
       setChapterPoints(0);
       setChapterCorrectIds([]);
+      setCorrectStreak(0);
       setScreen('PLAYING');
     } else if (LOCALITY_MAP[jumpTargetId]) {
       const saved = savedChapterSessions[jumpTargetId];
@@ -268,6 +273,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
         setSelectedOption(saved.selectedOption);
         setChapterPoints(saved.chapterPoints);
         setChapterCorrectIds(saved.chapterCorrectIds);
+        setCorrectStreak(saved.correctStreak || 0);
         setScreen('PLAYING');
       } else {
         setSessionQuestions(buildShuffledChapterQuestions(jumpTargetId));
@@ -275,6 +281,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
         setSelectedOption(null);
         setChapterPoints(0);
         setChapterCorrectIds([]);
+        setCorrectStreak(0);
         setScreen('STUDY_BRIEF');
       }
     }
@@ -306,6 +313,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
         setSelectedOption(saved.selectedOption);
         setChapterPoints(saved.chapterPoints);
         setChapterCorrectIds(saved.chapterCorrectIds);
+        setCorrectStreak(saved.correctStreak || 0);
         setScreen('PLAYING');
       } else {
         setSessionQuestions(buildShuffledChapterQuestions(locId));
@@ -313,6 +321,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
         setSelectedOption(null);
         setChapterPoints(0);
         setChapterCorrectIds([]);
+        setCorrectStreak(0);
         setScreen('STUDY_BRIEF');
       }
     },
@@ -328,6 +337,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
       setSelectedOption(null);
       setChapterPoints(0);
       setChapterCorrectIds([]);
+      setCorrectStreak(0);
       setTransitionPayload(null);
       setScreen('PLAYING');
     },
@@ -346,6 +356,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
     setSelectedOption(null);
     setChapterPoints(0);
     setChapterCorrectIds([]);
+    setCorrectStreak(0);
     setTransitionPayload(null);
     setScreen('PLAYING');
   }, [activeLocality.id, buildShuffledChapterQuestions]);
@@ -360,8 +371,10 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
         audioEngine.playCorrectChime();
         setChapterPoints((p) => p + currentQuestion.points);
         setChapterCorrectIds((prev) => [...prev, currentQuestion.id]);
+        setCorrectStreak((s) => s + 1);
       } else {
         audioEngine.playIncorrectChime();
+        setCorrectStreak(0);
       }
     },
     [selectedOption, currentQuestion]
@@ -692,7 +705,8 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                   <div className="max-w-[1160px] mx-auto w-full px-5 sm:px-8 py-6 sm:py-8">
                     <div className="max-w-2xl space-y-3.5">
                       <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#F59E0B]">
-                        8 Miền Di Sản · 7 Dân Tộc Bản Địa · 160 Câu Hỏi
+                        {LOCALITIES.length} Miền Di Sản · {ETHNIC_GROUPS.length} Dân Tộc Bản Địa ·{' '}
+                        {GAME_QUESTIONS.length} Câu Hỏi
                       </p>
 
                       <h1 className="font-serif text-2xl sm:text-4xl font-semibold text-[#FBF9F5] leading-tight [text-wrap:balance]">
@@ -829,7 +843,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                                   Xong
                                 </span>
                               ) : isUnlocked ? (
-                                <span className="text-[#E7E0D3]">20 câu</span>
+                                <span className="text-[#E7E0D3]">{locQIds.length} câu</span>
                               ) : (
                                 <span className="inline-flex items-center gap-1 text-[#A8A29E]">
                                   <Lock className="w-3.5 h-3.5" />
@@ -848,7 +862,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
 
                           <div className="flex items-center justify-between text-xs pt-2 border-t border-[#D97706]/20 text-[#D6CEBE]">
                             <span className="font-mono tabular-nums">
-                              {locCorrectCount}/{locQIds.length || 20} · {bestScore}đ
+                              {locCorrectCount}/{locQIds.length} · {bestScore}đ
                             </span>
                             <span className="inline-flex items-center gap-1 font-medium text-[#FDE68A]">
                               {isPaused ? 'Tiếp tục' : 'Vào'} <ArrowRight className="w-3.5 h-3.5" />
@@ -1007,7 +1021,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                 <div className="rounded-xl glass-card-dark p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-3">
                     <h2 className="font-serif text-base sm:text-lg font-semibold text-[#FBF9F5]">
-                      Thi nhanh 15 câu liên vùng
+                      Thi nhanh {TIERED_QUIZ_QUESTIONS.length} câu liên vùng
                     </h2>
                     <span className="text-xs font-mono text-[#F59E0B] tabular-nums">
                       Kỷ lục: {progress.tieredBestScore || 0}đ
@@ -1015,23 +1029,28 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    {QUESTION_TIERS.map((tier) => (
-                      <button
-                        key={tier.id}
-                        type="button"
-                        onClick={() => startTieredQuiz(tier.id)}
-                        className="px-3 py-1.5 rounded-md border border-[#44403C] bg-[#1C1917] hover:bg-[#292524] text-xs font-medium text-[#E7E0D3] cursor-pointer min-h-[38px]"
-                      >
-                        {tier.name} (5)
-                      </button>
-                    ))}
+                    {QUESTION_TIERS.map((tier) => {
+                      const tierCount = TIERED_QUIZ_QUESTIONS.filter(
+                        (q) => q.difficultyTier === tier.id
+                      ).length;
+                      return (
+                        <button
+                          key={tier.id}
+                          type="button"
+                          onClick={() => startTieredQuiz(tier.id)}
+                          className="px-3 py-1.5 rounded-md border border-[#44403C] bg-[#1C1917] hover:bg-[#292524] text-xs font-medium text-[#E7E0D3] cursor-pointer min-h-[38px]"
+                        >
+                          {tier.name} ({tierCount})
+                        </button>
+                      );
+                    })}
                     <button
                       type="button"
                       onClick={() => startTieredQuiz('ALL')}
                       className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md bg-[#9A2E20] hover:bg-[#B23525] text-[#FBF9F5] text-xs font-medium cursor-pointer min-h-[38px]"
                     >
                       <Play className="w-3.5 h-3.5" />
-                      Thi 15 câu
+                      Thi {TIERED_QUIZ_QUESTIONS.length} câu
                     </button>
                   </div>
                 </div>
@@ -1052,7 +1071,11 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                   />
                   <div className="relative z-10 w-full bg-gradient-to-t from-[#181412] via-[#181412]/50 to-transparent p-6 pt-16">
                     <p className="font-mono text-xs text-[#F59E0B] mb-1">
-                      CHƯƠNG 0{activeLocality.chapterNumber} · {sessionQuestions.length || 20} CÂU
+                      CHƯƠNG 0{activeLocality.chapterNumber} ·{' '}
+                      {sessionQuestions.length ||
+                        CHAPTER_QUESTION_IDS_MAP[activeLocality.id]?.length ||
+                        10}{' '}
+                      CÂU
                     </p>
                     <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#FBF9F5]">
                       {activeLocality.name}
@@ -1151,7 +1174,11 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#9A2E20] hover:bg-[#B23525] text-[#FBF9F5] text-sm font-semibold transition-colors cursor-pointer min-h-[44px]"
                     >
                       <Play className="w-4 h-4" />
-                      Bắt đầu {sessionQuestions.length || 20} câu
+                      Bắt đầu{' '}
+                      {sessionQuestions.length ||
+                        CHAPTER_QUESTION_IDS_MAP[activeLocality.id]?.length ||
+                        10}{' '}
+                      câu
                     </button>
                   </div>
                 </div>
@@ -1204,17 +1231,34 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
               )}
 
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs text-[#D6CEBE] font-mono tabular-nums">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#D6CEBE] font-mono tabular-nums">
                   <span>
                     Câu {questionIndex + 1}/{activeQuestions.length} · {currentQuestion.typeLabel}
                   </span>
-                  <span>Điểm lượt này: {chapterPoints}</span>
+                  <div className="flex items-center gap-2.5">
+                    {correctStreak >= 2 && (
+                      <span
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[11px] font-semibold animate-scene-enter ${
+                          correctStreak >= Math.max(3, Math.ceil(activeQuestions.length * 0.4))
+                            ? 'border-[#F59E0B]/70 bg-[#9A2E20]/45 text-[#FDE68A]'
+                            : 'border-[#4D7C5F]/70 bg-[#1E3A2F]/50 text-[#86EFAC]'
+                        }`}
+                      >
+                        <Flame className="w-3 h-3 text-[#F59E0B]" />
+                        Chuỗi {correctStreak}
+                      </span>
+                    )}
+                    <span>
+                      Điểm: {chapterPoints}/
+                      {activeQuestions.reduce((sum, q) => sum + q.points, 0)}
+                    </span>
+                  </div>
                 </div>
-                <div className="w-full h-2 rounded-full bg-[#151210]/90 border border-[#D97706]/25 overflow-hidden">
+                <div className="relative w-full h-2.5 rounded-full bg-[#151210]/90 border border-[#D97706]/25 overflow-hidden">
                   <div
                     className="relative h-full bg-gradient-to-r from-[#9A2E20] via-[#C2410C] to-[#F59E0B] transition-all duration-300 overflow-hidden"
                     style={{
-                      width: `${((questionIndex + (selectedOption !== null ? 1 : 0)) / activeQuestions.length) * 100}%`
+                      width: `${((questionIndex + (selectedOption !== null ? 1 : 0)) / Math.max(1, activeQuestions.length)) * 100}%`
                     }}
                   >
                     <div
@@ -1222,6 +1266,25 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                       className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-progress-sheen"
                     />
                   </div>
+                  {showThreeTierStrip &&
+                    activeQuestions.length > 0 &&
+                    activeQuestions.map((q, idx) => {
+                      if (
+                        idx === 0 ||
+                        q.difficultyTier === activeQuestions[idx - 1]?.difficultyTier
+                      ) {
+                        return null;
+                      }
+                      const pct = (idx / activeQuestions.length) * 100;
+                      return (
+                        <div
+                          key={`tier-mark-${idx}`}
+                          aria-hidden="true"
+                          className="absolute top-0 bottom-0 w-0.5 bg-[#FDE68A]/70 z-10"
+                          style={{ left: `${pct}%` }}
+                        />
+                      );
+                    })}
                 </div>
               </div>
 
@@ -1519,7 +1582,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                   <p className="text-sm font-semibold text-[#F59E0B]">
                     {chapterCorrectIds.length >= Math.ceil(activeQuestions.length * 0.8)
                       ? 'Cấp độ: Bậc thầy địa phương'
-                      : chapterCorrectIds.length >= Math.ceil(activeQuestions.length * 0.45)
+                      : chapterCorrectIds.length >= Math.ceil(activeQuestions.length * 0.5)
                         ? 'Cấp độ: Con dân Am hiểu'
                         : 'Cấp độ: Hiểu biết Văn hóa'}
                   </p>
@@ -1530,12 +1593,22 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                     <span className="text-xs text-[#A8A29E] block">Điểm lượt này</span>
                     <span className="font-mono text-2xl font-semibold text-[#F59E0B] tabular-nums">
                       +{chapterPoints}
+                      <span className="text-xs text-[#A8A29E] font-normal">
+                        /{activeQuestions.reduce((sum, q) => sum + q.points, 0)}
+                      </span>
                     </span>
                   </div>
                   <div>
                     <span className="text-xs text-[#A8A29E] block">Trả lời đúng</span>
                     <span className="font-mono text-2xl font-semibold text-[#FBF9F5] tabular-nums">
-                      {chapterCorrectIds.length}/{activeQuestions.length}
+                      {chapterCorrectIds.length}/{activeQuestions.length}{' '}
+                      <span className="text-xs text-[#86EFAC] font-normal">
+                        (
+                        {activeQuestions.length > 0
+                          ? Math.round((chapterCorrectIds.length / activeQuestions.length) * 100)
+                          : 0}
+                        %)
+                      </span>
                     </span>
                   </div>
                 </div>
@@ -1655,14 +1728,14 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                 <div className="space-y-1.5">
                   <p className="font-mono text-xs text-[#86EFAC] uppercase tracking-wider">
                     {tierScope === 'ALL'
-                      ? 'Hoàn thành 15 câu liên vùng'
+                      ? `Hoàn thành ${activeQuestions.length} câu liên vùng`
                       : `Cấp bậc ${QUESTION_TIER_MAP[tierScope].name}`}
                   </p>
                   <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#FBF9F5]">
                     {tierScope === 'ALL'
                       ? chapterCorrectIds.length >= Math.ceil(activeQuestions.length * 0.8)
                         ? 'Bậc thầy Di sản'
-                        : chapterCorrectIds.length >= Math.ceil(activeQuestions.length * 0.45)
+                        : chapterCorrectIds.length >= Math.ceil(activeQuestions.length * 0.5)
                           ? 'Con dân Am hiểu'
                           : 'Hiểu biết Văn hóa'
                       : QUESTION_TIER_MAP[tierScope].name}
@@ -1702,7 +1775,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                           {tier.name}
                         </p>
                         <p className="font-mono text-xs text-[#F59E0B] mt-1 tabular-nums">
-                          {correctInRun}/{tier.questionCount} câu
+                          {correctInRun}/{tierQs.length} câu
                         </p>
                       </div>
                     );
@@ -1725,7 +1798,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                       onClick={() => startTieredQuiz('ALL')}
                       className="inline-flex items-center gap-2 px-4 py-3 rounded-md border border-[#57534E] hover:bg-[#292524] text-[#FBF9F5] text-sm font-medium cursor-pointer min-h-[44px]"
                     >
-                      Thi 15 câu
+                      Thi {TIERED_QUIZ_QUESTIONS.length} câu
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   )}

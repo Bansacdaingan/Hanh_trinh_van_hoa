@@ -56,11 +56,11 @@ export const GAME_QUESTIONS: GameQuestion[] = [
 export const TIERED_QUIZ_QUESTIONS: GameQuestion[] = [
   {
     "id": "tq-1",
-    "localityId": "dak-glei",
+    "localityId": "dak-pek",
     "difficultyTier": "hieu-biet",
     "type": "architecture",
     "typeLabel": "Kiến trúc bản địa",
-    "prompt": "Mái nhà rông của đồng bào Giẻ Triêng vùng Đăk Glei mang hình dáng đặc trưng nào để chống gió núi mạnh?",
+    "prompt": "Mái nhà rông của đồng bào Giẻ Triêng vùng Xã Đăk Pek mang hình dáng đặc trưng nào để chống gió núi mạnh?",
     "options": [
       "Mái khum tròn hình mai rùa",
       "Mái bằng lợp tôn phẳng",
@@ -117,15 +117,15 @@ export const TIERED_QUIZ_QUESTIONS: GameQuestion[] = [
     "difficultyTier": "hieu-biet",
     "type": "pattern",
     "typeLabel": "Thổ cẩm Rơ Măm",
-    "prompt": "Màu sắc chủ đạo của thổ cẩm truyền thống dân tộc Rơ Măm tại Làng Le (Sa Thầy) là màu nào?",
+    "prompt": "Màu sắc chủ đạo của thổ cẩm truyền thống dân tộc Rơ Măm tại Làng Le (Xã Mô Rai) là màu nào?",
     "options": [
-      "Màu trắng bông tự nhiên (trắng mộc) điểm đường viền đen – đỏ mảnh",
+      "Màu vải bông trắng mộc nguyên không nhuộm điểm viền hoặc hoa văn hình học đỏ",
       "Màu đen tuyền toàn thân không có chỉ trắng",
       "Màu xanh lá neon",
       "Màu cam đất pha vàng"
     ],
     "correctIndex": 0,
-    "explanation": "Trang phục Rơ Măm Làng Le nổi tiếng với nền vải bông trắng tự nhiên giản dị, cài đường chỉ viền đen và đỏ.",
+    "explanation": "Trang phục Rơ Măm Làng Le nổi tiếng với nền vải bông trắng mộc không nhuộm, điểm viền hoặc hoa văn hình học đỏ.",
     "sourceCitation": "Tư liệu trang phục dân tộc Rơ Măm",
     "provenance": "Thông tin nghiên cứu",
     "points": 100
@@ -189,7 +189,7 @@ export const TIERED_QUIZ_QUESTIONS: GameQuestion[] = [
   },
   {
     "id": "tq-8",
-    "localityId": "sa-thay-jrai",
+    "localityId": "sa-thay-ia-chim-ia-hdrai",
     "difficultyTier": "con-dan",
     "type": "architecture",
     "typeLabel": "Nhà dài Gia Rai",
@@ -227,7 +227,7 @@ export const TIERED_QUIZ_QUESTIONS: GameQuestion[] = [
   },
   {
     "id": "tq-10",
-    "localityId": "dak-glei",
+    "localityId": "dak-pek",
     "difficultyTier": "con-dan",
     "type": "music",
     "typeLabel": "Múa Xoang & ý nghĩa",
@@ -271,13 +271,13 @@ export const TIERED_QUIZ_QUESTIONS: GameQuestion[] = [
     "typeLabel": "Phân biệt bản sắc",
     "prompt": "Cặp nhận diện nào phân biệt CHÍNH XÁC nhất giữa hai cộng đồng rất ít người là Brâu (Đăk Mế) và Rơ Măm (Làng Le)?",
     "options": [
-      "Brâu: thổ cẩm nền đen phối đỏ & bộ Chiêng Tha 2 chiếc · Rơ Măm: thổ cẩm màu trắng bông mộc viền đen đỏ & lễ Mở kho lúa",
+      "Brâu: thổ cẩm nền đen phối đỏ & bộ Chiêng Tha 2 chiếc · Rơ Măm: vải trắng bông mộc viền đỏ & lễ Mở cửa kho lúa",
       "Brâu: vải trắng bông mộc · Rơ Măm: Chiêng Tha 2 chiếc",
       "Cả hai cùng dùng chung một kiểu trang phục và lễ hội giống hệt nhau",
       "Brâu thuộc ngữ hệ Nam Đảo còn Rơ Măm thuộc ngữ hệ Hán – Tạng"
     ],
     "correctIndex": 0,
-    "explanation": "Dù cùng là dân tộc rất ít người thuộc ngữ hệ Môn – Khơ Me, Brâu (đen phối đỏ, Chiêng Tha) và Rơ Măm (trắng bông mộc, Mở kho lúa Làng Le) có bản sắc rất riêng.",
+    "explanation": "Dù cùng là dân tộc rất ít người thuộc ngữ hệ Môn – Khơ Me, Brâu (đen phối đỏ, Chiêng Tha) và Rơ Măm (trắng bông mộc viền đỏ, Mở cửa kho lúa) có bản sắc rất riêng.",
     "sourceCitation": "Đối chiếu di sản Brâu – Rơ Măm",
     "provenance": "Thông tin nghiên cứu",
     "points": 220
@@ -303,7 +303,7 @@ export const TIERED_QUIZ_QUESTIONS: GameQuestion[] = [
   },
   {
     "id": "tq-14",
-    "localityId": "sa-thay-jrai",
+    "localityId": "sa-thay-ia-chim-ia-hdrai",
     "difficultyTier": "bac-thay",
     "type": "history",
     "typeLabel": "Ngữ hệ 7 dân tộc",
@@ -322,7 +322,7 @@ export const TIERED_QUIZ_QUESTIONS: GameQuestion[] = [
   },
   {
     "id": "tq-15",
-    "localityId": "ia-toi-ia-hdrai",
+    "localityId": "sa-thay-ia-chim-ia-hdrai",
     "difficultyTier": "bac-thay",
     "type": "music",
     "typeLabel": "Múa Xoang & ý nghĩa",

@@ -133,7 +133,8 @@ export const LevelTransitionOverlay: React.FC<LevelTransitionOverlayProps> = ({
             <div>
               <span className="text-[#A8A29E] block">Kết quả mức vừa qua</span>
               <span className="text-sm font-semibold text-[#FBF9F5]">
-                {tierCorrectCount}/{tierTotalCount} câu đúng
+                {tierCorrectCount}/{tierTotalCount} câu đúng (
+                {tierTotalCount > 0 ? Math.round((tierCorrectCount / tierTotalCount) * 100) : 0}%)
               </span>
             </div>
             <div className="w-px h-7 bg-[#3A3430]" />

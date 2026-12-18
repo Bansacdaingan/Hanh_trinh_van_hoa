@@ -1,1584 +1,913 @@
 import type { GameQuestion } from '../types/cultural';
 
 export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
+  // =========================================================
+  // CHƯƠNG 1: GIẺ TRIÊNG (Xã Đăk Pek) - 10 CÂU HỎI
+  // =========================================================
   {
-    "id": "q-dg-1",
-    "localityId": "dak-glei",
-    "difficultyTier": "hieu-biet",
-    "type": "architecture",
-    "typeLabel": "Kiến trúc bản địa",
-    "prompt": "Nhà rông truyền thống của người Giẻ Triêng ở vùng núi cao Đăk Glei có hình dáng mái đặc trưng nào?",
-    "visualAid": {
-      "kind": "architecture",
-      "ethnicId": "gie-trieng",
-      "caption": "Sơ đồ mặt cắt kiến trúc nhà rông truyền thống vùng Đăk Glei."
+    id: 'q-gt-1',
+    localityId: 'dak-pek',
+    difficultyTier: 'hieu-biet',
+    type: 'history',
+    typeLabel: 'Địa bàn & 4 nhóm địa phương',
+    prompt:
+      'Đồng bào Giẻ Triêng sinh sống tập trung chủ yếu ở vùng núi cao phía Bắc Tây Nguyên – Tây Quảng Ngãi và gồm 4 nhóm địa phương nào?',
+    options: [
+      'Gié (Giẻ), Triêng, Ve, Bnoong',
+      'A-ráp, Hơ-drung, Mthur, Chor',
+      'Rơ Ngao, Tơ-lô, Giơ-lơng, Krem',
+      'Xơ Teng, Tơ-đrá, Mơ-nâm, Hà Lăng'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cộng đồng Giẻ Triêng cư trú tập trung tại vùng Xã Đăk Pek – Ngọc Hồi (Tây Quảng Ngãi) và miền núi Nam Giang, Phước Sơn (Quảng Nam cũ), gồm 4 nhóm địa phương là Gié (Giẻ), Triêng, Ve và Bnoong.',
+    sourceCitation: 'Tư liệu dân tộc học Giẻ Triêng vùng Xã Đăk Pek – Ngọc Linh',
+    provenance: 'Tư liệu lịch sử',
+    points: 100
+  },
+  {
+    id: 'q-gt-2',
+    localityId: 'dak-pek',
+    difficultyTier: 'hieu-biet',
+    type: 'history',
+    typeLabel: 'Ngôn ngữ & Không gian Ngọc Linh',
+    prompt:
+      'Ngôn ngữ của dân tộc Giẻ Triêng thuộc nhóm ngôn ngữ nào trong không gian văn hóa quanh quần sơn Ngọc Linh?',
+    options: [
+      'Nhóm Môn – Khơ Me (ngữ hệ Nam Á)',
+      'Nhóm Malayo – Polynesian (ngữ hệ Nam Đảo)',
+      'Nhóm Tày – Thái (ngữ hệ Thái – Ka Đai)',
+      'Nhóm H’Mông – Dao'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Người Giẻ Triêng nói tiếng thuộc nhóm Môn – Khơ Me (ngữ hệ Nam Á), có quan hệ gần gũi về lịch sử và văn hóa với các cư dân bản địa quanh khối núi Ngọc Linh.',
+    sourceCitation: 'Ngôn ngữ học các dân tộc Trường Sơn – Tây Nguyên',
+    provenance: 'Thông tin nghiên cứu',
+    points: 100
+  },
+  {
+    id: 'q-gt-3',
+    localityId: 'dak-pek',
+    difficultyTier: 'hieu-biet',
+    type: 'festival',
+    typeLabel: 'Nghi lễ nông nghiệp & Cha Kchah',
+    prompt:
+      'Chuỗi nghi lễ nông nghiệp gắn với nương rẫy, tỉa lúa và lễ mừng lúa mới (Cha Kchah) của người Giẻ Triêng nhằm thể hiện điều gì?',
+    options: [
+      'Cảm tạ thần linh đã ban mùa màng no đủ, cầu sức khỏe và làm mới ngọn lửa cộng đồng cho năm sản xuất tiếp theo',
+      'Kỷ niệm ngày chấm dứt hoàn toàn việc trồng trọt trên nương rẫy',
+      'Chỉ dành riêng cho các gia đình làm nghề rèn tổ chức tại nhà',
+      'Cầu may mắn cho nghề buôn bán đường sông vùng hạ lưu'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Từ khâu phát rẫy, trỉa hạt đến lúc thu hoạch, người Giẻ Triêng tổ chức cúng thần linh cầu mùa thuận hòa; đặc biệt lễ mừng lúa mới và ăn than mới (Cha Kchah) là dịp rước lửa thiêng và chung vui của cả làng.',
+    sourceCitation: 'Di sản lễ hội truyền thống Giẻ Triêng vùng Xã Đăk Pek',
+    provenance: 'Tư liệu lịch sử',
+    points: 100
+  },
+  {
+    id: 'q-gt-4',
+    localityId: 'dak-pek',
+    difficultyTier: 'hieu-biet',
+    type: 'festival',
+    typeLabel: 'Giọt nước & Nghi lễ cộng đồng',
+    prompt:
+      'Người Giẻ Triêng gắn bó mật thiết với "giọt nước" (máng nước) đầu nguồn qua nghi lễ cộng đồng nào?',
+    options: [
+      'Lễ cúng giọt nước nhằm tạ ơn thần nước, bảo vệ rừng đầu nguồn và cầu nguồn nước sạch dồi dào cho cả buôn làng',
+      'Lễ ngăn dòng suối để giữ nước riêng cho một gia đình',
+      'Nghi thức thả đèn hoa đăng dọc bờ biển vào rằm tháng Bảy',
+      'Cuộc thi bơi lội trên hồ thủy điện lớn nhất vùng'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Giọt nước dẫn qua ống lồ ô từ khe núi về làng là mạch sống của buôn làng Giẻ Triêng, vì vậy cộng đồng tổ chức lễ cúng giọt nước trang trọng để nhắc nhở nhau giữ gìn rừng thiêng và nguồn nước chung.',
+    sourceCitation: 'Phong tục bảo vệ nguồn nước của người Giẻ Triêng',
+    provenance: 'Thông tin nghiên cứu',
+    points: 100
+  },
+  {
+    id: 'q-gt-5',
+    localityId: 'dak-pek',
+    difficultyTier: 'con-dan',
+    type: 'scenario',
+    typeLabel: 'Tục củi hứa hôn',
+    prompt:
+      'Trong phong tục "củi hứa hôn" (củi tình yêu) của người Giẻ Triêng, người phụ nữ chuẩn bị của hồi môn về nhà chồng như thế nào?',
+    options: [
+      'Chọn gỗ dẻ, thông đỏ (nay dùng thêm bời lời), cắt đều dài khoảng 80 cm và xếp trên 100 bó',
+      'Chọn gỗ mục ngâm suối, cắt dài 2 m và bó thành đúng 10 bó nhỏ',
+      'Chỉ dùng thân tre nứa khô ghép thành 30 bó đặt trước cửa nhà rông',
+      'Thu gom củi tạp từ nương cũ, không quy định chiều dài hay số lượng'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Thiếu nữ Giẻ Triêng tự tay vào rừng chọn loại gỗ tốt như dẻ, thông đỏ (ngày nay dùng thêm gỗ bời lời), chẻ và cắt đều dài khoảng 80 cm, xếp thành hơn 100 bó ngay ngắn làm lễ vật về nhà chồng.',
+    sourceCitation: 'Tập quán hôn nhân Giẻ Triêng – Củi hứa hôn',
+    provenance: 'Tư liệu lịch sử',
+    points: 150
+  },
+  {
+    id: 'q-gt-6',
+    localityId: 'dak-pek',
+    difficultyTier: 'con-dan',
+    type: 'architecture',
+    typeLabel: 'Nhà kho lúa cộng đồng',
+    prompt:
+      'Trong đời sống tích trữ lương thực, nhà kho lúa truyền thống của người Giẻ Triêng có đặc điểm kiến trúc và vai trò nổi bật nào?',
+    options: [
+      'Dựng tách biệt hoặc thành cụm cao ráo trên cột gỗ có đĩa chắn chống chuột, giữ nguồn thóc giống và lương thực an toàn',
+      'Xây chìm hoàn toàn dưới lòng đất bằng đá tảng',
+      'Làm chung bên trong khoang bếp lửa trung tâm của nhà rông',
+      'Xây bằng gạch nung hai tầng lợp ngói lưu ly'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Nhà kho lúa Giẻ Triêng thường được dựng trên hệ cột sàn cao ngoài khu nhà ở (hoặc đầu làng) để tránh hỏa hoạn, ẩm mốc và thú rừng, bảo đảm nguồn thóc giống và lương thực qua mùa giáp hạt.',
+    sourceCitation: 'Văn hóa tích trữ nông sản Giẻ Triêng',
+    provenance: 'Thông tin nghiên cứu',
+    points: 150
+  },
+  {
+    id: 'q-gt-7',
+    localityId: 'dak-pek',
+    difficultyTier: 'con-dan',
+    type: 'architecture',
+    typeLabel: 'Nhà rông Giẻ Triêng',
+    prompt:
+      'Nhà rông truyền thống của người Giẻ Triêng có vai trò và dáng vẻ tiêu biểu nào trong sinh hoạt buôn làng?',
+    visualAid: {
+      kind: 'architecture',
+      ethnicId: 'gie-trieng',
+      caption: 'Mặt cắt kiến trúc nhà rông Giẻ Triêng mái khum hình mai rùa.'
     },
-    "options": [
-      "Mái vòm khum tròn như chiếc mai rùa giúp chống gió núi mạnh",
-      "Mái bằng bê tông hai tầng hiện đại",
-      "Mái ngói âm dương bốn góc uốn cong kiểu đình làng đồng bằng",
-      "Mái nhà dài nối nhiều gian trên mặt đất không có sàn"
+    options: [
+      'Ngôi nhà chung giữa làng có mái khum vững chãi như mai rùa chịu gió núi cao, nơi hội họp, tiếp khách và tổ chức lễ hội',
+      'Nơi ở riêng của từng cặp vợ chồng mới cưới suốt đời',
+      'Chỉ dùng làm kho chứa củi hứa hôn của thanh niên trong làng',
+      'Kiến trúc nhà trệt không có sàn, chuyên dùng để nhốt gia súc'
     ],
-    "correctIndex": 0,
-    "explanation": "Người Giẻ Triêng ở Đăk Glei dựng nhà rông có mái khum tròn hình mai rùa để chịu được gió lốc vùng núi cao và Đèo Lò Xo.",
-    "sourceCitation": "Tư liệu kiến trúc dân gian Giẻ Triêng – Đăk Glei",
-    "provenance": "Tư liệu lịch sử",
-    "points": 100
+    correctIndex: 0,
+    explanation:
+      'Nhà rông Giẻ Triêng nổi bật với kiểu mái vòm khum hình mai rùa giúp chống chịu gió lạnh vùng cao, đóng vai trò trái tim tinh thần nơi diễn ra hội họp, truyền dạy luật tục và lễ hội buôn làng.',
+    sourceCitation: 'Kiến trúc cổ truyền Giẻ Triêng',
+    provenance: 'Tư liệu lịch sử',
+    points: 150
   },
   {
-    "id": "q-dg-2",
-    "localityId": "dak-glei",
-    "difficultyTier": "hieu-biet",
-    "type": "instrument",
-    "typeLabel": "Nhạc cụ truyền thống",
-    "prompt": "Nhạc cụ Đinh Tút đặc trưng của đồng bào Giẻ Triêng được chế tác và diễn tấu theo cách nào?",
-    "visualAid": {
-      "kind": "instrument",
-      "ethnicId": "gie-trieng",
-      "caption": "Nghe âm sắc mô phỏng vật lý dàn ống thổi Đinh Tút."
+    id: 'q-gt-8',
+    localityId: 'dak-pek',
+    difficultyTier: 'bac-thay',
+    type: 'history',
+    typeLabel: 'Ý nghĩa củi hứa hôn',
+    prompt:
+      'Những bó "củi hứa hôn" của người phụ nữ Giẻ Triêng mang ý nghĩa nhân văn sâu sắc nào trong hôn nhân?',
+    options: [
+      'Thể hiện sự khéo tay, đức tính chăm chỉ, kiên trì và tấm lòng thủy chung, tình yêu bền chặt dành cho gia đình chồng',
+      'Dùng để bán đổi lấy chiêng đồng làm tài sản riêng cho cô dâu',
+      'Là vật trang trí dùng riêng trong các nghi lễ tang ma về sau',
+      'Chứng minh người phụ nữ không cần tham gia lao động nương rẫy sau khi kết hôn'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Từng bó củi thẳng tắp, cháy đượm không khói là thước đo sự khéo léo, cần cù của cô gái Giẻ Triêng, đồng thời gửi gắm lời chúc ngọn lửa tình yêu và bếp lửa gia đình mới luôn ấm áp, bền lâu.',
+    sourceCitation: 'Nghiên cứu phong tục cưới hỏi Giẻ Triêng',
+    provenance: 'Thông tin nghiên cứu',
+    points: 220
+  },
+  {
+    id: 'q-gt-9',
+    localityId: 'dak-pek',
+    difficultyTier: 'bac-thay',
+    type: 'scenario',
+    typeLabel: 'Tang ma & Kiêng kỵ',
+    prompt:
+      'Trong tang ma và phong tục kiêng kỵ truyền thống, người Giẻ Triêng ứng xử như thế nào để bảo vệ sự bình an cho cộng đồng?',
+    options: [
+      'Làm lễ tiễn đưa chu đáo và tuân thủ nghiêm ngặt các kiêng kỵ như tạm ngừng vào rừng, tránh động khu mộ hoặc kiêng người lạ vào làng',
+      'Tổ chức ca hát vui chơi náo nhiệt suốt nhiều tuần trong làng không cần kiêng cữ',
+      'Chỉ chôn cất vào ban đêm mà không làm bất kỳ nghi lễ tiễn biệt nào',
+      'Đưa toàn bộ tài sản của gia đình sang nhà hàng xóm vĩnh viễn'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Người Giẻ Triêng rất coi trọng sự tôn nghiêm trong tang ma; khi làng có người mất hoặc thực hiện lễ kiêng, bà con tuân thủ các quy ước kiêng đi rẫy, kiêng tiếp xúc khu vực hành lễ để giữ sự yên ổn cho cộng đồng.',
+    sourceCitation: 'Luật tục và tín ngưỡng tang ma Giẻ Triêng',
+    provenance: 'Tư liệu lịch sử',
+    points: 220
+  },
+  {
+    id: 'q-gt-10',
+    localityId: 'dak-pek',
+    difficultyTier: 'bac-thay',
+    type: 'instrument',
+    typeLabel: 'Thổ cẩm & Nhạc cụ Đinh Tút',
+    prompt:
+      'Nét đặc sắc trong trang phục, hoa văn thổ cẩm và âm nhạc truyền thống của người Giẻ Triêng là gì?',
+    visualAid: {
+      kind: 'instrument',
+      ethnicId: 'gie-trieng',
+      caption: 'Âm sắc dàn ống thổi Đinh Tút của dân tộc Giẻ Triêng.'
     },
-    "options": [
-      "Gồm 6–8 ống nứa có độ dài khác nhau, mỗi người cầm một ống thổi phối hợp tạo hợp âm",
-      "Đàn bầu một dây gảy bằng que tre",
-      "Cặp chiêng đồng cổ không núm chỉ gồm hai chiếc",
-      "Kèn đồng phương Tây thổi bằng van bấm"
+    options: [
+      'Dệt vải bông tự nhiên với các đường sọc ngang cùng hoa văn hình thoi mai rùa, hòa âm độc đáo với dàn ống thổi Đinh Tút và cồng chiêng',
+      'Mặc áo dài tứ thân và sử dụng đàn tranh 16 dây làm nhạc cụ chính',
+      'Dùng lụa tơ tằm nhuộm vàng rực toàn bộ và chỉ chơi đàn bầu độc huyền',
+      'Trang phục hoàn toàn không có hoa văn và cấm sử dụng nhạc cụ tre nứa'
     ],
-    "correctIndex": 0,
-    "explanation": "Đinh Tút là dàn nhạc hơi tập thể từ 6–8 ống nứa dài ngắn khác nhau; mỗi người thổi một âm tạo nên hợp âm vang vọng núi rừng.",
-    "sourceCitation": "Âm nhạc dân gian Giẻ Triêng vùng Đăk Glei",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 100
+    correctIndex: 0,
+    explanation:
+      'Thổ cẩm Giẻ Triêng dệt từ sợi bông tự nhiên nổi bật với sọc ngang và họa tiết mai rùa, song hành cùng âm vang dàn ống nứa thổi tập thể Đinh Tút và tiếng cồng chiêng giữa núi rừng Ngọc Linh.',
+    sourceCitation: 'Di sản thổ cẩm và âm nhạc Giẻ Triêng',
+    provenance: 'Thông tin nghiên cứu',
+    points: 220
+  },
+
+  // =========================================================
+  // CHƯƠNG 2: BRÂU (Xã Bờ Y – Xã Ngọc Hồi) - 10 CÂU HỎI
+  // =========================================================
+  {
+    id: 'q-br-1',
+    localityId: 'bo-y-ngoc-hoi',
+    difficultyTier: 'hieu-biet',
+    type: 'history',
+    typeLabel: 'Địa bàn cư trú Brâu',
+    prompt:
+      'Cộng đồng dân tộc Brâu (Brao) ở Việt Nam cư trú tập trung chủ yếu tại địa bàn nào?',
+    options: [
+      'Thôn/làng Đắk Mế, xã Bờ Y, tỉnh Quảng Ngãi (trước đây thuộc huyện Ngọc Hồi, tỉnh Kon Tum)',
+      'Làng Le, xã Mô Rai, tỉnh Quảng Ngãi (huyện Sa Thầy cũ)',
+      'Vùng thung lũng Ba Tơ, tỉnh Quảng Ngãi',
+      'Huyện Krông Pa, tỉnh Gia Lai'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Người Brâu sinh sống tập trung tại làng Đắk Mế, xã Bờ Y, vùng ngã ba biên giới thuộc tỉnh Quảng Ngãi (trước đây là huyện Ngọc Hồi, tỉnh Kon Tum).',
+    sourceCitation: 'Hồ sơ văn hóa dân tộc Brâu – Xã Bờ Y, Xã Ngọc Hồi',
+    provenance: 'Tư liệu lịch sử',
+    points: 100
   },
   {
-    "id": "q-dg-3",
-    "localityId": "dak-glei",
-    "difficultyTier": "hieu-biet",
-    "type": "festival",
-    "typeLabel": "Lễ hội cổ truyền",
-    "prompt": "Lễ hội Tết cổ truyền mừng thu hoạch và làm mới ngọn lửa của người Giẻ Triêng ở Đăk Glei có tên gọi là gì?",
-    "options": [
-      "Lễ hội Cha Kchah (Ăn than mới)",
-      "Lễ Mở kho lúa Làng Le",
-      "Lễ hội Đua thuyền sông Trà",
-      "Hội Lim quan họ"
+    id: 'q-br-2',
+    localityId: 'bo-y-ngoc-hoi',
+    difficultyTier: 'hieu-biet',
+    type: 'history',
+    typeLabel: 'Quy mô dân số Brâu',
+    prompt:
+      'Theo số liệu Tổng điều tra dân số năm 2019 và thống kê cộng đồng tại làng Đắk Mế năm 2025, quy mô dân số của dân tộc Brâu là bao nhiêu?',
+    options: [
+      '525 người (Tổng điều tra năm 2019); tại Đắk Mế có khoảng 146 hộ với 546 nhân khẩu (năm 2025)',
+      '639 người (năm 2019) và khoảng 850 nhân khẩu tại Đắk Mế (năm 2025)',
+      '5.250 người (năm 2019) và hơn 1.200 hộ tại Đắk Mế (năm 2025)',
+      '1.920 người (năm 2019) và 320 hộ tại Đắk Mế (năm 2025)'
     ],
-    "correctIndex": 0,
-    "explanation": "Cha Kchah (Ăn than mới) là lễ hội lớn nhất trong năm của người Giẻ Triêng sau vụ thu hoạch, gắn với nghi thức rước than hồng và thổi Đinh Tút.",
-    "sourceCitation": "Di sản lễ hội truyền thống vùng Đăk Glei",
-    "provenance": "Tư liệu lịch sử",
-    "points": 100
+    correctIndex: 0,
+    explanation:
+      'Theo Tổng điều tra năm 2019, dân số dân tộc Brâu toàn quốc chỉ có 525 người; riêng tại địa bàn tập trung làng Đắk Mế năm 2025 ghi nhận khoảng 146 hộ với 546 nhân khẩu.',
+    sourceCitation: 'Tổng điều tra dân số năm 2019 & Thống kê cộng đồng Đắk Mế năm 2025',
+    provenance: 'Thông tin nghiên cứu',
+    points: 100
   },
   {
-    "id": "q-dg-4",
-    "localityId": "dak-glei",
-    "difficultyTier": "hieu-biet",
-    "type": "pattern",
-    "typeLabel": "Hoa văn thổ cẩm",
-    "prompt": "Trên dải thổ cẩm truyền thống của người Giẻ Triêng (ảnh minh họa), họa tiết hình học tiêu biểu nào xuất hiện nổi bật?",
-    "visualAid": {
-      "kind": "pattern",
-      "ethnicId": "gie-trieng",
-      "caption": "Hoa văn dệt truyền thống của dân tộc Giẻ Triêng."
+    id: 'q-br-3',
+    localityId: 'bo-y-ngoc-hoi',
+    difficultyTier: 'hieu-biet',
+    type: 'history',
+    typeLabel: 'Ngữ hệ dân tộc Brâu',
+    prompt: 'Ngôn ngữ của người Brâu (Brao) thuộc nhóm ngôn ngữ nào?',
+    options: [
+      'Nhóm Môn – Khơ Me (ngữ hệ Nam Á)',
+      'Nhóm Malayo – Polynesian (ngữ hệ Nam Đảo)',
+      'Nhóm Tày – Nùng',
+      'Nhóm Tạng – Miến'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Tiếng Brâu thuộc nhóm ngôn ngữ Môn – Khơ Me trong ngữ hệ Nam Á, tương đồng về gốc ngữ hệ với nhiều tộc người bản địa Bắc Tây Nguyên.',
+    sourceCitation: 'Ngữ hệ các dân tộc rất ít người Việt Nam',
+    provenance: 'Thông tin nghiên cứu',
+    points: 100
+  },
+  {
+    id: 'q-br-4',
+    localityId: 'bo-y-ngoc-hoi',
+    difficultyTier: 'hieu-biet',
+    type: 'festival',
+    typeLabel: 'Lễ hội & Kiêng làng Brâu',
+    prompt:
+      'Chuỗi lễ hội và nghi thức cộng đồng chính trong năm của đồng bào Brâu gồm những lễ nào sau đây?',
+    options: [
+      'Lễ phát rẫy, trỉa lúa, mừng lúa mới (Bra Moóc), Tết cuối năm và lễ kiêng làng (Bon-Xơ Ruk)',
+      'Lễ hội Đua ghe Ngo và Lễ Ok Om Bok',
+      'Lễ hội Lồng Tồng xuống đồng và Lễ cấp sắc 12 đèn',
+      'Lễ hội Katê và Lễ Ramưwan'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Đời sống tâm linh của người Brâu gắn với chu kỳ nương rẫy qua các lễ phát rẫy, trỉa lúa, mừng lúa mới (Bra Moóc), Tết cuối năm cùng nghi lễ kiêng làng nghiêm trang gọi là Bon-Xơ Ruk.',
+    sourceCitation: 'Hệ thống lễ hội truyền thống dân tộc Brâu tại Đắk Mế',
+    provenance: 'Tư liệu lịch sử',
+    points: 100
+  },
+  {
+    id: 'q-br-5',
+    localityId: 'bo-y-ngoc-hoi',
+    difficultyTier: 'con-dan',
+    type: 'festival',
+    typeLabel: 'Cây nêu & Cột Gưng',
+    prompt:
+      'Trong nghi lễ lớn của người Brâu, cây cột lễ dùng để buộc trâu hiến tế bên cạnh cây nêu cúng thần Soóc roóc có tên và chiều cao khoảng bao nhiêu?',
+    options: [
+      'Cột Gưng cao khoảng 5 m',
+      'Cột Kơ-lơng cao 12 m',
+      'Cột Blang cao 1,5 m',
+      'Cột Xoang cao 8 m'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Trong các đại lễ hiến sinh cộng đồng, người Brâu dựng cây nêu cúng thần Soóc roóc và cây cột Gưng cao khoảng 5 m được trang trí hoa văn để buộc trâu tế thần.',
+    sourceCitation: 'Nghi lễ hiến tế cổ truyền dân tộc Brâu',
+    provenance: 'Tư liệu lịch sử',
+    points: 150
+  },
+  {
+    id: 'q-br-6',
+    localityId: 'bo-y-ngoc-hoi',
+    difficultyTier: 'con-dan',
+    type: 'scenario',
+    typeLabel: 'Phong tục cưới hỏi Brâu',
+    prompt:
+      'Phong tục cưới hỏi truyền thống của dân tộc Brâu có quy ước đặc biệt nào về địa điểm tổ chức, chi phí và nơi cư trú sau cưới?',
+    options: [
+      'Lễ cưới tổ chức tại nhà gái nhưng nhà trai chịu chi phí, và chú rể có tục ở rể bên nhà vợ',
+      'Tổ chức hoàn toàn tại nhà trai, nhà gái chịu toàn bộ chi phí và cô dâu về nhà chồng ngay',
+      'Tổ chức ở giữa rừng thiêng, hai bên không cần gặp mặt gia đình nhau',
+      'Do già làng tổ chức tập trung và các cặp đôi phải ra ở riêng biệt lập ngay'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Theo phong tục truyền thống của người Brâu, đám cưới được cử hành tại nhà gái nhưng phía nhà trai lo liệu chi phí lễ vật, sau lễ cưới người chồng thực hiện nghĩa vụ ở rể bên nhà vợ.',
+    sourceCitation: 'Tập quán hôn nhân dân tộc Brâu – Ngọc Hồi',
+    provenance: 'Tư liệu lịch sử',
+    points: 150
+  },
+  {
+    id: 'q-br-7',
+    localityId: 'bo-y-ngoc-hoi',
+    difficultyTier: 'con-dan',
+    type: 'architecture',
+    typeLabel: 'Quy hoạch làng & Nhà sàn Brâu',
+    prompt:
+      'Bố cục quy hoạch làng truyền thống và kiểu dáng nhà sàn của người Brâu mang nét đặc trưng nào?',
+    visualAid: {
+      kind: 'architecture',
+      ethnicId: 'brau',
+      caption: 'Nhà rông và bố cục không gian làng truyền thống của người Brâu.'
     },
-    "options": [
-      "Sọc ngang đa sắc kết hợp hình thoi mai rùa lồng nhau",
-      "Hoa sen nở trên nền lụa tơ tằm trơn",
-      "Chữ Hán viết theo hàng dọc",
-      "Hoa hồng châu Âu viền ren"
+    options: [
+      'Làng bố trí hình tròn như nan hoa quay quanh nhà làng/nhà rông trung tâm; nhà sàn có mái dốc cao',
+      'Làng xếp theo hình bàn cờ vuông vức không có nhà công cộng trung tâm',
+      'Nhà xây bằng đá ong thấp lè tè, mái bằng đổ đất nện',
+      'Các nhà sàn nối dài thành một dãy thẳng duy nhất dài hàng trăm mét bên sông lớn'
     ],
-    "correctIndex": 0,
-    "explanation": "Thổ cẩm Giẻ Triêng tiêu biểu với các dải sọc ngang nhiều màu phối họa tiết hình thoi mai rùa tượng trưng cho sự bền bỉ.",
-    "sourceCitation": "Nghiên cứu trang phục truyền thống Giẻ Triêng",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 100
+    correctIndex: 0,
+    explanation:
+      'Ngôi làng truyền thống của người Brâu được tổ chức theo hình tròn hướng tâm như các nan hoa xoay quanh nhà rông trung tâm, kết hợp những nếp nhà sàn mái dốc cao vững chãi.',
+    sourceCitation: 'Kiến trúc cư trú cổ truyền dân tộc Brâu',
+    provenance: 'Tư liệu lịch sử',
+    points: 150
   },
   {
-    "id": "q-dg-5",
-    "localityId": "dak-glei",
-    "difficultyTier": "hieu-biet",
-    "type": "cuisine",
-    "typeLabel": "Ẩm thực núi cao",
-    "prompt": "Món bánh nếp gói lá dong có hình dáng đặc biệt nào thường xuất hiện trong các ngày lễ trọng của người Giẻ Triêng ở Đăk Glei?",
-    "options": [
-      "Bánh sừng trâu",
-      "Bánh pía sầu riêng",
-      "Bánh xèo miền Tây",
-      "Bánh mì kẹp thịt"
+    id: 'q-br-8',
+    localityId: 'bo-y-ngoc-hoi',
+    difficultyTier: 'bac-thay',
+    type: 'scenario',
+    typeLabel: 'Tang ma truyền thống Brâu',
+    prompt:
+      'Tập quán tang ma truyền thống của người Brâu có đặc điểm nào về chiếc quan tài và đồ vật chia cho người đã khuất?',
+    options: [
+      'Quan tài làm từ thân cây khoét rỗng chôn nửa chìm nửa nổi; đồ vật chia cho người chết bị bẻ gãy hoặc chọc thủng một phần',
+      'Quan tài ghép ván mỏng chôn sâu dưới đáy suối; đồ chia giữ nguyên vẹn như mới',
+      'Hỏa táng rồi đặt tro cốt trong tháp gạch trước sân nhà',
+      'Không dùng quan tài mà chỉ bó chiếu rải hoa quanh gốc đa'
     ],
-    "correctIndex": 0,
-    "explanation": "Bánh sừng trâu làm từ gạo nếp nương thơm dẻo gói khéo léo bằng lá dong thành hình chóp sừng cong là lễ vật trang trọng dịp Cha Kchah.",
-    "sourceCitation": "Ẩm thực truyền thống vùng Đăk Glei",
-    "provenance": "Nội dung giới thiệu",
-    "points": 100
+    correctIndex: 0,
+    explanation:
+      'Người Brâu dùng quan tài bằng thân cây gỗ khoét rỗng đặt chôn nửa chìm nửa nổi theo tập quán cổ, đồng thời bẻ gãy hoặc chọc thủng một phần vật dụng chia cho người mất với quan niệm để đồ vật sang thế giới bên kia cùng chủ nhân.',
+    sourceCitation: 'Phong tục tang ma cổ truyền dân tộc Brâu',
+    provenance: 'Tư liệu lịch sử',
+    points: 220
   },
   {
-    "id": "q-dg-6",
-    "localityId": "dak-glei",
-    "difficultyTier": "hieu-biet",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Trong lễ hội Cha Kchah của người Giẻ Triêng ở Đăk Glei, vòng múa Xoang thường di chuyển theo hướng và đội hình nào?",
-    "options": [
-      "Nối thành vòng tròn mở quanh bếp lửa hoặc cây nêu, di chuyển ngược chiều kim đồng hồ",
-      "Đứng tách rời từng hàng thẳng, quay lưng ra ngoài không nắm tay",
-      "Chỉ một người đứng yên trên bục cao đọc văn bản",
-      "Chạy tự do không theo nhịp nhạc cụ"
-    ],
-    "correctIndex": 0,
-    "explanation": "Vòng múa Xoang truyền thống của các dân tộc Bắc Tây Nguyên di chuyển theo vòng tròn ngược chiều kim đồng hồ quanh tâm lễ (bếp lửa/cây nêu) thể hiện sự nối tiếp tuần hoàn và gắn kết cộng đồng.",
-    "sourceCitation": "Nghiên cứu nghệ thuật diễn xướng dân gian Bắc Tây Nguyên",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 100
-  },
-  {
-    "id": "q-dg-7",
-    "localityId": "dak-glei",
-    "difficultyTier": "hieu-biet",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Khi múa Xoang cùng dàn nhạc ống thổi Đinh Tút, ý nghĩa tinh thần quan trọng nhất của động tác nắm tay hoặc nhịp bước đồng đều là gì?",
-    "options": [
-      "Thể hiện tinh thần đoàn kết, bình đẳng và đồng lòng giữa mọi thành viên trong buôn làng",
-      "Thi đấu phân chia thắng thua cá nhân theo bảng điểm",
-      "Chỉ dành cho khách từ xa không cho người làng tham gia",
-      "Phân biệt thứ bậc giàu nghèo theo trang sức"
-    ],
-    "correctIndex": 0,
-    "explanation": "Cả Đinh Tút (mỗi người một ống nứa) lẫn vòng múa Xoang đều nhấn mạnh sự cộng hưởng tập thể: mọi người hòa chung một nhịp bước gắn bó.",
-    "sourceCitation": "Văn hóa lễ hội Giẻ Triêng – Đăk Glei",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 100
-  },
-  {
-    "id": "q-dg-8",
-    "localityId": "dak-glei",
-    "difficultyTier": "con-dan",
-    "type": "history",
-    "typeLabel": "Địa lý – Văn hóa",
-    "prompt": "Dòng sông lớn nào khởi nguồn từ vùng núi cao Đăk Glei rồi chảy xuyên qua Bắc Tây Nguyên trước khi hợp lưu về sông Sê San?",
-    "options": [
-      "Sông Pô Kô",
-      "Sông Hồng",
-      "Sông Hương",
-      "Sông Tiền"
-    ],
-    "correctIndex": 0,
-    "explanation": "Sông Pô Kô bắt nguồn từ vùng núi phía Bắc Đăk Glei, chảy theo hướng Bắc – Nam qua Ngọc Hồi, Đăk Tô, Sa Thầy rồi hợp lưu với sông Đăk Bla thành sông Sê San.",
-    "sourceCitation": "Địa chí thủy văn vùng Đăk Glei – Kon Tum",
-    "provenance": "Tư liệu lịch sử",
-    "points": 150
-  },
-  {
-    "id": "q-dg-9",
-    "localityId": "dak-glei",
-    "difficultyTier": "con-dan",
-    "type": "craft",
-    "typeLabel": "Thủ công truyền thống",
-    "prompt": "Để nan tre đan gùi bền dẻo và chống mối mọt trong điều kiện ẩm lạnh Đăk Glei, đồng bào thường xử lý nan tre bằng cách nào?",
-    "options": [
-      "Gác lên giàn bếp để xông khói lâu ngày trước khi đan",
-      "Ngâm hóa chất công nghiệp có mùi hắc",
-      "Sơn dầu bóng nhiều lớp ngay khi tre còn tươi",
-      "Phơi trong tủ lạnh nhiều tuần"
-    ],
-    "correctIndex": 0,
-    "explanation": "Gác nan tre trên giàn bếp giúp khói và hơi nóng làm khô đều, tạo màu vàng nâu tự nhiên, tăng độ dẻo và chống mối mọt rất hiệu quả.",
-    "sourceCitation": "Thủ công đan lát dân tộc Giẻ Triêng",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 150
-  },
-  {
-    "id": "q-dg-10",
-    "localityId": "dak-glei",
-    "difficultyTier": "con-dan",
-    "type": "scenario",
-    "typeLabel": "Tình huống văn hóa",
-    "prompt": "Một du khách đến thăm nhà rông Đăk Glei muốn tìm hiểu vì sao phụ nữ Giẻ Triêng xưa thường xếp những bó củi ngay ngắn dưới sàn trước khi kết hôn. Giải thích nào đúng nhất?",
-    "options": [
-      "Đó là tập quán “củi hứa hôn” thể hiện sự cần cù, khéo léo và trách nhiệm giữ ấm gia đình",
-      "Dùng để bán đấu giá cho khách du lịch lấy tiền mặt",
-      "Là rào chắn để ngăn người thân trong họ vào thăm nhà",
-      "Chỉ là phế liệu xây dựng bỏ quên sau khi lợp mái"
-    ],
-    "correctIndex": 0,
-    "explanation": "Tập quán củi hứa hôn của người Giẻ Triêng tôn vinh đức tính chăm chỉ, khéo léo và tấm lòng bền chặt đối với gia đình hai bên.",
-    "sourceCitation": "Phong tục tập quán vùng Đăk Glei",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 150
-  },
-  {
-    "id": "q-dg-11",
-    "localityId": "dak-glei",
-    "difficultyTier": "con-dan",
-    "type": "cuisine",
-    "typeLabel": "Sản vật núi cao",
-    "prompt": "Loại dược liệu quý nào mọc tự nhiên dưới tán rừng già quanh dãy Ngọc Linh phía Bắc thuộc vùng Đăk Glei?",
-    "options": [
-      "Hồng đẳng sâm Đăk Glei",
-      "Táo tàu khô",
-      "Hoa oải hương Địa Trung Hải",
-      "Lúa mì ôn đới"
-    ],
-    "correctIndex": 0,
-    "explanation": "Hồng đẳng sâm (sâm dây) vùng Đăk Glei là dược liệu đặc trưng thích nghi tốt với khí hậu mát lạnh vùng núi cao Bắc Tây Quảng Ngãi.",
-    "sourceCitation": "Đặc sản địa phương Tây Quảng Ngãi",
-    "provenance": "Nội dung giới thiệu",
-    "points": 150
-  },
-  {
-    "id": "q-dg-12",
-    "localityId": "dak-glei",
-    "difficultyTier": "con-dan",
-    "type": "history",
-    "typeLabel": "Không gian giao thương",
-    "prompt": "Đèo hiểm trở nổi tiếng nằm ở cửa ngõ phía Bắc của huyện Đăk Glei nối vùng đại ngàn Tây Quảng Ngãi với miền núi Quảng Nam là đèo nào?",
-    "options": [
-      "Đèo Lò Xo",
-      "Đèo Hải Vân",
-      "Đèo Cả",
-      "Đèo Pha Đin"
-    ],
-    "correctIndex": 0,
-    "explanation": "Đèo Lò Xo nằm trên tuyến đường Hồ Chí Minh phía Bắc Đăk Glei, là điểm nhấn địa hình hùng vĩ trên bản đồ Tây Quảng Ngãi.",
-    "sourceCitation": "Địa lý hành chính Tây Quảng Ngãi",
-    "provenance": "Tư liệu lịch sử",
-    "points": 150
-  },
-  {
-    "id": "q-dg-13",
-    "localityId": "dak-glei",
-    "difficultyTier": "con-dan",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Trong vòng múa Xoang của người Giẻ Triêng, nhịp nhún chân và đánh tay nhẹ nhàng mô phỏng điều gì trong đời sống?",
-    "options": [
-      "Nhịp điệu lao động nương rẫy, gieo tỉa hạt giống và sự hòa nhịp với thiên nhiên",
-      "Các động tác nhào lộn xiếc sân khấu hiện đại",
-      "Động tác chèo thuyền trên biển khơi",
-      "Tư thế đứng bất động như tượng đá"
-    ],
-    "correctIndex": 0,
-    "explanation": "Múa Xoang bắt nguồn từ sinh hoạt lao động như phát rẫy, trỉa hạt, giã gạo; động tác tay chân nhịp nhàng tái hiện khát vọng mùa màng tươi tốt.",
-    "sourceCitation": "Nghệ thuật múa dân gian các dân tộc Tây Nguyên",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 150
-  },
-  {
-    "id": "q-dg-14",
-    "localityId": "dak-glei",
-    "difficultyTier": "con-dan",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Vì sao trong nghi lễ cộng đồng tại nhà rông Đăk Glei, đội hình múa Xoang luôn đi cùng đội nhạc công thổi Đinh Tút hoặc đánh chiêng?",
-    "options": [
-      "Vì nhạc cụ dẫn nhịp – giữ tiết tấu linh hồn, còn bước Xoang cụ thể hóa lời mời gọi cộng đồng hòa nhập",
-      "Vì quy định cấm người múa tự giữ nhịp bằng tay chân",
-      "Để át tiếng gió bên ngoài chứ hai đội không liên quan nhau",
-      "Chỉ nhằm mục đích kéo dài thời gian cho đủ buổi tối"
-    ],
-    "correctIndex": 0,
-    "explanation": "Trong diễn xướng Tây Nguyên, âm nhạc (chiêng, Đinh Tút) và múa Xoang là một chỉnh thể thống nhất: tiếng nhạc dẫn đường cho bước chân và kết nối cảm xúc chung.",
-    "sourceCitation": "Không gian văn hóa Cồng chiêng & múa Xoang Tây Nguyên",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 150
-  },
-  {
-    "id": "q-dg-15",
-    "localityId": "dak-glei",
-    "difficultyTier": "bac-thay",
-    "type": "architecture",
-    "typeLabel": "Phân tích chuyên sâu",
-    "prompt": "Vì sao kiến trúc mái khum hình mai rùa của nhà rông Giẻ Triêng được xem là giải pháp khí hậu bản địa tối ưu tại Đăk Glei?",
-    "options": [
-      "Bề mặt mái cong giúp phân tán áp lực gió thung lũng mạnh và giữ nhiệt lượng từ bếp lửa giữa sàn tốt hơn mái phẳng cao vút",
-      "Vì người Giẻ Triêng không biết chặt cây gỗ thẳng dài",
-      "Để chứa nước mưa trực tiếp trên đỉnh mái làm bể bơi",
-      "Để tạo sân đậu trực thăng trên nóc nhà rông"
-    ],
-    "correctIndex": 0,
-    "explanation": "Độ cong khí động học dạng mai rùa giảm lực cản của gió lùa thung lũng Pô Kô, đồng thời thu gọn khoảng không gian phía trên giúp sưởi ấm hiệu quả vào mùa lạnh.",
-    "sourceCitation": "Nghiên cứu thích ứng khí hậu trong kiến trúc cổ truyền Bắc Tây Nguyên",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 220
-  },
-  {
-    "id": "q-dg-16",
-    "localityId": "dak-glei",
-    "difficultyTier": "bac-thay",
-    "type": "instrument",
-    "typeLabel": "Âm học nhạc cụ",
-    "prompt": "Nguyên lý phát âm của dàn ống thổi Đinh Tút khác với sáo ngang thổi lỗ dọc có lưỡi gà ở điểm cốt lõi nào?",
-    "options": [
-      "Thổi trực tiếp vào đầu ống nứa rỗng để tạo cột khí cộng hưởng tương ứng đúng chiều dài từng ống, không có lỗ bấm thay đổi nốt trên thân",
-      "Dùng dây đồng gảy trên hộp đàn gỗ",
-      "Dùng dùi gỗ gõ lên mặt đồng có núm",
-      "Dùng bàn phím điện tử khuếch đại"
-    ],
-    "correctIndex": 0,
-    "explanation": "Mỗi ống Đinh Tút chỉ phát ra một cao độ cố định phụ thuộc vào chiều dài cột không khí bên trong, do đó bắt buộc nhiều người phối hợp mới tạo thành giai điệu hoàn chỉnh.",
-    "sourceCitation": "Nhạc khí học các dân tộc thiểu số Việt Nam",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 220
-  },
-  {
-    "id": "q-dg-17",
-    "localityId": "dak-glei",
-    "difficultyTier": "bac-thay",
-    "type": "festival",
-    "typeLabel": "Ý nghĩa nghi lễ",
-    "prompt": "Trong lễ hội Cha Kchah (Ăn than mới), việc rước than hồng từ bếp chung và lau sửa nông cụ hàm chứa thông điệp văn hóa nào?",
-    "options": [
-      "Khép lại chu kỳ lao động cũ, tri ân công cụ rèn đúc và cầu chúc sinh khí mới cho mùa rẫy tiếp theo",
-      "Thể hiện việc từ bỏ hoàn toàn nghề nông để chuyển sang buôn bán",
-      "Báo hiệu thời điểm cấm đốt lửa trong suốt cả năm sau",
-      "Phân chia lại ranh giới lãnh thổ với các tỉnh đồng bằng"
-    ],
-    "correctIndex": 0,
-    "explanation": "Ngọn lửa mới và nghi thức chăm sóc nông cụ trong Cha Kchah biểu trưng cho sự tái sinh năng lượng lao động, lòng biết ơn thiên nhiên và gắn kết buôn làng.",
-    "sourceCitation": "Tư liệu lễ hội Cha Kchah – Đăk Glei",
-    "provenance": "Tư liệu lịch sử",
-    "points": 220
-  },
-  {
-    "id": "q-dg-18",
-    "localityId": "dak-glei",
-    "difficultyTier": "bac-thay",
-    "type": "history",
-    "typeLabel": "Ngôn ngữ & Tộc người",
-    "prompt": "Cộng đồng Giẻ Triêng ở Đăk Glei thuộc ngữ hệ nào trong bản đồ ngôn ngữ các dân tộc Việt Nam?",
-    "options": [
-      "Ngữ hệ Nam Á (nhánh Môn – Khơ Me)",
-      "Ngữ hệ Hán – Tạng",
-      "Ngữ hệ Ấn – Âu",
-      "Ngữ hệ Thái – Ka Đai"
-    ],
-    "correctIndex": 0,
-    "explanation": "Người Giẻ Triêng (cùng Xơ Đăng, Ba Na, Brâu, Rơ Măm, Hrê) nói ngôn ngữ thuộc ngữ hệ Nam Á (Môn – Khơ Me), khác với người Gia Rai thuộc ngữ hệ Nam Đảo.",
-    "sourceCitation": "Phân loại ngữ hệ các dân tộc Việt Nam",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 220
-  },
-  {
-    "id": "q-dg-19",
-    "localityId": "dak-glei",
-    "difficultyTier": "bac-thay",
-    "type": "scenario",
-    "typeLabel": "Đạo đức bảo tồn",
-    "prompt": "Khi tổ chức trình diễn tái hiện lễ hội Cha Kchah phục vụ giáo dục di sản, nguyên tắc tôn trọng văn hóa nào cần được đặt lên hàng đầu?",
-    "options": [
-      "Tôn trọng lời kể và vai trò dẫn lễ của già làng bản địa, không tự ý pha trộn trang phục hay nghi thức của cộng đồng khác",
-      "Thêm chi tiết nghi lễ tưởng tượng cho kịch tính dù người dân không thực hành",
-      "Thay thế toàn bộ dàn Đinh Tút bằng nhạc nền điện tử sôi động",
-      "Mặc đồng bộ một kiểu áo chung cho tất cả các dân tộc để tiết kiệm"
-    ],
-    "correctIndex": 0,
-    "explanation": "Bảo tồn đúng đắn đòi hỏi tôn trọng chủ thể văn hóa bản địa, giữ đúng đặc trưng trang phục – nhạc cụ – nghi thức vốn có của từng dân tộc.",
-    "sourceCitation": "Nguyên tắc bảo tồn di sản văn hóa phi vật thể",
-    "provenance": "Nội dung giới thiệu",
-    "points": 220
-  },
-  {
-    "id": "q-dg-20",
-    "localityId": "dak-glei",
-    "difficultyTier": "bac-thay",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Trong chiều sâu văn hóa cộng đồng ở Đăk Glei, vòng tròn không khép kín tuyệt đối và không có người đứng “trung tâm trình diễn cá nhân” trong múa Xoang mang ý nghĩa triết lý gì?",
-    "options": [
-      "Biểu trưng cho vòng mở hiếu khách sẵn sàng đón thêm thành viên mới hòa nhập và khẳng định giá trị tập thể ngang bằng nhau",
-      "Do thiếu người múa nên vòng tròn luôn bị hở một đoạn",
-      "Vì quy định không cho phép ai bước vào giữa sân lấy nước uống",
-      "Nhằm giữ khoảng trống cho xe cộ đi xuyên qua giữa lễ hội"
-    ],
-    "correctIndex": 0,
-    "explanation": "Vòng Xoang mở để bất kỳ ai – từ già làng, thanh niên đến khách quý – đều có thể nối tay nhập nhịp mà không phá vỡ cấu trúc bình đẳng của cộng đồng.",
-    "sourceCitation": "Triết lý cộng đồng trong điệu múa Xoang Tây Nguyên",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 220
-  },
-  {
-    "id": "q-by-1",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "hieu-biet",
-    "type": "history",
-    "typeLabel": "Cộng đồng bản địa",
-    "prompt": "Ngôi làng nổi tiếng tại xã Bờ Y (Ngọc Hồi) nơi cộng đồng người Brâu sinh sống tập trung và giữ gìn di sản truyền thống là làng nào?",
-    "options": [
-      "Làng Đăk Mế",
-      "Làng Lệ Thủy",
-      "Làng Chuồn",
-      "Làng Đường Lâm"
-    ],
-    "correctIndex": 0,
-    "explanation": "Làng Đăk Mế (xã Bờ Y, huyện Ngọc Hồi) là địa bàn cư trú tập trung lâu đời của dân tộc Brâu – một trong những dân tộc ít người nhất Việt Nam.",
-    "sourceCitation": "Tư liệu dân tộc học Brâu – Bờ Y, Ngọc Hồi",
-    "provenance": "Tư liệu lịch sử",
-    "points": 100
-  },
-  {
-    "id": "q-by-2",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "hieu-biet",
-    "type": "instrument",
-    "typeLabel": "Báu vật âm nhạc",
-    "prompt": "Bộ nhạc cụ đồng quý giá của người Brâu tại Đăk Mế mang tên gọi là gì và gồm mấy chiếc?",
-    "visualAid": {
-      "kind": "instrument",
-      "ethnicId": "brau",
-      "caption": "Nghe âm sắc trầm hùng đặc trưng của bộ Chiêng Tha người Brâu."
+    id: 'q-br-9',
+    localityId: 'bo-y-ngoc-hoi',
+    difficultyTier: 'bac-thay',
+    type: 'pattern',
+    typeLabel: 'Trang phục & Tập quán xưa',
+    prompt:
+      'Tên gọi trang phục truyền thống nam – nữ của người Brâu và cách nhìn nhận đúng về các tập quán làm đẹp xưa (cưa răng, căng tai, xăm mặt) là gì?',
+    visualAid: {
+      kind: 'pattern',
+      ethnicId: 'brau',
+      caption: 'Sắc phục truyền thống nền đen phối đỏ của dân tộc Brâu.'
     },
-    "options": [
-      "Bộ Chiêng Tha, chỉ gồm 2 chiếc nhưng ngân vang sâu thẳm",
-      "Bộ đàn đá 24 thanh",
-      "Dàn cồng 18 chiếc lớn nhỏ",
-      "Cặp đàn nhị dây tơ"
+    options: [
+      'Nam đóng khố chơ rái, nữ mặc váy quấn chơ lang; tập quán xưa có cưa bằng 4 răng cửa hàm trên, căng tai, xăm mặt nhưng nay lớp trẻ không còn duy trì phổ biến',
+      'Nam đóng khố trắng viền đỏ, nữ mặc áo cộc tay vai thẳng; hiện nay ai cũng vẫn giữ tục cưa răng',
+      'Nam mặc áo dài năm thân, nữ mặc váy đụp; không từng có tập quán xăm mặt hay căng tai',
+      'Nam mặc khố Hpen dham, nữ mặc bộ Ca tuư iu ’nhoh; mọi người hiện vẫn căng tai bằng ngà voi'
     ],
-    "correctIndex": 0,
-    "explanation": "Bộ Chiêng Tha của người Brâu chỉ gồm đúng 2 chiếc (chiêng vợ và chiêng chồng) nhưng giữ vị trí tối linh trong nghi lễ và đời sống cộng đồng.",
-    "sourceCitation": "Hồ sơ Di sản văn hóa phi vật thể Chiêng Tha",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 100
+    correctIndex: 0,
+    explanation:
+      'Trang phục cổ truyền Brâu gồm khố chơ rái (nam) và váy quấn chơ lang (nữ); các tập quán cổ như cưa bằng 4 răng cửa hàm trên, căng tai hay xăm mặt vốn thuộc về phong tục xưa và ngày nay thế hệ trẻ không còn duy trì phổ biến.',
+    sourceCitation: 'Tư liệu trang phục và phong tục xưa – nay dân tộc Brâu',
+    provenance: 'Thông tin nghiên cứu',
+    points: 220
   },
   {
-    "id": "q-by-3",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "hieu-biet",
-    "type": "pattern",
-    "typeLabel": "Thổ cẩm Brâu",
-    "prompt": "Theo bảng đặc điểm tiêu biểu, sắc phục thổ cẩm truyền thống của dân tộc Brâu sử dụng cặp màu chủ đạo nào?",
-    "visualAid": {
-      "kind": "pattern",
-      "ethnicId": "brau",
-      "caption": "Họa tiết thổ cẩm nền đen phối đỏ của dân tộc Brâu."
+    id: 'q-br-10',
+    localityId: 'bo-y-ngoc-hoi',
+    difficultyTier: 'bac-thay',
+    type: 'instrument',
+    typeLabel: 'Chiêng đồng & Táp đinh bổ',
+    prompt:
+      'Kho tàng nhạc cụ truyền thống quý báu của dân tộc Brâu gồm những loại chiêng và đàn đặc trưng nào?',
+    visualAid: {
+      kind: 'instrument',
+      ethnicId: 'brau',
+      caption: 'Âm thanh Chiêng Tha hai chiếc linh thiêng của dân tộc Brâu.'
     },
-    "options": [
-      "Màu đen phối đỏ kết hợp đường viền sóng nước đối xứng",
-      "Toàn thân màu hồng phấn và xanh ngọc bích",
-      "Vải lụa vàng óng thêu rồng phượng",
-      "Màu tím than trơn không có đường viền"
+    options: [
+      '3 loại chiêng đồng (coong, mam, tha) và đàn táp đinh bổ (klông pút)',
+      'Bộ chiêng Arap, đàn T’rưng và sáo Đinh Pơng',
+      'Đàn đá Khánh Sơn, kèn Saranai và trống Paranưng',
+      'Đàn tính Tày, sáo trúc Mèo và khèn bè Thái'
     ],
-    "correctIndex": 0,
-    "explanation": "Trang phục và thổ cẩm người Brâu đặc trưng với tông nền đen tuyền phối các dải màu đỏ thẫm cùng đường viền sóng nước đối xứng trang nghiêm.",
-    "sourceCitation": "Tổng hợp hoa văn thổ cẩm 7 dân tộc bản địa Kon Tum",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 100
+    correctIndex: 0,
+    explanation:
+      'Người Brâu gìn giữ ba bộ chiêng đồng quý là coong, mam và bộ tha (Chiêng Tha 2 chiếc linh thiêng), hòa tấu cùng nhạc cụ ống nứa vỗ hơi táp đinh bổ (klông pút).',
+    sourceCitation: 'Di sản nhạc cụ dân tộc Brâu tại Đắk Mế',
+    provenance: 'Thông tin nghiên cứu',
+    points: 220
+  },
+
+  // =========================================================
+  // CHƯƠNG 3: XƠ ĐĂNG (Xã Măng Ri – Xã Đăk Tô – Xã Đăk Hà) - 10 CÂU HỎI
+  // =========================================================
+  {
+    id: 'q-xd-1',
+    localityId: 'tu-mo-rong-dak-to',
+    difficultyTier: 'hieu-biet',
+    type: 'history',
+    typeLabel: 'Địa bàn & Nhánh địa phương',
+    prompt:
+      'Dân tộc Xơ Đăng cư trú tập trung chủ yếu ở khu vực nào và gồm những nhánh địa phương tiêu biểu nào?',
+    options: [
+      'Chủ yếu tại vùng núi Tây Quảng Ngãi (Kon Tum cũ) và miền núi Quảng Nam cũ, với các nhánh như Xơ Teng, Tơ-đrá, Mơ-nâm, Ca-dong, Hà Lăng',
+      'Chủ yếu ở các huyện Ba Tơ, Minh Long và An Lão với tên gọi duy nhất là Làng Teng',
+      'Tập trung tại vùng châu thổ sông Hồng gồm các nhóm Tày, Nùng, Sán Chay',
+      'Sống ven biển Phú Yên – Khánh Hòa, không chia thành các nhánh địa phương'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Xơ Đăng là dân tộc bản địa đông dân bậc nhất vùng Bắc Tây Nguyên – Tây Quảng Ngãi, hội tụ nhiều nhánh địa phương gắn bó mật thiết như Xơ Teng, Tơ-đrá, Mơ-nâm, Ca-dong và Hà Lăng.',
+    sourceCitation: 'Tư liệu dân tộc học Xơ Đăng vùng Ngọc Linh – Xã Măng Ri',
+    provenance: 'Tư liệu lịch sử',
+    points: 100
   },
   {
-    "id": "q-by-4",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "hieu-biet",
-    "type": "architecture",
-    "typeLabel": "Kiến trúc làng Đăk Mế",
-    "prompt": "Ngôi nhà chung giữa làng Đăk Mế dùng làm nơi sinh hoạt cộng đồng và cất giữ Chiêng Tha của người Brâu là gì?",
-    "visualAid": {
-      "kind": "architecture",
-      "ethnicId": "brau",
-      "caption": "Mặt cắt kiến trúc nhà rông truyền thống tại làng Đăk Mế."
+    id: 'q-xd-2',
+    localityId: 'tu-mo-rong-dak-to',
+    difficultyTier: 'hieu-biet',
+    type: 'craft',
+    typeLabel: 'Địa hình & Sản xuất Xơ Đăng',
+    prompt:
+      'Địa hình cư trú và hoạt động sản xuất truyền thống nổi bật của người Xơ Đăng gắn liền với nét đặc thù nào?',
+    options: [
+      'Vùng núi cao quanh dãy Ngọc Linh và các thung lũng suối; canh tác nương rẫy kết hợp ruộng bậc thang và nổi tiếng với nghề rèn Tơ-đrá',
+      'Đồng bằng phù sa ngập mặn ven biển chuyên nghề làm muối',
+      'Đảo san hô ngoài khơi chuyên đánh bắt cá ngừ đại dương',
+      'Vùng cát trắng bán hoang mạc chuyên chăn thả lạc đà'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Sinh sống trên địa hình đồi núi cao dốc quanh khối núi Ngọc Linh, người Xơ Đăng giỏi làm rẫy, khai khẩn ruộng bậc thang ven khe suối và nổi danh khắp vùng với kỹ nghệ rèn sắt truyền thống của nhóm Tơ-đrá.',
+    sourceCitation: 'Kinh tế – thủ công truyền thống Xơ Đăng',
+    provenance: 'Tư liệu lịch sử',
+    points: 100
+  },
+  {
+    id: 'q-xd-3',
+    localityId: 'tu-mo-rong-dak-to',
+    difficultyTier: 'hieu-biet',
+    type: 'festival',
+    typeLabel: 'Lễ hội nhà rông & Đâm trâu',
+    prompt:
+      'Hai nghi lễ cộng đồng quy mô lớn gắn với sức mạnh đoàn kết và tín ngưỡng của buôn làng Xơ Đăng là gì?',
+    options: [
+      'Lễ hội mừng nhà rông mới và lễ đâm trâu tạ ơn thần linh',
+      'Lễ hội Đua bò Bảy Núi và Lễ hội Nghinh Ông',
+      'Lễ hội Tịch điền và Lễ hội Đền Hùng',
+      'Lễ hội Chùa Hương và Lễ Cầu Ngư'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Khi dựng xong mái nhà rông mới hoặc tạ ơn thần linh sau mùa vụ, buôn làng Xơ Đăng tổ chức lễ mừng nhà rông mới và lễ đâm trâu long trọng nhằm cầu bình an, khẳng định tình đoàn kết cộng đồng.',
+    sourceCitation: 'Lễ hội truyền thống các nhánh Xơ Đăng',
+    provenance: 'Tư liệu lịch sử',
+    points: 100
+  },
+  {
+    id: 'q-xd-4',
+    localityId: 'tu-mo-rong-dak-to',
+    difficultyTier: 'hieu-biet',
+    type: 'festival',
+    typeLabel: 'Nghi lễ làm nương & Cúng lúa',
+    prompt:
+      'Trong chu kỳ sản xuất nương rẫy, các nghi lễ làm nương và cúng lúa theo mùa vụ của người Xơ Đăng thể hiện niềm tin nào?',
+    options: [
+      'Trình báo thần linh từ lúc chọn đất phát rẫy, trỉa hạt, bảo vệ lúa đến khi thu hoạch để cầu mưa thuận gió hòa và giữ gìn nguồn sống',
+      'Chỉ cúng khi thời tiết có tuyết rơi phủ trắng đỉnh núi',
+      'Cấm toàn bộ phụ nữ tham gia bất kỳ công đoạn gieo trồng nào',
+      'Chỉ làm lễ vào buổi trưa nắng gắt mà không cần lễ vật nông sản'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Nghi lễ nông nghiệp Xơ Đăng diễn ra nhịp nhàng theo mùa vụ từ cúng chọn rẫy, tra hạt, cúng máng nước đến mừng lúa mới, gửi gắm lòng biết ơn thiên nhiên và mong ước mùa màng no đủ.',
+    sourceCitation: 'Tín ngưỡng nông nghiệp dân tộc Xơ Đăng',
+    provenance: 'Thông tin nghiên cứu',
+    points: 100
+  },
+  {
+    id: 'q-xd-5',
+    localityId: 'tu-mo-rong-dak-to',
+    difficultyTier: 'con-dan',
+    type: 'music',
+    typeLabel: 'Múa Chiêu & Múa xoang',
+    prompt:
+      'Trong không gian lễ hội trước sân nhà rông, hai điệu múa cộng đồng truyền thống đặc sắc của người Xơ Đăng xoay quanh cây nêu là gì?',
+    visualAid: {
+      kind: 'instrument',
+      ethnicId: 'xo-dang',
+      caption: 'Âm thanh nhạc cụ tre nứa và nhịp điệu lễ hội của người Xơ Đăng.'
     },
-    "options": [
-      "Nhà rông truyền thống người Brâu",
-      "Đình làng mái ngói ba gian hai chái",
-      "Tháp gạch Chăm-pa cổ",
-      "Nhà ống mặt phố"
+    options: [
+      'Điệu múa Chiêu và múa xoang quanh cây nêu',
+      'Múa Sạp và múa Khăn Piêu',
+      'Múa Lân và múa Rối cạn',
+      'Múa Chăm Apsara và múa Quạt'
     ],
-    "correctIndex": 0,
-    "explanation": "Nhà rông Đăk Mế là không gian linh thiêng bảo quản bộ Chiêng Tha và tổ chức các nghi lễ lớn của dân tộc Brâu.",
-    "sourceCitation": "Di sản kiến trúc làng Đăk Mế",
-    "provenance": "Tư liệu lịch sử",
-    "points": 100
+    correctIndex: 0,
+    explanation:
+      'Dưới ánh lửa và nhịp cồng chiêng vang dội trước nhà rông, người Xơ Đăng hòa mình vào điệu múa Chiêu khỏe khoắn của nam giới cùng vòng múa xoang nhịp nhàng quanh cây nêu lễ hội.',
+    sourceCitation: 'Nghệ thuật diễn xướng dân gian Xơ Đăng',
+    provenance: 'Thông tin nghiên cứu',
+    points: 150
   },
   {
-    "id": "q-by-5",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "hieu-biet",
-    "type": "cuisine",
-    "typeLabel": "Ẩm thực biên giới",
-    "prompt": "Món canh dân dã nổi tiếng của đồng bào vùng Ngọc Hồi được nấu trực tiếp trong ống nứa tươi với đọt mây và rau rừng gọi là gì?",
-    "options": [
-      "Canh thụt ống nứa",
-      "Phở bò tái chín",
-      "Bún thang Hà Nội",
-      "Bánh canh cua biển"
+    id: 'q-xd-6',
+    localityId: 'tu-mo-rong-dak-to',
+    difficultyTier: 'con-dan',
+    type: 'scenario',
+    typeLabel: 'Phong tục cưới hỏi Xơ Đăng',
+    prompt:
+      'Nét đặc trưng trong phong tục cưới hỏi truyền thống của cộng đồng Xơ Đăng là gì?',
+    options: [
+      'Thanh niên tự do tìm hiểu qua sinh hoạt cộng đồng, nhờ người làm mối thưa chuyện hai họ và tổ chức lễ cưới trao lễ vật gắn kết gia đình',
+      'Nam nữ hoàn toàn bị cấm tìm hiểu trước khi cưới',
+      'Bắt buộc chỉ tổ chức cưới vào ban đêm tại ngoài nghĩa địa',
+      'Không có sự tham gia của họ hàng hai bên hay già làng'
     ],
-    "correctIndex": 0,
-    "explanation": "Canh thụt là món đặc sản vùng núi Ngọc Hồi: rau rừng, đọt mây, cá suối cho vào ống nứa nấu chín rồi dùng đũa tre thụt nhuyễn quyện vị ngọt bùi tự nhiên.",
-    "sourceCitation": "Ẩm thực truyền thống Tây Quảng Ngãi",
-    "provenance": "Nội dung giới thiệu",
-    "points": 100
+    correctIndex: 0,
+    explanation:
+      'Trong hôn nhân Xơ Đăng, đôi trẻ được tự do tìm hiểu, sau đó nhờ người mai mối đứng ra bàn bạc sính lễ giữa hai gia đình và tổ chức lễ cưới ấm áp trước sự chứng kiến của họ hàng, buôn làng.',
+    sourceCitation: 'Tập quán hôn nhân dân tộc Xơ Đăng',
+    provenance: 'Tư liệu lịch sử',
+    points: 150
   },
   {
-    "id": "q-by-6",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "hieu-biet",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Trong lễ hội làng Đăk Mế khi bộ Chiêng Tha cất tiếng, nhịp bước múa Xoang của người Brâu thường mang sắc thái nào?",
-    "options": [
-      "Nhịp bước khoan thai, trang nghiêm và nhịp nhàng khớp với độ ngân sâu của hai chiếc chiêng",
-      "Nhảy bật cao liên tục theo nhịp trống điện tử nhanh",
-      "Đứng quay lưng lại với sân nhà rông",
-      "Chỉ vỗ tay tại chỗ không bước chân"
-    ],
-    "correctIndex": 0,
-    "explanation": "Vì bộ Chiêng Tha có âm ngân dài trầm hùng, vòng múa Xoang của người Brâu mang tiết tấu khoan thai, chững chạc và tôn kính tổ tiên.",
-    "sourceCitation": "Nghệ thuật trình diễn Chiêng Tha và múa Xoang Đăk Mế",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 100
-  },
-  {
-    "id": "q-by-7",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "hieu-biet",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Múa Xoang trong ngày hội trỉa lúa của người Brâu gửi gắm mong ước thiết thực nào cho buôn làng?",
-    "options": [
-      "Cầu mưa thuận gió hòa, hạt giống nảy mầm khỏe mạnh và cộng đồng bình yên nơi biên giới",
-      "Kêu gọi bỏ hẳn việc trồng lúa nương",
-      "Phân chia tài sản riêng cho từng cá nhân",
-      "Thử nghiệm kỹ thuật múa ballet cổ điển"
-    ],
-    "correctIndex": 0,
-    "explanation": "Múa Xoang gắn chặt với chu kỳ nông nghiệp nương rẫy, bày tỏ lòng biết ơn đất trời và khát vọng mùa trỉa lúa bội thu.",
-    "sourceCitation": "Lễ hội truyền thống người Brâu Ngọc Hồi",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 100
-  },
-  {
-    "id": "q-by-8",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "con-dan",
-    "type": "history",
-    "typeLabel": "Địa danh lịch sử",
-    "prompt": "Khu vực Bờ Y (Ngọc Hồi) nổi tiếng trên bản đồ địa lý Việt Nam vì là điểm giao thoa biên giới giữa ba quốc gia nào?",
-    "options": [
-      "Việt Nam – Lào – Campuchia (Ngã ba Đông Dương)",
-      "Việt Nam – Trung Quốc – Lào",
-      "Việt Nam – Thái Lan – Myanmar",
-      "Việt Nam – Malaysia – Indonesia"
-    ],
-    "correctIndex": 0,
-    "explanation": "Cột mốc ngã ba biên giới tại Bờ Y (Ngọc Hồi) đánh dấu điểm tiếp giáp thiêng liêng giữa ba nước Việt Nam, Lào và Campuchia.",
-    "sourceCitation": "Địa lý hành chính vùng Ngọc Hồi",
-    "provenance": "Tư liệu lịch sử",
-    "points": 150
-  },
-  {
-    "id": "q-by-9",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "con-dan",
-    "type": "festival",
-    "typeLabel": "Phong tục Brâu",
-    "prompt": "Dịp Tết cổ truyền và lễ mừng năm mới gắn với sinh hoạt tâm linh cộng đồng của người Brâu ở Đăk Mế thường được gọi là gì?",
-    "options": [
-      "Tết Chăm Cha B’rí (Tết truyền thống người Brâu)",
-      "Tết Chol Chnam Thmay vùng đồng bằng",
-      "Lễ hội Đâm trâu vùng biển",
-      "Lễ hội Chùa Hương"
-    ],
-    "correctIndex": 0,
-    "explanation": "Chăm Cha B’rí cùng lễ trỉa lúa và cúng nhà rông là những sinh hoạt tín ngưỡng cộng đồng đặc sắc của người Brâu tại Bờ Y.",
-    "sourceCitation": "Văn hóa lễ hội dân tộc Brâu",
-    "provenance": "Tư liệu lịch sử",
-    "points": 150
-  },
-  {
-    "id": "q-by-10",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "con-dan",
-    "type": "craft",
-    "typeLabel": "Trang sức & Thủ công",
-    "prompt": "Bên cạnh sắc phục đen phối đỏ, nét độc đáo truyền thống trên trang sức và tai của người Brâu xưa là gì?",
-    "options": [
-      "Đeo vòng khuyên tai ống tre hoặc ngà cỡ lớn mang dấu ấn bản sắc cổ truyền",
-      "Đội mũ cánh chuồn bằng đồng",
-      "Mang hài thêu kim tuyến vàng",
-      "Cài trâm ngọc trai biển"
-    ],
-    "correctIndex": 0,
-    "explanation": "Các bậc cao niên người Brâu xưa từng lưu giữ tập quán căng dái tai đeo khuyên ống tre hoặc ngà như biểu tượng thẩm mỹ và sức bền truyền thống.",
-    "sourceCitation": "Tư liệu dân tộc học Brâu Việt Nam",
-    "provenance": "Tư liệu lịch sử",
-    "points": 150
-  },
-  {
-    "id": "q-by-11",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "con-dan",
-    "type": "cuisine",
-    "typeLabel": "Ẩm thực lễ hội",
-    "prompt": "Thức uống truyền thống làm từ gạo nếp nương ủ men lá rừng đựng trong ché gốm dùng khi tiếp khách tại Đăk Mế là gì?",
-    "options": [
-      "Rượu cần gạo nếp nương Ngọc Hồi",
-      "Trà sữa trân châu đường đen",
-      "Nước ép táo đóng hộp",
-      "Cà phê espresso Ý"
-    ],
-    "correctIndex": 0,
-    "explanation": "Ché rượu cần ủ từ gạo nếp nương và men lá rừng là biểu tượng hiếu khách không thể thiếu bên vòng chiêng Đăk Mế.",
-    "sourceCitation": "Đặc sản văn hóa ẩm thực Ngọc Hồi",
-    "provenance": "Nội dung giới thiệu",
-    "points": 150
-  },
-  {
-    "id": "q-by-12",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "con-dan",
-    "type": "scenario",
-    "typeLabel": "Giao tiếp văn hóa",
-    "prompt": "Khi đến thăm làng Đăk Mế đúng dịp trưng bày bộ Chiêng Tha cổ, thái độ ứng xử nào thể hiện sự tôn trọng di sản Brâu?",
-    "options": [
-      "Xin phép già làng hoặc người giữ chiêng trước khi chạm vào nhạc cụ và lắng nghe phần giới thiệu nghi thức",
-      "Tự ý dùng vật cứng gõ mạnh vào mặt chiêng để thử độ bền",
-      "Dán nhãn dán quảng cáo lên khung treo chiêng",
-      "Cắt ngang lời giới thiệu của nghệ nhân bằng nhạc điện thoại"
-    ],
-    "correctIndex": 0,
-    "explanation": "Với người Brâu, Chiêng Tha là vật thiêng gắn với tổ tiên; khách thăm cần xin phép và trân trọng quy ước cộng đồng trước khi tiếp xúc.",
-    "sourceCitation": "Quy ước văn hóa cộng đồng làng Đăk Mế",
-    "provenance": "Nội dung giới thiệu",
-    "points": 150
-  },
-  {
-    "id": "q-by-13",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "con-dan",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Trong vòng múa Xoang cùng đồng bào Brâu, động tác tay đưa lên ngang ngực hoặc nắm tay nối vòng biểu đạt ý nghĩa nào?",
-    "options": [
-      "Thể hiện tấm lòng cởi mở, đoàn kết và nâng đỡ lẫn nhau trong cộng đồng ít người",
-      "Ra hiệu lệnh dừng ngay buổi lễ để ra về",
-      "Che giấu danh tính người tham gia",
-      "Thể hiện động tác bơi lội vượt thác"
-    ],
-    "correctIndex": 0,
-    "explanation": "Với cộng đồng rất ít người như Brâu, vòng tay nối nhịp múa Xoang càng mang ý nghĩa gắn bó keo sơn để cùng bảo tồn bản sắc.",
-    "sourceCitation": "Văn hóa cộng đồng dân tộc Brâu",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 150
-  },
-  {
-    "id": "q-by-14",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "con-dan",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Vai trò của người phụ nữ và thanh niên Brâu trong vòng múa Xoang ở sân nhà rông Đăk Mế là gì?",
-    "options": [
-      "Phụ nữ giữ nhịp bước mềm mại hòa quyện cùng âm Chiêng Tha của nam giới, tạo sự cân bằng âm dương trong lễ hội",
-      "Chỉ có người cao tuổi được phép bước vào sân nhà rông",
-      "Phụ nữ không bao giờ được mặc thổ cẩm khi múa Xoang",
-      "Thanh niên đứng ngoài sân không tham gia sinh hoạt làng"
-    ],
-    "correctIndex": 0,
-    "explanation": "Sự kết hợp giữa người đánh Chiêng Tha và đội hình múa Xoang trong sắc phục đen phối đỏ tạo nên tổng hòa nghệ thuật và truyền nối thế hệ.",
-    "sourceCitation": "Tư liệu di sản phi vật thể Brâu",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 150
-  },
-  {
-    "id": "q-by-15",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "bac-thay",
-    "type": "instrument",
-    "typeLabel": "Cấu tạo Chiêng Tha",
-    "prompt": "Điểm đặc biệt nhất về âm sắc của bộ Chiêng Tha 2 chiếc so với dàn chiêng 6–12 chiếc của nhiều dân tộc khác là gì?",
-    "options": [
-      "Hai chiếc chiêng phối hợp tạo ra sóng phách cộng hưởng bồi âm trầm dày, ngân lâu như dàn hòa âm nhiều tầng dù chỉ có 2 nhạc cụ",
-      "Chiêng Tha phát ra âm thanh cao vút như sáo trúc",
-      "Chiêng Tha phải cắm điện mới phát tiếng",
-      "Hai chiếc chiêng luôn đánh lệch hoàn toàn khỏi nhịp lễ"
-    ],
-    "correctIndex": 0,
-    "explanation": "Nhờ kỹ thuật đúc đồng pha đặc biệt và độ chênh tần số tinh tế giữa hai chiếc chiêng vợ – chồng, Chiêng Tha tạo nên bồi âm dập dờn vang xa độc đáo.",
-    "sourceCitation": "Nghiên cứu âm học Chiêng Tha dân tộc Brâu",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 220
-  },
-  {
-    "id": "q-by-16",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "bac-thay",
-    "type": "history",
-    "typeLabel": "Bảo tồn tộc người",
-    "prompt": "Vì sao việc gìn giữ tiếng nói và nghề dệt thổ cẩm tại làng Đăk Mế có ý nghĩa đặc biệt cấp thiết trong bản đồ văn hóa Việt Nam?",
-    "options": [
-      "Vì Brâu là một trong năm dân tộc rất ít người ở Việt Nam; nếu mai một ở Đăk Mế sẽ mất đi một nhánh di sản ngôn ngữ và nghệ thuật độc nhất",
-      "Vì dân tộc Brâu có dân số đông nhất cả nước",
-      "Vì nghề dệt này chỉ phục vụ xuất khẩu công nghiệp nặng",
-      "Vì tiếng Brâu hoàn toàn giống tiếng Anh"
-    ],
-    "correctIndex": 0,
-    "explanation": "Với quy mô dân số nhỏ tập trung tại Đăk Mế, mọi thực hành ngôn ngữ, Chiêng Tha và thổ cẩm đen phối đỏ đều mang giá trị bảo tồn vô giá.",
-    "sourceCitation": "Đề án bảo tồn các dân tộc rất ít người tại Việt Nam",
-    "provenance": "Tư liệu lịch sử",
-    "points": 220
-  },
-  {
-    "id": "q-by-17",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "bac-thay",
-    "type": "pattern",
-    "typeLabel": "Nhận diện bản sắc",
-    "prompt": "Khi thể hiện sắc phục Brâu trên bản đồ văn hóa, vì sao không được gán nhầm tông nền trắng mộc của Rơ Măm hay họa tiết bậc thang Gia Rai cho người Brâu?",
-    "options": [
-      "Mỗi dân tộc có hệ biểu tượng màu sắc – họa tiết riêng (Brâu tiêu biểu nền đen phối đỏ và sóng nước), tránh đồng nhất hóa làm sai lệch bản sắc",
-      "Vì mọi dân tộc đều cấm dùng màu đỏ",
-      "Vì người Brâu không biết dệt vải",
-      "Chỉ vì sở thích cá nhân của người vẽ bản đồ"
-    ],
-    "correctIndex": 0,
-    "explanation": "Tôn trọng sự khác biệt giữa Brâu (đen phối đỏ), Rơ Măm (trắng bông mộc), Hrê (đỏ–đen–trắng Làng Teng)... là nguyên tắc cốt lõi của nghiên cứu văn hóa.",
-    "sourceCitation": "Tổng hợp hoa văn thổ cẩm 7 dân tộc bản địa Kon Tum",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 220
-  },
-  {
-    "id": "q-by-18",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "bac-thay",
-    "type": "festival",
-    "typeLabel": "Nghi thức cộng đồng",
-    "prompt": "Trong tâm thức người Brâu, sự hiện diện của bộ Chiêng Tha trong lễ trỉa lúa hay lễ cầu an mang ý nghĩa kết nối nào?",
-    "options": [
-      "Kết nối giữa thế giới tổ tiên – thần linh với cộng đồng người đang sống tại Đăk Mế",
-      "Đánh dấu ranh giới cấm người làng đi ra khỏi nhà",
-      "Thay thế hoàn toàn tiếng nói hằng ngày",
-      "Dùng để đo độ sâu dòng sông Sê San"
-    ],
-    "correctIndex": 0,
-    "explanation": "Tiếng Chiêng Tha được coi là cầu nối thiêng liêng mời tổ tiên chứng giám, ban phước lành và giữ sự bình yên cho thế hệ con cháu.",
-    "sourceCitation": "Tư liệu tín ngưỡng dân tộc Brâu",
-    "provenance": "Tư liệu lịch sử",
-    "points": 220
-  },
-  {
-    "id": "q-by-19",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "bac-thay",
-    "type": "scenario",
-    "typeLabel": "Giải pháp bảo tồn",
-    "prompt": "Giải pháp nào giúp học sinh trẻ làng Đăk Mế vừa giữ được nghệ thuật truyền thống vừa gắn kết với đời sống hiện đại bền vững nhất?",
-    "options": [
-      "Mở lớp truyền dạy đánh Chiêng Tha, dệt thổ cẩm đen phối đỏ từ nghệ nhân cao niên kết hợp số hóa tư liệu âm thanh – hình ảnh",
-      "Đem toàn bộ chiêng cổ cất kín trong kho không cho thế hệ trẻ tiếp cận",
-      "Xóa bỏ tiếng mẹ đẻ để chỉ học ngoại ngữ",
-      "Phá dỡ nhà rông xây trung tâm thương mại bằng kính"
-    ],
-    "correctIndex": 0,
-    "explanation": "Kết hợp truyền dạy trực tiếp tại buôn làng với lưu trữ số hóa âm sắc và tri thức dân gian giúp di sản sống động trong thế hệ trẻ.",
-    "sourceCitation": "Mô hình bảo tồn văn hóa cộng đồng Tây Nguyên",
-    "provenance": "Nội dung giới thiệu",
-    "points": 220
-  },
-  {
-    "id": "q-by-20",
-    "localityId": "bo-y-ngoc-hoi",
-    "difficultyTier": "bac-thay",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Khi trình diễn múa Xoang cộng đồng tại ngã ba biên giới Bờ Y, sự hòa nhịp giữa động tác vung tay mềm và bước chân vững chãi phản ánh điều gì về tinh thần cư dân biên ải?",
-    "options": [
-      "Vừa giữ sự hiền hòa, mến khách nơi giao thoa văn hóa, vừa khẳng định bản lĩnh bám đất giữ làng bền vững",
-      "Thể hiện tâm lý lo âu, muốn rời bỏ vùng núi cao",
-      "Bắt chước hoàn toàn điệu nhảy hiện đại phương Tây",
-      "Phản ánh việc tách biệt hoàn toàn giữa các thế hệ"
-    ],
-    "correctIndex": 0,
-    "explanation": "Vòng Xoang Đăk Mế là biểu tượng cho sức sống kiên cường nhưng giàu tình cảm và cởi mở của cộng đồng Brâu – Xơ Đăng nơi ngã ba biên giới.",
-    "sourceCitation": "Nghệ thuật múa dân gian vùng biên giới Ngọc Hồi",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 220
-  },
-  {
-    "id": "q-tmr-1",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "hieu-biet",
-    "type": "instrument",
-    "typeLabel": "Nhạc cụ Xơ Đăng",
-    "prompt": "Đàn Klong Put của phụ nữ Xơ Đăng vùng Tu Mơ Rông tạo ra âm thanh bằng cách nào?",
-    "visualAid": {
-      "kind": "instrument",
-      "ethnicId": "xo-dang",
-      "caption": "Nghe âm sắc vỗ hơi cộng hưởng từ ống nứa đàn Klong Put."
+    id: 'q-xd-7',
+    localityId: 'tu-mo-rong-dak-to',
+    difficultyTier: 'con-dan',
+    type: 'architecture',
+    typeLabel: 'Kiến trúc nhà rông Xơ Đăng',
+    prompt:
+      'Kiến trúc nhà rông truyền thống của dân tộc Xơ Đăng có cấu trúc vật liệu và trang trí đặc trưng nào?',
+    visualAid: {
+      kind: 'architecture',
+      ethnicId: 'xo-dang',
+      caption: 'Kết cấu kiến trúc nhà rông truyền thống của dân tộc Xơ Đăng.'
     },
-    "options": [
-      "Chụm hai bàn tay vỗ trước miệng các ống nứa để tạo luồng hơi cộng hưởng",
-      "Dùng vĩ kéo trên bốn dây thép",
-      "Gõ bằng búa sắt lên các thanh đồng",
-      "Thổi trực tiếp vào dăm kèn nhựa"
+    options: [
+      'Kết cấu sàn gỗ vững chãi, mái lợp tranh cao, vách bằng nứa hoặc ván gỗ, trang trí hoa văn khắc chạm cả bên trong lẫn bên ngoài',
+      'Xây tường gạch chịu lực, lợp mái tôn xanh công nghiệp',
+      'Làm hoàn toàn bằng kính cường lực và khung thép tiền chế',
+      'Mái nhà bằng phẳng không có độ dốc, chỉ cao ngang đầu người'
     ],
-    "correctIndex": 0,
-    "explanation": "Không thổi và không gõ vào thân ống, người chơi Klong Put chụm hai bàn tay vỗ không khí trước miệng ống nứa làm cột khí bên trong vang lên trầm ấm.",
-    "sourceCitation": "Nhạc cụ truyền thống Xơ Đăng Tu Mơ Rông",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 100
+    correctIndex: 0,
+    explanation:
+      'Nhà rông Xơ Đăng được dựng từ gỗ rừng, mái tranh dốc cao, sàn gỗ chắc chắn cùng vách nứa/ván gỗ được chạm khắc, trang trí hoa văn truyền thống sinh động ở cả mặt trong và mặt ngoài.',
+    sourceCitation: 'Kiến trúc nhà rông truyền thống người Xơ Đăng',
+    provenance: 'Tư liệu lịch sử',
+    points: 150
   },
   {
-    "id": "q-tmr-2",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "hieu-biet",
-    "type": "pattern",
-    "typeLabel": "Thổ cẩm Xơ Đăng",
-    "prompt": "Theo bảng đặc điểm tiêu biểu, hoa văn thổ cẩm dân tộc Xơ Đăng nổi bật với những màu sắc và họa tiết nào?",
-    "visualAid": {
-      "kind": "pattern",
-      "ethnicId": "xo-dang",
-      "caption": "Hoa văn thổ cẩm tiêu biểu của cộng đồng Xơ Đăng."
+    id: 'q-xd-8',
+    localityId: 'tu-mo-rong-dak-to',
+    difficultyTier: 'bac-thay',
+    type: 'scenario',
+    typeLabel: 'Tang ma & Kiêng kỵ Xơ Đăng',
+    prompt:
+      'Phong tục tang ma và các quy ước kiêng kỵ trong cộng đồng người Xơ Đăng nhằm mục đích cốt lõi nào?',
+    options: [
+      'Tiễn biệt người mất chu đáo theo phong tục và tuân thủ kiêng kỵ làng nhằm giữ sự yên ổn, tránh xui rủi cho buôn làng',
+      'Để khoe khoang địa vị cá nhân bằng lăng tẩm bê tông cao tầng',
+      'Ép buộc cả làng phải di dời nhà cửa sang tỉnh khác ngay lập tức',
+      'Cấm người thân nhắc lại bất kỳ kỷ niệm nào về người đã khuất ngay trong ngày đầu'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Khi có tang hoặc vào ngày kiêng lễ, người Xơ Đăng thực hiện nghi thức tiễn đưa trang nghiêm cùng các điều kiêng kỵ nghiêm ngặt (như kiêng làm rẫy hay ra vào khu vực hành lễ) để bảo vệ bình an chung cho cộng đồng.',
+    sourceCitation: 'Luật tục và tín ngưỡng cộng đồng Xơ Đăng',
+    provenance: 'Thông tin nghiên cứu',
+    points: 220
+  },
+  {
+    id: 'q-xd-9',
+    localityId: 'tu-mo-rong-dak-to',
+    difficultyTier: 'bac-thay',
+    type: 'pattern',
+    typeLabel: 'Trang phục lễ hội Xơ Đăng',
+    prompt:
+      'Điểm nhấn nhận diện đặc trưng trong trang phục lễ hội của đàn ông dân tộc Xơ Đăng là chi tiết nào?',
+    visualAid: {
+      kind: 'pattern',
+      ethnicId: 'xo-dang',
+      caption: 'Hoa văn thổ cẩm sọc đa sắc và sóng sin hoa nhỏ của người Xơ Đăng.'
     },
-    "options": [
-      "Màu xanh đậm, đỏ, xanh lá, xanh nước biển cùng sọc ngang nhiều màu, đường cong hình sin và hoa nhỏ tại điểm uốn",
-      "Chỉ có duy nhất một màu trắng trơn không có họa tiết",
-      "Màu vàng rực in chữ số La Mã",
-      "Họa tiết sóng biển và mỏ neo tàu thủy"
+    options: [
+      'Mặc khố – áo thổ cẩm sọc đa sắc và trong lễ hội thường quấn thêm tấm vải thổ cẩm chéo trên ngực',
+      'Đội mũ cánh chuồn và mặc áo thụng gấm thêu rồng',
+      'Mặc trang phục toàn bộ màu trắng mộc không có sọc màu',
+      'Mặc áo dài ngũ thân màu tím than và đội khăn đóng'
     ],
-    "correctIndex": 0,
-    "explanation": "Thổ cẩm Xơ Đăng tiêu biểu phối các màu xanh đậm, đỏ, xanh lá, xanh nước biển với sọc ngang đa sắc, đường cong hình sin và bông hoa nhỏ ở điểm uốn.",
-    "sourceCitation": "Tổng hợp hoa văn thổ cẩm 7 dân tộc bản địa Kon Tum",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 100
+    correctIndex: 0,
+    explanation:
+      'Bên cạnh sắc phục thổ cẩm phối màu xanh đậm, đỏ, xanh lá, xanh nước biển cùng đường sóng sin hoa nhỏ, đàn ông Xơ Đăng khi dự lễ hội thường quấn thêm một tấm vải thổ cẩm vắt chéo qua ngực đầy trang trọng.',
+    sourceCitation: 'Nghiên cứu trang phục lễ hội dân tộc Xơ Đăng',
+    provenance: 'Thông tin nghiên cứu',
+    points: 220
   },
   {
-    "id": "q-tmr-3",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "hieu-biet",
-    "type": "cuisine",
-    "typeLabel": "Quốc bảo Ngọc Linh",
-    "prompt": "Loài cây dược liệu đặc hữu quý hiếm được ví như “Quốc bảo” sinh trưởng dưới tán rừng già Tu Mơ Rông là cây gì?",
-    "options": [
-      "Sâm Ngọc Linh",
-      "Cây thanh long ruột đỏ",
-      "Cây dừa xiêm lùn",
-      "Cây đước ngập mặn"
+    id: 'q-xd-10',
+    localityId: 'tu-mo-rong-dak-to',
+    difficultyTier: 'bac-thay',
+    type: 'history',
+    typeLabel: 'Già làng & Nghệ nhân Xơ Đăng',
+    prompt:
+      'Trong đời sống xã hội buôn làng Xơ Đăng, già làng và các nghệ nhân giữ vai trò then chốt nào?',
+    options: [
+      'Là chỗ dựa tinh thần, phân xử theo luật tục truyền thống, truyền dạy nghệ thuật cồng chiêng – đan lát – rèn và giữ gìn nếp sinh hoạt nhà rông',
+      'Chỉ phụ trách việc thu thuế hành chính hằng tháng',
+      'Chỉ xuất hiện một lần mỗi mười năm để đổi tên làng mới',
+      'Quản lý giao dịch thương mại quốc tế cho toàn khu vực'
     ],
-    "correctIndex": 0,
-    "explanation": "Sâm Ngọc Linh phát triển tự nhiên dưới tán rừng nguyên sinh ẩm mát trên độ cao 1.200–2.500 m ở sườn núi Ngọc Linh – Tu Mơ Rông.",
-    "sourceCitation": "Địa chí dược liệu Ngọc Linh – Tây Quảng Ngãi",
-    "provenance": "Nội dung giới thiệu",
-    "points": 100
+    correctIndex: 0,
+    explanation:
+      'Già làng là người am hiểu luật tục, giữ gìn kỷ cương đoàn kết buôn làng, còn các nghệ nhân trực tiếp truyền lửa nghề thủ công, nhạc cụ và ký ức văn hóa cho thế hệ trẻ quanh mái nhà rông Xơ Đăng.',
+    sourceCitation: 'Thiết chế tự quản buôn làng Xơ Đăng',
+    provenance: 'Thông tin nghiên cứu',
+    points: 220
+  },
+
+  // =========================================================
+  // CHƯƠNG 4: HRÊ (Xã Măng Đen – Xã Kon Plông) - 10 CÂU HỎI
+  // =========================================================
+  {
+    id: 'q-hr-1',
+    localityId: 'mang-den-kon-plong',
+    difficultyTier: 'hieu-biet',
+    type: 'history',
+    typeLabel: 'Địa bàn cư trú Hrê',
+    prompt:
+      'Địa bàn sinh sống tập trung chủ yếu của dân tộc Hrê nằm ở những khu vực nào?',
+    options: [
+      'Các huyện Sơn Hà, Ba Tơ, Minh Long (Quảng Ngãi), An Lão (Bình Định) và một phần ở Kon Plông',
+      'Vùng đồng bằng sông Hồng và trung du Bắc Bộ',
+      'Các huyện biên giới Tây Nam thuộc tỉnh Tây Ninh và An Giang',
+      'Vùng núi đá vôi Đồng Văn – Mèo Vạc thuộc Hà Giang'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Người Hrê là cư dân bản địa đông đảo nhất ở miền núi tỉnh Quảng Ngãi (tập trung tại Ba Tơ, Sơn Hà, Minh Long), mở rộng sang huyện An Lão (Bình Định) và một bộ phận cư trú tại Kon Plông.',
+    sourceCitation: 'Địa chí văn hóa dân tộc Hrê Quảng Ngãi – Kon Plông',
+    provenance: 'Tư liệu lịch sử',
+    points: 100
   },
   {
-    "id": "q-tmr-4",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "hieu-biet",
-    "type": "festival",
-    "typeLabel": "Nghi lễ giữ nước",
-    "prompt": "Lễ hội truyền thống gắn liền với việc tu sửa hệ thống dẫn nước tre nứa đầu nguồn và cầu rừng xanh của người Xơ Đăng là lễ nào?",
-    "options": [
-      "Lễ cúng máng nước",
-      "Lễ hội đua bò Bảy Núi",
-      "Lễ hội chọi trâu Đồ Sơn",
-      "Lễ hội Nghinh Ông miền biển"
+    id: 'q-hr-2',
+    localityId: 'mang-den-kon-plong',
+    difficultyTier: 'hieu-biet',
+    type: 'craft',
+    typeLabel: 'Nông nghiệp & Cây lúa Hrê',
+    prompt:
+      'Đặc trưng trong hoạt động sản xuất nông nghiệp và nghi lễ cây lúa của người Hrê là gì?',
+    options: [
+      'Kết hợp canh tác lúa nước ở các thung lũng ven sông suối với làm nương rẫy, thực hiện các nghi lễ cúng thần lúa theo chu kỳ mùa vụ',
+      'Chỉ đánh bắt hải sản xa bờ, hoàn toàn không trồng lúa',
+      'Chỉ trồng cây công nghiệp dài ngày mà không có nghi lễ nông nghiệp',
+      'Canh tác lúa nước hoàn toàn bằng máy móc từ thời cổ'
     ],
-    "correctIndex": 0,
-    "explanation": "Lễ cúng máng nước thể hiện lòng biết ơn thần nước, nâng cao ý thức giữ rừng đầu nguồn bảo vệ dòng nước sạch cho toàn buôn làng.",
-    "sourceCitation": "Lễ hội truyền thống người Xơ Đăng",
-    "provenance": "Tư liệu lịch sử",
-    "points": 100
+    correctIndex: 0,
+    explanation:
+      'Khác với nhiều tộc người thuần rẫy cao nguyên, người Hrê sớm phát triển nghề làm ruộng nước dọc các thung lũng sông Trà Khúc, sông Vệ, sông Re kết hợp nương rẫy cùng hệ thống nghi lễ tôn vinh cây lúa.',
+    sourceCitation: 'Văn hóa nông nghiệp truyền thống người Hrê',
+    provenance: 'Tư liệu lịch sử',
+    points: 100
   },
   {
-    "id": "q-tmr-5",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "hieu-biet",
-    "type": "architecture",
-    "typeLabel": "Nhà rông Xơ Đăng",
-    "prompt": "Yếu tố trung tâm luôn được giữ ấm trong ngôi nhà rông cộng đồng của đồng bào Xơ Đăng là gì?",
-    "visualAid": {
-      "kind": "architecture",
-      "ethnicId": "xo-dang",
-      "caption": "Sơ đồ nhà rông Xơ Đăng với nóc trang trí sừng và bếp lửa."
+    id: 'q-hr-3',
+    localityId: 'mang-den-kon-plong',
+    difficultyTier: 'hieu-biet',
+    type: 'festival',
+    typeLabel: 'Lễ đâm trâu & Tết tháng 10',
+    prompt:
+      'Lễ hội lớn nhất trong đời sống cộng đồng Hrê và thời điểm bà con thường ăn Tết sau mùa thu hoạch là khi nào?',
+    options: [
+      'Lễ đâm trâu là lễ hội lớn nhất; Tết truyền thống (mừng cơm mới) thường diễn ra sau vụ thu hoạch khoảng tháng 10 âm lịch',
+      'Lễ hội đua thuyền rồng tổ chức vào đúng dịp rằm tháng Giêng',
+      'Lễ hội chọi trâu tổ chức vào giữa mùa hè tháng Sáu',
+      'Lễ hội thả đèn trời vào đêm Giao thừa dương lịch hằng năm'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Lễ đâm trâu là nghi lễ cộng đồng quy mô lớn nhất của người Hrê để tạ ơn thần linh và cầu an, còn dịp Tết mừng mùa màng thắng lợi thường được tổ chức sau thu hoạch vào khoảng tháng 10.',
+    sourceCitation: 'Lễ hội truyền thống dân tộc Hrê',
+    provenance: 'Tư liệu lịch sử',
+    points: 100
+  },
+  {
+    id: 'q-hr-4',
+    localityId: 'mang-den-kon-plong',
+    difficultyTier: 'hieu-biet',
+    type: 'architecture',
+    typeLabel: 'Nhà sàn truyền thống Hrê',
+    prompt:
+      'Kiến trúc nhà ở và không gian sinh hoạt truyền thống của làng người Hrê có đặc điểm nào sau đây?',
+    visualAid: {
+      kind: 'architecture',
+      ethnicId: 'hre',
+      caption: 'Kiến trúc nhà sàn 3–5 gian có hiên dệt vải của người Hrê.'
     },
-    "options": [
-      "Bếp lửa thiêng giữa sàn nhà rông",
-      "Bể cá cảnh bằng kính",
-      "Quầy thu ngân siêu thị",
-      "Sân khấu đèn neon"
+    options: [
+      'Ở nhà sàn dài bằng gỗ, tre nứa, mái lợp lá cọ hoặc tranh có hiên rộng để giã gạo, dệt vải và sinh hoạt cộng đồng làng gắn với nhà sàn, bến nước',
+      'Dựng nhà rông mái nhọn cao vút 18 m hình lưỡi rìu làm nơi sinh hoạt chính',
+      'Toàn bộ dân làng sống trong các căn nhà trệt trình tường đất dày',
+      'Dựng nhà nổi trên mặt hồ thủy điện không có cột chống'
     ],
-    "correctIndex": 0,
-    "explanation": "Bếp lửa giữa nhà rông Xơ Đăng sưởi ấm không gian, là nơi tụ họp bàn việc làng và kể chuyện sử thi, luật tục.",
-    "sourceCitation": "Kiến trúc nhà rông Xơ Đăng",
-    "provenance": "Tư liệu lịch sử",
-    "points": 100
+    correctIndex: 0,
+    explanation:
+      'Người Hrê không dựng kiểu nhà rông cao vút như người Ba Na hay Xơ Đăng; không gian cư trú đặc trưng của họ là những nếp nhà sàn truyền thống thoáng rộng, hiên nhà là nơi dệt thổ cẩm và gắn kết sinh hoạt làng.',
+    sourceCitation: 'Kiến trúc nhà sàn truyền thống dân tộc Hrê',
+    provenance: 'Tư liệu lịch sử',
+    points: 100
   },
   {
-    "id": "q-tmr-6",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "hieu-biet",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Trong lễ cúng máng nước của người Xơ Đăng vùng Tu Mơ Rông, điệu múa Xoang tập thể quanh máng nước hoặc cây nêu biểu đạt điều gì?",
-    "options": [
-      "Niềm vui đón nguồn nước mới tinh khiết và lời tạ ơn thần linh, rừng thiêng Ngọc Linh",
-      "Lời than phiền về việc phải đi lấy nước xa",
-      "Nghi thức cấm không cho ai uống nước suối",
-      "Cuộc thi chạy tiếp sức đường dài"
+    id: 'q-hr-5',
+    localityId: 'mang-den-kon-plong',
+    difficultyTier: 'con-dan',
+    type: 'scenario',
+    typeLabel: 'Cưới hỏi & Gia đình Hrê',
+    prompt:
+      'Trong phong tục cưới hỏi và đời sống gia đình người Hrê, món quà ý nghĩa nào thường được người mẹ chuẩn bị trao cho con gái khi về nhà chồng?',
+    options: [
+      'Bộ váy áo thổ cẩm truyền thống do chính tay người mẹ dệt hoặc gìn giữ',
+      'Một chiếc thuyền gỗ lớn dùng để đánh cá biển',
+      'Một bộ đồ gốm sứ men ngọc nhập từ miền xuôi',
+      'Chỉ trao tiền mặt mà không có lễ vật truyền thống'
     ],
-    "correctIndex": 0,
-    "explanation": "Điệu múa Xoang sau khi dựng lại máng nước tre là khoảnh khắc cả buôn cùng vui mừng đón dòng nước sạch và cam kết bảo vệ rừng.",
-    "sourceCitation": "Nghiên cứu lễ cúng máng nước Xơ Đăng",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 100
+    correctIndex: 0,
+    explanation:
+      'Trong hôn nhân người Hrê, người mẹ thường trao tặng con gái đi lấy chồng bộ váy áo thổ cẩm truyền thống như lời chúc hạnh phúc và sự tiếp nối nét đẹp khéo léo của phụ nữ trong gia đình.',
+    sourceCitation: 'Phong tục cưới hỏi người Hrê',
+    provenance: 'Tư liệu lịch sử',
+    points: 150
   },
   {
-    "id": "q-tmr-7",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "hieu-biet",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Trong sinh hoạt cộng đồng Xơ Đăng, động tác tay đưa lên hạ xuống uyển chuyển khi múa Xoang thường gợi liên tưởng tới hình ảnh nào?",
-    "options": [
-      "Cánh chim chao lượn giữa đại ngàn và ngọn sóng gió lùa trên nương lúa",
-      "Động tác đánh máy chữ văn phòng",
-      "Động tác chèo xuồng máy trên sông lớn",
-      "Tư thế đứng nghiêm không cử động tay"
-    ],
-    "correctIndex": 0,
-    "explanation": "Cánh tay mềm mại của người múa Xoang tựa cánh chim đại ngàn và làn lúa đung đưa, hòa nhịp cùng tiếng cồng chiêng.",
-    "sourceCitation": "Nghệ thuật múa dân gian Xơ Đăng",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 100
-  },
-  {
-    "id": "q-tmr-8",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "con-dan",
-    "type": "craft",
-    "typeLabel": "Nghề rèn cổ truyền",
-    "prompt": "Nhóm địa phương nào trong cộng đồng Xơ Đăng nổi tiếng khắp Bắc Tây Nguyên với kỹ nghệ rèn rựa, dao đi rừng bằng ống thổi hơi hai xi-lanh?",
-    "options": [
-      "Nhóm Xơ Đăng Tơ-đrá",
-      "Nhóm Chăm H’roi vùng biển",
-      "Nhóm Dao Đỏ miền Bắc",
-      "Nhóm Khmer đồng bằng"
-    ],
-    "correctIndex": 0,
-    "explanation": "Nhóm Tơ-đrá thuộc dân tộc Xơ Đăng có truyền thống luyện sắt và rèn nông cụ sắc bén từ lò rèn thủ công ống thổi tre gỗ.",
-    "sourceCitation": "Tư liệu thủ công truyền thống Xơ Đăng",
-    "provenance": "Tư liệu lịch sử",
-    "points": 150
-  },
-  {
-    "id": "q-tmr-9",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "con-dan",
-    "type": "history",
-    "typeLabel": "Đỉnh núi thiêng",
-    "prompt": "Ngọn núi cao nhất dãy Trường Sơn Nam nằm giữa vùng Tu Mơ Rông – Đăk Glei – Kon Plông đạt độ cao khoảng bao nhiêu mét?",
-    "options": [
-      "Đỉnh Ngọc Linh cao 2.598 m",
-      "Đỉnh Phan Xi Păng cao 3.143 m",
-      "Núi Bà Đen cao 986 m",
-      "Núi Ngũ Hành Sơn cao 108 m"
-    ],
-    "correctIndex": 0,
-    "explanation": "Đỉnh Ngọc Linh cao 2.598 m là nóc nhà của vùng Tây Quảng Ngãi và Bắc Tây Nguyên, gắn liền với đời sống tâm linh và hệ sinh thái rừng già.",
-    "sourceCitation": "Địa lý tự nhiên khối núi Ngọc Linh",
-    "provenance": "Tư liệu lịch sử",
-    "points": 150
-  },
-  {
-    "id": "q-tmr-10",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "con-dan",
-    "type": "cuisine",
-    "typeLabel": "Ẩm thực Xơ Đăng",
-    "prompt": "Vì sao cơm lam của người Xơ Đăng nấu trong ống nứa non lại có hương vị thơm dẻo đặc biệt?",
-    "options": [
-      "Nhờ lớp màng lụa mỏng bên trong ống nứa non ôm lấy hạt gạo nếp nương khi nướng trên than hồng",
-      "Vì trộn thêm đường hóa học và hương liệu nhân tạo",
-      "Vì nấu bằng nồi áp suất điện không dùng ống tre",
-      "Vì dùng gạo tẻ ngâm nước muối biển đặc"
-    ],
-    "correctIndex": 0,
-    "explanation": "Ống nứa non chứa độ ẩm tự nhiên và lớp màng mỏng thơm dịu giúp hạt nếp nương chín đều, dẻo thơm hương tre núi.",
-    "sourceCitation": "Văn hóa ẩm thực Xơ Đăng",
-    "provenance": "Nội dung giới thiệu",
-    "points": 150
-  },
-  {
-    "id": "q-tmr-11",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "con-dan",
-    "type": "pattern",
-    "typeLabel": "Ý nghĩa hoa văn",
-    "prompt": "Đường cong hình sin và những bông hoa nhỏ tại điểm uốn trên tấm thổ cẩm Xơ Đăng gợi nhắc hình ảnh gì của quê hương Tu Mơ Rông?",
-    "options": [
-      "Dòng suối uốn lượn quanh triền núi và cỏ hoa nở bên nương rẫy đại ngàn",
-      "Đường ray tàu cao tốc ngầm",
-      "Bảng mạch máy tính công nghiệp",
-      "Sóng biển Đông ngoài khơi"
-    ],
-    "correctIndex": 0,
-    "explanation": "Đường cong hình sin điểm hoa nhỏ phản ánh trực quan cảnh quan núi đồi trập trùng, dòng suối uốn lượn và thiên nhiên tươi xanh vùng Xơ Đăng.",
-    "sourceCitation": "Nghệ thuật tạo hình thổ cẩm Xơ Đăng",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 150
-  },
-  {
-    "id": "q-tmr-12",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "con-dan",
-    "type": "scenario",
-    "typeLabel": "Bảo vệ môi trường",
-    "prompt": "Luật tục truyền thống về giữ rừng đầu nguồn của đồng bào Xơ Đăng mang lại bài học sinh thái giá trị nào cho ngày nay?",
-    "options": [
-      "Bảo vệ rừng đầu nguồn chính là giữ nguồn nước sạch, chống sạt lở và giữ môi trường sống cho Sâm Ngọc Linh",
-      "Cho phép đốt sạch rừng nguyên sinh để làm bãi đỗ xe",
-      "Khai thác tận diệt toàn bộ cây sâm non trong một mùa",
-      "Chặn dòng suối không cho chảy xuống hạ lưu"
-    ],
-    "correctIndex": 0,
-    "explanation": "Tri thức bản địa coi rừng đầu nguồn là tài sản thiêng giúp bảo tồn đa dạng sinh học, giữ nước và phát triển sinh kế bền vững dưới tán rừng.",
-    "sourceCitation": "Tri thức bản địa bảo vệ rừng vùng Tu Mơ Rông",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 150
-  },
-  {
-    "id": "q-tmr-13",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "con-dan",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Trong không gian nhà rông Xơ Đăng, vì sao vòng múa Xoang có thể kết hợp lúc cùng đàn Klong Put lúc cùng dàn cồng chiêng?",
-    "options": [
-      "Vì bước nhịp cơ bản của múa Xoang linh hoạt theo nhịp chẵn đều của cả âm thanh vỗ ống nứa lẫn tiếng chiêng đồng",
-      "Vì người múa chỉ đứng một chỗ không cần nghe nhạc",
-      "Vì đàn Klong Put phát ra tiếng giống hệt trống điện tử",
-      "Vì chỉ múa khi trời mưa to bão lớn"
-    ],
-    "correctIndex": 0,
-    "explanation": "Nhịp Xoang có tính thích ứng cao: dịu dàng, thư thái khi hòa cùng Klong Put của các cô gái và rộn ràng, mạnh mẽ khi hòa với dàn chiêng lễ hội.",
-    "sourceCitation": "Diễn xướng dân gian Xơ Đăng",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 150
-  },
-  {
-    "id": "q-tmr-14",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "con-dan",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Ý nghĩa xã hội của việc người cao tuổi, phụ nữ và trẻ em cùng nắm tay nối bước trong vòng múa Xoang Xơ Đăng là gì?",
-    "options": [
-      "Truyền trao trực tiếp ký ức nhịp điệu từ thế hệ già làng xuống lớp trẻ qua trải nghiệm cộng đồng sống động",
-      "Bắt buộc trẻ em phải thi sát hạch khắt khe mới được dự lễ",
-      "Tách riêng nam nữ đứng ở hai ngọn đồi khác nhau",
-      "Chấm dứt toàn bộ các hoạt động kể chuyện bên bếp lửa"
-    ],
-    "correctIndex": 0,
-    "explanation": "Vòng Xoang là “trường học văn hóa” tự nhiên nơi trẻ em học bước chân, cảm âm chiêng và học cách hòa mình vào cộng đồng.",
-    "sourceCitation": "Không gian văn hóa Cồng chiêng Tây Nguyên",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 150
-  },
-  {
-    "id": "q-tmr-15",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "bac-thay",
-    "type": "instrument",
-    "typeLabel": "Cơ chế âm học",
-    "prompt": "Về mặt vật lý âm học, điều gì quyết định cao độ trầm hay bổng khác nhau giữa các ống nứa của đàn Klong Put?",
-    "options": [
-      "Chiều dài và đường kính cột khí bên trong mỗi ống nứa: ống càng dài âm cộng hưởng càng trầm, ống ngắn âm càng cao",
-      "Màu sơn bên ngoài vỏ ống nứa",
-      "Loại vải người chơi đang mặc trên người",
-      "Nhiệt độ của ché rượu cần đặt ở góc phòng"
-    ],
-    "correctIndex": 0,
-    "explanation": "Klong Put là hệ cộng hưởng ống hở/nửa kín; sóng đứng hình thành phụ thuộc trực tiếp vào chiều dài ống nứa giúp người Xơ Đăng chỉnh âm chuẩn thang ngũ cung.",
-    "sourceCitation": "Âm học nhạc cụ tre nứa Tây Nguyên",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 220
-  },
-  {
-    "id": "q-tmr-16",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "bac-thay",
-    "type": "history",
-    "typeLabel": "Nhóm địa phương Xơ Đăng",
-    "prompt": "Nhóm địa phương nào sau đây KHÔNG thuộc các nhánh hợp thành cộng đồng dân tộc Xơ Đăng?",
-    "options": [
-      "Nhóm Chăm Ninh Thuận",
-      "Nhóm Xơ Teng",
-      "Nhóm Tơ-đrá",
-      "Nhóm Mơ-nâm"
-    ],
-    "correctIndex": 0,
-    "explanation": "Cộng đồng Xơ Đăng gồm các nhóm địa phương như Xơ Teng, Tơ-đrá, Mơ-nâm, Ca-dong, Hà Lăng; còn Chăm là một dân tộc riêng khác ngữ hệ.",
-    "sourceCitation": "Dân tộc học Xơ Đăng Tây Nguyên",
-    "provenance": "Tư liệu lịch sử",
-    "points": 220
-  },
-  {
-    "id": "q-tmr-17",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "bac-thay",
-    "type": "pattern",
-    "typeLabel": "Thẩm mỹ học thổ cẩm",
-    "prompt": "Lưu ý khoa học nào quan trọng khi giới thiệu bảng màu xanh đậm – đỏ – xanh lá – xanh nước biển và họa tiết sóng sin hoa nhỏ của thổ cẩm Xơ Đăng?",
-    "options": [
-      "Đây là những đặc điểm tiêu biểu phổ biến để nhận diện phong cách Xơ Đăng, không phải quy chuẩn cứng duy nhất cho mọi nhóm hay mọi địa phương",
-      "Mọi tấm vải Xơ Đăng ở mọi thời đại bắt buộc giống hệt nhau từng milimét",
-      "Người Xơ Đăng bị cấm dệt bất kỳ hoa văn nào ngoài một mẫu duy nhất",
-      "Đây là họa tiết nhập khẩu nguyên bản từ châu Âu"
-    ],
-    "correctIndex": 0,
-    "explanation": "Văn hóa dệt thủ công luôn có biến thể tinh tế theo từng nhóm (Xơ Teng, Tơ-đrá, Mơ-nâm...) và bàn tay nghệ nhân; bảng màu là đặc điểm tiêu biểu nhận diện.",
-    "sourceCitation": "Nguyên tắc khoa học nghiên cứu thổ cẩm 7 dân tộc",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 220
-  },
-  {
-    "id": "q-tmr-18",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "bac-thay",
-    "type": "craft",
-    "typeLabel": "Kỹ thuật rèn Tơ-đrá",
-    "prompt": "Cấu tạo ống thổi hai xi-lanh song song trong lò rèn truyền thống Tơ-đrá nhằm giải quyết bài toán kỹ thuật nào?",
-    "options": [
-      "Tạo luồng gió thổi liên tục ổn định vào lò than (khi một pít-tông kéo lên hút khí thì pít-tông kia đẩy xuống thổi gió), giúp đạt nhiệt độ rèn cao",
-      "Để phun nước dập tắt lò than nhanh hơn",
-      "Để bơm nước tưới rau từ giếng sâu",
-      "Dùng làm nhạc cụ thổi thay thế cồng chiêng"
-    ],
-    "correctIndex": 0,
-    "explanation": "Cơ chế đẩy luân phiên của hai xi-lanh đứng bằng thân gỗ/tre tạo dòng khí liên tục không ngắt quãng, chứng minh trình độ cơ khí dân gian xuất sắc của người Tơ-đrá.",
-    "sourceCitation": "Lịch sử kỹ thuật thủ công Tây Nguyên",
-    "provenance": "Tư liệu lịch sử",
-    "points": 220
-  },
-  {
-    "id": "q-tmr-19",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "bac-thay",
-    "type": "scenario",
-    "typeLabel": "Phát triển bền vững",
-    "prompt": "Sự kết hợp giữa bảo tồn Sâm Ngọc Linh dưới tán rừng và du lịch trải nghiệm Klong Put – nhà rông Xơ Đăng tại Tu Mơ Rông mang lại lợi ích kép nào?",
-    "options": [
-      "Người dân vừa có thu nhập bảo vệ tán rừng nguyên sinh cho sâm phát triển, vừa có động lực gìn giữ nhạc cụ – thổ cẩm truyền thống",
-      "Giúp chặt bỏ hết rừng tự nhiên để trồng cây công nghiệp ngắn ngày",
-      "Khuyến khích người dân bỏ hoàn toàn ngôn ngữ mẹ đẻ",
-      "Biến nhà rông thành nhà kho chứa xi măng"
-    ],
-    "correctIndex": 0,
-    "explanation": "Kinh tế dưới tán rừng gắn với du lịch văn hóa có trách nhiệm giúp bảo vệ hệ sinh thái Ngọc Linh và nâng cao vị thế văn hóa Xơ Đăng.",
-    "sourceCitation": "Định hướng phát triển bền vững vùng Tu Mơ Rông",
-    "provenance": "Nội dung giới thiệu",
-    "points": 220
-  },
-  {
-    "id": "q-tmr-20",
-    "localityId": "tu-mo-rong-dak-to",
-    "difficultyTier": "bac-thay",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Khi vòng múa Xoang Xơ Đăng khép lại nghi lễ mừng lúa mới quanh cây nêu, ý nghĩa tâm linh sâu xa của việc bước trọn vòng lễ là gì?",
-    "options": [
-      "Xác lập sự hòa hợp giữa con người – rừng núi Ngọc Linh – thần linh, gửi gắm niềm tin vào chu kỳ mùa màng mới bình an",
-      "Đánh dấu việc chấm dứt mọi mối quan hệ với các nóc nhà lân cận",
-      "Chứng tỏ người dẫn đầu đã chiến thắng toàn bộ thành viên khác",
-      "Xác nhận việc chuyển đổi toàn bộ điệu múa sang phong cách hiện đại"
-    ],
-    "correctIndex": 0,
-    "explanation": "Vòng Xoang khép trọn một chu kỳ lễ nghi như lời cam kết bảo vệ rừng, giữ hòa khí cộng đồng và đón năm canh tác thuận lợi.",
-    "sourceCitation": "Biểu tượng học trong múa Xoang Xơ Đăng",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 220
-  },
-  {
-    "id": "q-md-1",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "hieu-biet",
-    "type": "pattern",
-    "typeLabel": "Di sản Làng Teng",
-    "prompt": "Ba màu kinh điển cùng họa tiết biểu trưng nổi tiếng của thổ cẩm Làng Teng (dân tộc Hrê) được công nhận Di sản quốc gia là gì?",
-    "visualAid": {
-      "kind": "pattern",
-      "ethnicId": "hre",
-      "caption": "Hoa văn mắt chim ba sắc đỏ – đen – trắng của thổ cẩm Làng Teng."
+    id: 'q-hr-6',
+    localityId: 'mang-den-kon-plong',
+    difficultyTier: 'con-dan',
+    type: 'pattern',
+    typeLabel: 'Trang phục 3 màu Hrê',
+    prompt:
+      'Trang phục truyền thống của người Hrê nổi bật với 3 gam màu chủ đạo nào và tên gọi bộ thổ cẩm, khố nam truyền thống là gì?',
+    visualAid: {
+      kind: 'pattern',
+      ethnicId: 'hre',
+      caption: 'Thổ cẩm 3 màu đen – trắng – đỏ truyền thống của dân tộc Hrê.'
     },
-    "options": [
-      "Màu đỏ – đen – trắng với họa tiết mắt chim hình thoi và đường viền zích zắc",
-      "Màu xanh dương – vàng neon với họa tiết chữ số",
-      "Vải nhung tím trơn không hoa văn",
-      "Lụa trắng in hoa anh đào"
+    options: [
+      'Ba màu đen – trắng – đỏ trên nền đen chủ đạo; bộ thổ cẩm gọi là Ca tuư iu ’nhoh, khố nam gọi là Hpen dham',
+      'Năm màu đen – đỏ – vàng – xanh – trắng rực rỡ',
+      'Màu trắng bông mộc nguyên bản điểm viền đen mảnh',
+      'Màu chàm xanh nhạt kết hợp hoa văn thêu chỉ bạc toàn thân'
     ],
-    "correctIndex": 0,
-    "explanation": "Thổ cẩm Làng Teng của người Hrê nổi tiếng với ba sắc đỏ – đen – trắng và họa tiết mắt chim hình thoi tinh xảo.",
-    "sourceCitation": "Hồ sơ Di sản Quốc gia Nghề dệt thổ cẩm Làng Teng",
-    "provenance": "Tư liệu lịch sử",
-    "points": 100
+    correctIndex: 0,
+    explanation:
+      'Thổ cẩm Hrê sử dụng ba sắc màu truyền thống đen, trắng, đỏ với nền đen chủ đạo; trong đó trang phục thổ cẩm mang tên gọi Ca tuư iu ’nhoh và chiếc khố nam truyền thống là Hpen dham.',
+    sourceCitation: 'Nghiên cứu trang phục truyền thống dân tộc Hrê',
+    provenance: 'Thông tin nghiên cứu',
+    points: 150
   },
   {
-    "id": "q-md-2",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "hieu-biet",
-    "type": "instrument",
-    "typeLabel": "Nhạc cụ Hrê",
-    "prompt": "Cây đàn dây có hộp cộng hưởng bằng nửa quả bầu khô úp vào ngực người chơi để tạo tiếng ngân rung của đồng bào Hrê tên là gì?",
-    "visualAid": {
-      "kind": "instrument",
-      "ethnicId": "hre",
-      "caption": "Nghe âm sắc dây gảy thanh mảnh của đàn Broóc."
+    id: 'q-hr-7',
+    localityId: 'mang-den-kon-plong',
+    difficultyTier: 'con-dan',
+    type: 'craft',
+    typeLabel: 'Làng Teng & Làng Tà Cơm',
+    prompt:
+      'Nhắc đến nghề thủ công truyền thống nổi tiếng của người Hrê tại Quảng Ngãi, hai địa danh gắn liền với nghề dệt thổ cẩm và trang sức cườm mã não là nơi nào?',
+    options: [
+      'Làng Teng (dệt thổ cẩm) và làng Tà Cơm (trang sức cườm mã não)',
+      'Làng Đăk Mế (dệt) và Làng Le (cườm mã não)',
+      'Làng Kon Klor (dệt) và làng Kon Kơ Tu (đồ gốm)',
+      'Làng Phù Lãng (dệt) và làng Bát Tràng (cườm mã não)'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Làng Teng (huyện Ba Tơ) là cái nôi bảo tồn nghề dệt thổ cẩm truyền thống Hrê đã được công nhận Di sản văn hóa phi vật thể quốc gia, còn làng Tà Cơm nổi tiếng với chuỗi hạt cườm mã não quý giá.',
+    sourceCitation: 'Hồ sơ Di sản Quốc gia nghề dệt Làng Teng & Tà Cơm',
+    provenance: 'Tư liệu lịch sử',
+    points: 150
+  },
+  {
+    id: 'q-hr-8',
+    localityId: 'mang-den-kon-plong',
+    difficultyTier: 'bac-thay',
+    type: 'scenario',
+    typeLabel: 'Tang ma truyền thống Hrê',
+    prompt:
+      'Phong tục tang ma truyền thống của người Hrê có dấu ấn đặc biệt nào về quan tài, nấm mộ và đồ chia cho người khuất?',
+    options: [
+      'Dùng quan tài độc mộc dáng chiếc thuyền, đắp mộ gò dài có mái nhà mồ che và thực hiện tục chia của cho người chết',
+      'Hỏa táng hoàn toàn rồi rải tro xuống dòng sông lớn ngay trong ngày',
+      'Đặt quan tài lên các cành cây cổ thụ giữa rừng sâu không chôn lấp',
+      'Xây lăng mộ bằng đá cẩm thạch nhiều tầng giữa trung tâm làng'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Người Hrê chế tác quan tài bằng thân cây gỗ khoét rỗng mang dáng chiếc thuyền, đắp gò mộ thuôn dài có dựng nhà mồ bên trên và chia một phần vật dụng sinh hoạt kèm theo cho người quá cố.',
+    sourceCitation: 'Phong tục tang ma truyền thống dân tộc Hrê',
+    provenance: 'Tư liệu lịch sử',
+    points: 220
+  },
+  {
+    id: 'q-hr-9',
+    localityId: 'mang-den-kon-plong',
+    difficultyTier: 'bac-thay',
+    type: 'pattern',
+    typeLabel: 'Hoa văn hình học Hrê',
+    prompt:
+      'Họa tiết hoa văn trên vải dệt thổ cẩm và đồ đan lát của người Hrê mang phong cách đặc trưng nào?',
+    options: [
+      'Hoa văn hình học cân đối như hình mắt chim, hình thoi, răng cưa và các dải sọc ngang',
+      'Vẽ tranh thủy mặc phong cảnh cung đình bằng bút lông',
+      'Chỉ dệt hình các con vật biển như cá heo và san hô',
+      'Phun sơn hiện đại tạo mảng màu trừu tượng ngẫu hứng'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Trên nền vải dệt thủ công cũng như nan tre đan lát gùi, rổ, nghệ nhân Hrê tạo nên hệ thống hoa văn hình học tinh xảo với các mô-típ quen thuộc như mắt chim, hình thoi, đường zích zắc và sọc ngang.',
+    sourceCitation: 'Mỹ thuật trang trí trên thổ cẩm và đan lát Hrê',
+    provenance: 'Thông tin nghiên cứu',
+    points: 220
+  },
+  {
+    id: 'q-hr-10',
+    localityId: 'mang-den-kon-plong',
+    difficultyTier: 'bac-thay',
+    type: 'instrument',
+    typeLabel: 'Dân ca & Truyện cổ Hrê',
+    prompt:
+      'Trong kho tàng văn nghệ dân gian Hrê, các làn điệu dân ca tiêu biểu và thể loại truyện cổ dân gian được gọi bằng tên nào?',
+    visualAid: {
+      kind: 'instrument',
+      ethnicId: 'hre',
+      caption: 'Âm hưởng đàn Broóc và làn điệu dân ca truyền thống của người Hrê.'
     },
-    "options": [
-      "Đàn Broóc (Vroóc)",
-      "Đàn piano cơ",
-      "Kèn saxophone đồng",
-      "Đàn tranh 16 dây"
+    options: [
+      'Điệu dân ca Katê, Ka choi và truyện cổ Hmon',
+      'Điệu hát Quan họ và truyện cười Trạng Quỳnh',
+      'Điệu hát Ví dặm và truyện thơ Kiều',
+      'Điệu hát Xẩm và truyền thuyết Lạc Long Quân'
     ],
-    "correctIndex": 0,
-    "explanation": "Đàn Broóc có 2 dây đồng căng trên cần tre thẳng gắn nửa quả bầu khô; khi chơi úp miệng quả bầu vào ngực và nhấp mở tạo âm rung ấm áp.",
-    "sourceCitation": "Âm nhạc truyền thống dân tộc Hrê",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 100
-  },
-  {
-    "id": "q-md-3",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "hieu-biet",
-    "type": "architecture",
-    "typeLabel": "Nhà sàn Hrê",
-    "prompt": "Kiến trúc nhà ở truyền thống của người Hrê thường có đặc điểm nhận diện nào dưới đây?",
-    "visualAid": {
-      "kind": "architecture",
-      "ethnicId": "hre",
-      "caption": "Mặt cắt kiến trúc nhà sàn 3–5 gian có hiên thoáng của người Hrê."
-    },
-    "options": [
-      "Nhà sàn 3–5 gian mái lá cọ dốc vừa, có khoảng hiên rộng để giã gạo và đặt khung cửi dệt vải",
-      "Nhà trệt xây gạch không có sàn gỗ",
-      "Nhà nổi lênh đênh trên mặt vịnh biển",
-      "Lều bạt di động trên sa mạc"
-    ],
-    "correctIndex": 0,
-    "explanation": "Nhà sàn Hrê kết cấu 3–5 gian thông thoáng, phần hiên rộng là nơi sinh hoạt gia đình, giã gạo và đặt khung cửi dệt thổ cẩm.",
-    "sourceCitation": "Kiến trúc dân gian dân tộc Hrê",
-    "provenance": "Tư liệu lịch sử",
-    "points": 100
-  },
-  {
-    "id": "q-md-4",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "hieu-biet",
-    "type": "music",
-    "typeLabel": "Làn điệu dân ca",
-    "prompt": "Hai làn điệu dân ca tiêu biểu thường được đồng bào Hrê hát đối đáp hoặc tự sự cùng tiếng đàn Broóc là gì?",
-    "options": [
-      "Hát Ta-lêu và Ka-choi",
-      "Hát quan họ và ca trù",
-      "Đờn ca tài tử và vọng cổ",
-      "Hát ví giặm và chèo"
-    ],
-    "correctIndex": 0,
-    "explanation": "Ta-lêu (trữ tình giao duyên) và Ka-choi (tự sự kể chuyện) là hai làn điệu dân ca gắn bó sâu sắc với đời sống tinh thần người Hrê.",
-    "sourceCitation": "Di sản văn nghệ dân gian Hrê",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 100
-  },
-  {
-    "id": "q-md-5",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "hieu-biet",
-    "type": "cuisine",
-    "typeLabel": "Đặc sản Măng Đen",
-    "prompt": "Nhờ khí hậu cao nguyên mát lạnh quanh năm ở độ cao khoảng 1.200 m, Măng Đen – Kon Plông phát triển đặc sản nào dưới đây?",
-    "options": [
-      "Cá tầm xứ lạnh và gừng gió Măng Đen",
-      "Muối biển hạt to",
-      "Nước mắm cá cơm Phú Quốc",
-      "Nhãn lồng đồng bằng sông Hồng"
-    ],
-    "correctIndex": 0,
-    "explanation": "Nước suối lạnh tinh khiết và khí hậu mát dịu trên cao nguyên Măng Đen rất thích hợp nuôi cá tầm xứ lạnh và trồng dược liệu gừng gió.",
-    "sourceCitation": "Đặc sản địa phương Tây Quảng Ngãi",
-    "provenance": "Nội dung giới thiệu",
-    "points": 100
-  },
-  {
-    "id": "q-md-6",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "hieu-biet",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Trong các dịp giao lưu văn hóa trên cao nguyên Măng Đen – Kon Plông, vòng múa Xoang mang lại giá trị kết nối nào giữa người Hrê, Xơ Đăng Mơ-nâm và Ba Na?",
-    "options": [
-      "Tạo nhịp cầu hòa quyện tình đoàn kết giữa các cộng đồng cùng sinh sống trên tuyến Đông – Tây Trường Sơn",
-      "Ngăn cách không cho người dân tộc khác bước vào sân hội",
-      "Thay thế hoàn toàn ngôn ngữ giao tiếp hàng ngày",
-      "Chỉ biểu diễn trong phòng kín không đón người dân"
-    ],
-    "correctIndex": 0,
-    "explanation": "Vòng múa Xoang mở rộng trên cao nguyên Măng Đen giúp các cộng đồng Hrê, Xơ Đăng, Ba Na xích lại gần nhau trong chung một nhịp chiêng.",
-    "sourceCitation": "Giao lưu văn hóa các dân tộc Kon Plông – Quảng Ngãi",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 100
-  },
-  {
-    "id": "q-md-7",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "hieu-biet",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Khi múa Xoang trong sắc phục thổ cẩm Làng Teng ba màu đỏ – đen – trắng, chuyển động nhịp nhàng của người múa làm nổi bật yếu tố thị giác nào?",
-    "options": [
-      "Những đường sọc và họa tiết mắt chim chuyển động nhịp nhàng như dòng suối dưới ánh lửa đêm",
-      "Làm mờ hoàn toàn mọi đường nét hoa văn",
-      "Khiến trang phục rách nát ngay khi nhảy",
-      "Che kín khuôn mặt người tham gia múa"
-    ],
-    "correctIndex": 0,
-    "explanation": "Trang phục thổ cẩm được dệt để sống động trong chuyển động múa Xoang; dải vải đỏ – đen – trắng tạo nhịp thị giác rực rỡ theo từng bước chân.",
-    "sourceCitation": "Nghệ thuật trang phục và múa Xoang Hrê",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 100
-  },
-  {
-    "id": "q-md-8",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "con-dan",
-    "type": "history",
-    "typeLabel": "Tuyến giao lưu Đông – Tây",
-    "prompt": "Con đèo huyết mạch nào nối vùng núi Ba Tơ (Đông Quảng Ngãi – Làng Teng) với cao nguyên Măng Đen – Kon Plông?",
-    "options": [
-      "Đèo Violak",
-      "Đèo Ngang",
-      "Đèo Bảo Lộc",
-      "Đèo Ô Quy Hồ"
-    ],
-    "correctIndex": 0,
-    "explanation": "Đèo Violak là tuyến đường lịch sử kết nối không gian văn hóa Hrê ở Làng Teng – Ba Tơ với cao nguyên Măng Đen – Kon Plông.",
-    "sourceCitation": "Địa chí giao lưu Đông – Tây Quảng Ngãi",
-    "provenance": "Tư liệu lịch sử",
-    "points": 150
-  },
-  {
-    "id": "q-md-9",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "con-dan",
-    "type": "craft",
-    "typeLabel": "Kỹ thuật nhuộm Làng Teng",
-    "prompt": "Nghệ nhân Làng Teng tạo ra sắc đen và đỏ truyền thống trên sợi bông tự nhiên bằng nguồn nguyên liệu nào?",
-    "options": [
-      "Từ cây rừng tự nhiên như lá chàm, vỏ cây, củ nâu kết hợp ngâm phơi sương nhiều lần",
-      "Pha mực in máy tính công nghiệp",
-      "Sơn phun hóa chất tổng hợp",
-      "Trộn bột màu thực phẩm tan ngay trong nước"
-    ],
-    "correctIndex": 0,
-    "explanation": "Quy trình nhuộm thảo mộc tự nhiên từ lá chàm, vỏ cây rừng và củ nâu giúp sợi vải Làng Teng giữ màu bền hàng chục năm và thân thiện với da.",
-    "sourceCitation": "Hồ sơ Di sản Quốc gia Nghề dệt Làng Teng",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 150
-  },
-  {
-    "id": "q-md-10",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "con-dan",
-    "type": "pattern",
-    "typeLabel": "Ý nghĩa biểu tượng",
-    "prompt": "Trong quan niệm dệt thổ cẩm Làng Teng của người Hrê, ba sắc màu đỏ – đen – trắng thường biểu trưng cho điều gì?",
-    "options": [
-      "Đỏ là sức sống – lửa, đen là đất đai màu mỡ, trắng là mây trời và sự tinh khiết",
-      "Ba loại đèn tín hiệu giao thông hiện đại",
-      "Ba mùa tuyết rơi ở Bắc Cực",
-      "Chỉ là sự chọn ngẫu nhiên không có ý nghĩa"
-    ],
-    "correctIndex": 0,
-    "explanation": "Mỗi gam màu trên tấm thổ cẩm Làng Teng đều gắn với vũ trụ quan gần gũi: lửa sống (đỏ), đất mẹ (đen) và mây trời trong sáng (trắng).",
-    "sourceCitation": "Nghiên cứu mỹ thuật dân gian Hrê",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 150
-  },
-  {
-    "id": "q-md-11",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "con-dan",
-    "type": "festival",
-    "typeLabel": "Nhạc chiêng Hrê",
-    "prompt": "Trong các ngày lễ mừng lúa mới của đồng bào Hrê, bộ chiêng thường được diễn tấu phổ biến là bộ nào?",
-    "options": [
-      "Chiêng ba (3 chiếc) hoặc chiêng năm (5 chiếc)",
-      "Dàn kèn đồng 30 người",
-      "Đàn guitar điện và trống jazz",
-      "Độc tấu đàn nhị"
-    ],
-    "correctIndex": 0,
-    "explanation": "Bộ chiêng ba và chiêng năm là nhạc cụ truyền thống quen thuộc của người Hrê dùng trong lễ mừng lúa mới và hội sân nhà sàn.",
-    "sourceCitation": "Âm nhạc dân gian dân tộc Hrê",
-    "provenance": "Tư liệu lịch sử",
-    "points": 150
-  },
-  {
-    "id": "q-md-12",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "con-dan",
-    "type": "scenario",
-    "typeLabel": "Phạm vi dự án văn hóa",
-    "prompt": "Trong 7 cộng đồng dân tộc thuộc phạm vi dự án văn hóa Tây Quảng Ngãi tại Măng Đen – Kon Plông, nhóm cộng đồng nào gắn trực tiếp với cao nguyên này?",
-    "options": [
-      "Xơ Đăng (Mơ-nâm), Hrê và Ba Na",
-      "Chỉ có dân tộc Thái và Tày",
-      "Người Chăm và người Hoa ven biển",
-      "Chỉ một cộng đồng người Kinh"
-    ],
-    "correctIndex": 0,
-    "explanation": "Kon Plông – Măng Đen là vùng giao thoa đặc sắc giữa người Xơ Đăng (nhóm Mơ-nâm), người Hrê qua đèo Violak và cộng đồng Ba Na.",
-    "sourceCitation": "Bản đồ phân bố 7 dân tộc Tây Quảng Ngãi",
-    "provenance": "Tư liệu lịch sử",
-    "points": 150
-  },
-  {
-    "id": "q-md-13",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "con-dan",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Tại hội làng Măng Đen, sự khác biệt tinh tế về không gian giữa hát Ta-lêu đệm đàn Broóc và múa Xoang tập thể là gì?",
-    "options": [
-      "Hát Ta-lêu mang tính tự tình lắng đọng bên hiên nhà sàn, còn múa Xoang mở rộng không gian sân hội kết nối đông đảo bà con",
-      "Hát Ta-lêu chỉ hát khi chạy marathon",
-      "Múa Xoang chỉ được phép múa một mình trong phòng tối",
-      "Hai hình thức này chưa từng tồn tại trong cùng một cộng đồng"
-    ],
-    "correctIndex": 0,
-    "explanation": "Đời sống văn nghệ Hrê – Xơ Đăng có đủ hai sắc thái: sâu lắng tâm tình qua Ta-lêu bên bếp lửa và tưng bừng cộng đồng qua vòng múa Xoang.",
-    "sourceCitation": "Nghệ thuật diễn xướng dân gian Hrê",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 150
-  },
-  {
-    "id": "q-md-14",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "con-dan",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Khi bước vào vòng múa Xoang cùng đồng bào vùng Măng Đen, điều gì giúp người mới lần đầu tham gia dễ dàng hòa nhịp nhất?",
-    "options": [
-      "Quan sát nhịp nhún gối nhẹ và bước chân phải – trái theo tiếng chiêng dẫn đầu vòng tròn",
-      "Tự ý xoay vòng ngược chiều với tất cả mọi người",
-      "Chạy vượt lên trước người cầm chiêng cái để dẫn hướng khác",
-      "Yêu cầu đổi sang nhịp valse 3/4 ngay lập tức"
-    ],
-    "correctIndex": 0,
-    "explanation": "Bước Xoang cơ bản dựa trên nhịp nhún đều và bước nối chậm rãi theo người dẫn vòng, giúp bất kỳ ai cũng nhanh chóng hòa nhập.",
-    "sourceCitation": "Thực hành múa Xoang cộng đồng Tây Nguyên",
-    "provenance": "Nội dung giới thiệu",
-    "points": 150
-  },
-  {
-    "id": "q-md-15",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "bac-thay",
-    "type": "instrument",
-    "typeLabel": "Âm học đàn Broóc",
-    "prompt": "Hành động nhấp mở miệng nửa quả bầu khô vào ngực khi gảy đàn Broóc của nghệ nhân Hrê tạo ra hiệu ứng âm thanh nào?",
-    "options": [
-      "Thay đổi độ mở khoang cộng hưởng để tạo hiệu ứng ngân rung (vibrato) và sắc thái “nói” mềm mại gần giống giọng hát người",
-      "Làm dây đàn đứt ngay lập tức",
-      "Chuyển âm đàn dây sang tiếng trống da trâu",
-      "Tắt hẳn mọi âm thanh của cây đàn"
-    ],
-    "correctIndex": 0,
-    "explanation": "Khoang ngực người chơi đóng vai trò vách cộng hưởng biến thiên: khi khép sát âm ấm trầm, khi mở nhẹ âm sáng ngân rung như thanh âm giọng hát.",
-    "sourceCitation": "Âm học nhạc cụ dân tộc Hrê",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 220
-  },
-  {
-    "id": "q-md-16",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "bac-thay",
-    "type": "history",
-    "typeLabel": "Giao thoa văn hóa",
-    "prompt": "Vì sao việc nghiên cứu hành lang Măng Đen – Đèo Violak giúp làm sáng tỏ mối liên hệ văn hóa giữa miền núi Đông và Tây Quảng Ngãi?",
-    "options": [
-      "Vì đây là trục đường giao lưu tự nhiên qua nhiều thế kỷ, nơi thổ cẩm Làng Teng, muối biển và cồng chiêng trao đổi qua lại giữa người Hrê và các nhóm Xơ Đăng, Ba Na",
-      "Vì đèo Violak nối thẳng ra giữa Biển Đông không qua đất liền",
-      "Vì chỉ mới được khai mở từ năm ngoái và chưa từng có dân cư",
-      "Vì hai vùng sử dụng hai hệ thống chữ viết Latin hoàn toàn đối lập"
-    ],
-    "correctIndex": 0,
-    "explanation": "Tuyến qua đèo Violak chứng minh sự gắn kết lịch sử – văn hóa lâu đời giữa cư dân miền núi phía Đông với đại ngàn phía Tây.",
-    "sourceCitation": "Nghiên cứu không gian văn hóa Đông – Tây Quảng Ngãi",
-    "provenance": "Tư liệu lịch sử",
-    "points": 220
-  },
-  {
-    "id": "q-md-17",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "bac-thay",
-    "type": "pattern",
-    "typeLabel": "Ý nghĩa mắt chim",
-    "prompt": "Họa tiết “mắt chim” hình thoi trên thổ cẩm Làng Teng vừa mang giá trị thẩm mỹ vừa gửi gắm triết lý ứng xử nào?",
-    "options": [
-      "Sự tỉnh táo, tinh anh quan sát thiên nhiên để đi rừng an toàn và giữ sự sáng suốt trong cộng đồng",
-      "Sự khép kín không muốn nhìn thấy thế giới xung quanh",
-      "Biểu tượng của việc săn bắt cạn kiệt mọi loài chim rừng",
-      "Dấu hiệu phân biệt đẳng cấp quý tộc phong kiến"
-    ],
-    "correctIndex": 0,
-    "explanation": "Trong quan niệm dân gian Hrê, “mắt chim” tượng trưng cho sự tinh anh và che chở người đi rừng trước hiểm nguy.",
-    "sourceCitation": "Hồ sơ Di sản Quốc gia Nghề dệt thổ cẩm Làng Teng",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 220
-  },
-  {
-    "id": "q-md-18",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "bac-thay",
-    "type": "craft",
-    "typeLabel": "Giá trị di sản",
-    "prompt": "Điểm cốt lõi giúp nghề dệt thổ cẩm Làng Teng của người Hrê đạt chuẩn Di sản văn hóa phi vật thể quốc gia là gì?",
-    "options": [
-      "Bảo tồn trọn vẹn quy trình thủ công từ kéo sợi bông, nhuộm màu tự nhiên đến dệt hoa văn bản địa gắn với ký ức cộng đồng qua nhiều thế hệ",
-      "Sản xuất hoàn toàn bằng máy dệt công nghiệp tốc độ cao",
-      "Chỉ sử dụng sợi ni-lông nhân tạo nhập khẩu",
-      "Thay thế hoàn toàn hoa văn truyền thống bằng ảnh in kỹ thuật số"
-    ],
-    "correctIndex": 0,
-    "explanation": "Tính nguyên bản của tri thức kéo sợi, nhuộm thảo mộc tự nhiên và truyền nghề trong cộng đồng tạo nên giá trị Di sản quốc gia cho Làng Teng.",
-    "sourceCitation": "Quyết định công nhận Di sản văn hóa phi vật thể quốc gia Làng Teng",
-    "provenance": "Tư liệu lịch sử",
-    "points": 220
-  },
-  {
-    "id": "q-md-19",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "bac-thay",
-    "type": "scenario",
-    "typeLabel": "Du lịch văn hóa Măng Đen",
-    "prompt": "Nếu xây dựng một không gian trải nghiệm văn hóa tại Măng Đen, cách kết hợp nào phản ánh đúng bản sắc bản địa mà không pha tạp?",
-    "options": [
-      "Giới thiệu đúng trang phục – khung cửi Làng Teng của người Hrê và nhà rông – chiêng của người Xơ Đăng Mơ-nâm với chú thích rõ ràng từng dân tộc",
-      "Gắn tên tùy ý thổ cẩm dân tộc này cho dân tộc khác để trang trí cho đẹp",
-      "Sáng tác ra một nghi lễ cúng thần giả tưởng chưa từng có",
-      "Chỉ mở nhạc pop nước ngoài tại sân nhà sàn"
-    ],
-    "correctIndex": 0,
-    "explanation": "Phân biệt minh bạch đặc trưng từng cộng đồng giúp người xem hiểu đúng vẻ đẹp giao thoa mà vẫn giữ nguyên vẹn bản sắc riêng của mỗi dân tộc.",
-    "sourceCitation": "Nguyên tắc trưng bày bảo tàng học",
-    "provenance": "Nội dung giới thiệu",
-    "points": 220
-  },
-  {
-    "id": "q-md-20",
-    "localityId": "mang-den-kon-plong",
-    "difficultyTier": "bac-thay",
-    "type": "music",
-    "typeLabel": "Múa Xoang & ý nghĩa",
-    "prompt": "Trong lễ hội giao lưu ở Măng Đen – Kon Plông, khi các cô gái Hrê và Xơ Đăng cùng nắm tay múa Xoang bên ánh lửa, ý nghĩa sâu sắc nhất của hình ảnh này là gì?",
-    "options": [
-      "Sự đồng điệu nhịp sống và tinh thần tương trợ giữa các cộng đồng vùng cao chung một dãy Trường Sơn",
-      "Cuộc thi xem dân tộc nào có tiếng bước chân lớn hơn",
-      "Việc xóa bỏ hoàn toàn trang phục truyền thống của từng dân tộc",
-      "Nghi thức chỉ dành cho du khách nước ngoài"
-    ],
-    "correctIndex": 0,
-    "explanation": "Mỗi người vẫn giữ sắc phục riêng của dân tộc mình nhưng cùng chung một vòng tay và một nhịp bước Xoang — đó là biểu tượng đẹp của đoàn kết trong đa dạng.",
-    "sourceCitation": "Văn hóa cộng đồng cao nguyên Măng Đen",
-    "provenance": "Thông tin nghiên cứu",
-    "points": 220
+    correctIndex: 0,
+    explanation:
+      'Đời sống tinh thần người Hrê phong phú với những làn điệu dân ca giao duyên, trữ tình như Katê, Ka choi vang lên bên bếp lửa cùng kho tàng truyện cổ dân gian Hmon truyền qua nhiều thế hệ.',
+    sourceCitation: 'Văn học dân gian và âm nhạc Hrê',
+    provenance: 'Thông tin nghiên cứu',
+    points: 220
   }
 ];

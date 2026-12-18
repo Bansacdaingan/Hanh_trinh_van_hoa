@@ -432,7 +432,7 @@ export const HighlandMap25D: React.FC<HighlandMap25DProps> = ({
             <div className="p-2.5 rounded-lg glass-card-sub">
               <span className="text-[11px] text-[#A8A29E] block">Điểm cao nhất</span>
               <span className="font-mono font-semibold text-[#FDE68A] mt-0.5 block tabular-nums">
-                {activeCorrectCount}/{activeQIds.length || 20} · {bestScore}đ
+                {activeCorrectCount}/{activeQIds.length || 10} · {bestScore}đ
               </span>
             </div>
           </div>
