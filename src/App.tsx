@@ -1,7 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, Flame, Lock, Play, RotateCcw, X } from 'lucide-react';
 import { BrocadeDivider } from './components/BrocadeVisuals';
-import { CinematicBackdropStage } from './components/CinematicBackdropStage';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { VisualEffectsProvider } from './contexts/VisualEffectsContext';
 
@@ -24,7 +23,7 @@ const BrocadeWeaveModal = lazy(() =>
   import('./components/BrocadeWeaveModal').then((m) => ({ default: m.BrocadeWeaveModal }))
 );
 import type { FolkloreFocusTab } from './components/EthnicFolkloreModal';
-import { ACHIEVEMENTS, GAME_QUESTIONS } from './data/gameData';
+import { ACHIEVEMENTS, GAME_QUESTIONS, TIERED_QUIZ_QUESTIONS } from './data/gameData';
 import { LOCALITIES } from './data/localities';
 import type { EthnicGroupId, PlayerProgress } from './types/cultural';
 import { audioEngine } from './utils/audioEngine';
@@ -128,12 +127,23 @@ function normalizeProgress(raw: unknown): PlayerProgress {
         )
       : [],
     unlockedAchievementIds: computeAchievements(filteredCompleted),
-    totalAttempts: typeof parsed.totalAttempts === 'number' ? parsed.totalAttempts : 0,
-    tieredBestScore: typeof parsed.tieredBestScore === 'number' ? parsed.tieredBestScore : 0,
+    totalAttempts:
+      typeof parsed.totalAttempts === 'number' && Number.isFinite(parsed.totalAttempts)
+        ? Math.max(0, Math.round(parsed.totalAttempts))
+        : 0,
+    tieredBestScore:
+      typeof parsed.tieredBestScore === 'number' && Number.isFinite(parsed.tieredBestScore)
+        ? Math.max(0, Math.round(parsed.tieredBestScore))
+        : 0,
     tieredCorrectIds: Array.isArray(parsed.tieredCorrectIds)
-      ? Array.from(new Set(parsed.tieredCorrectIds))
+      ? Array.from(
+          new Set(parsed.tieredCorrectIds.filter((id): id is string => typeof id === 'string'))
+        )
       : [],
-    campfireBestScore: typeof parsed.campfireBestScore === 'number' ? parsed.campfireBestScore : 0
+    campfireBestScore:
+      typeof parsed.campfireBestScore === 'number' && Number.isFinite(parsed.campfireBestScore)
+        ? Math.max(0, Math.round(parsed.campfireBestScore))
+        : 0
   };
 }
 
@@ -382,7 +392,14 @@ export default function App() {
               aria-labelledby="achievements-modal-title"
             >
               <div className="relative rounded-xl border border-[#D97706]/50 bg-[#171310] max-w-4xl w-full max-h-[90vh] overflow-hidden text-[#FBF9F5] shadow-2xl animate-scene-enter flex flex-col">
-                <CinematicBackdropStage scene="brocade-gold" fixed={false} />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      'radial-gradient(circle at 50% 18%, rgba(217, 119, 6, 0.16) 0%, rgba(23, 19, 16, 0.96) 62%, #110F0D 100%)'
+                  }}
+                />
 
                 <div className="relative z-10 overflow-y-auto flex-1">
                   <div className="sticky top-0 z-20 bg-[#171310]/92 backdrop-blur-md border-b border-[#D97706]/30 px-5 py-3.5 flex items-center justify-between gap-4">
@@ -520,7 +537,7 @@ export default function App() {
                         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#9A2E20] hover:bg-[#B23525] text-xs font-medium text-[#FBF9F5] cursor-pointer min-h-[40px]"
                       >
                         <Play className="w-3.5 h-3.5" />
-                        Thi nhanh 15 câu
+                        Thi nhanh {TIERED_QUIZ_QUESTIONS.length} câu
                       </button>
 
                       {!confirmReset ? (

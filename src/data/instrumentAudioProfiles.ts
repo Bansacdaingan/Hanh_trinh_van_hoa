@@ -106,7 +106,7 @@ export const INSTRUMENT_AUDIO_PROFILE_MAP: Record<EthnicGroupId, InstrumentAudio
     "organologyCategory": "Nhạc cụ hơi đa thanh tập thể",
     "materials": "6–8 ống nứa rỗng có độ dài từ ngắn đến dài hơn 1 mét",
     "playingTechnique": "Mỗi người cầm một ống đặt sát môi thổi phối hợp nối tiếp tạo hợp âm",
-    "acousticTimbre": "Âm hơi dày, mộc mạc, vang xa giữa thung lũng gió Đăk Glei",
+    "acousticTimbre": "Âm hơi dày, mộc mạc, vang xa giữa thung lũng gió sông Pô Kô",
     "ethnicLanguageLabel": "Phụ đề tiếng Giẻ Triêng (minh họa phiên âm)",
     "quizClueSafeSubtitle": {
       "ethnicPhonetic": "“Tút... hù... hơ... Đinh Tút Pô Kô...”",

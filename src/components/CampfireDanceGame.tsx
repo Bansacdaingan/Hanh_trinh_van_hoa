@@ -93,11 +93,11 @@ const COSTUME_PALETTES: Record<EthnicGroupId, CostumePalette> = {
   hre: {
     id: 'hre',
     name: 'Hrê',
-    costumeLabel: 'Thổ cẩm Làng Teng đỏ thắm mắt chim',
-    motifDetail: 'Khăn vấn đầu truyền thống · Sọc nhịp điệu',
-    tunic: '#7F1D1D',
-    skirt: '#1C1917',
-    trim: '#DC2626',
+    costumeLabel: 'Thổ cẩm Làng Teng 3 màu (nền đen chủ đạo, viền đỏ – trắng)',
+    motifDetail: 'Bộ Ca tuư iu ’nhoh · Hoa văn mắt chim & chân rết',
+    tunic: '#141210',
+    skirt: '#181513',
+    trim: '#B91C1C',
     accent: '#FBF9F5',
     headwear: 'turban',
     skin: '#D9AA86'
@@ -105,12 +105,12 @@ const COSTUME_PALETTES: Record<EthnicGroupId, CostumePalette> = {
   'gia-rai': {
     id: 'gia-rai',
     name: 'Gia Rai',
-    costumeLabel: 'Áo chàm cam đất họa tiết bậc thang',
-    motifDetail: 'Dải tua rua thổ cẩm · Vòng đồng lễ hội',
-    tunic: '#1E293B',
-    skirt: '#7C2D12',
-    trim: '#EA580C',
-    accent: '#FDE68A',
+    costumeLabel: 'Áo dài tay 5 sắc màu (đen, đỏ, vàng, xanh, trắng) & khố đỏ đen',
+    motifDetail: 'Họa tiết bậc thang kỷ hà · Khố nam dài hơn 6m',
+    tunic: '#1C1917',
+    skirt: '#181513',
+    trim: '#DC2626',
+    accent: '#F59E0B',
     headwear: 'feather',
     skin: '#CE9670'
   }
@@ -411,6 +411,9 @@ export const CampfireDanceGame: React.FC<CampfireDanceGameProps> = ({
       alpha: 1,
       vy: -38
     });
+    if (sim.notes.length > 16) {
+      sim.notes.splice(0, sim.notes.length - 16);
+    }
   }, []);
 
   const triggerXoangBeatAction = useCallback(() => {
@@ -462,8 +465,9 @@ export const CampfireDanceGame: React.FC<CampfireDanceGameProps> = ({
         isPerfect ? '#FDE68A' : '#86EFAC'
       );
 
-      // Burst embers around the fire
-      for (let i = 0; i < (isPerfect ? 10 : 5); i++) {
+      // Burst embers around the fire (capped to prevent runaway arrays)
+      const burstCount = isPerfect ? 10 : 5;
+      for (let i = 0; i < burstCount && sim.embers.length < 90; i++) {
         sim.embers.push({
           x: cx + (Math.random() - 0.5) * 32,
           y: cy - 12,
@@ -522,6 +526,14 @@ export const CampfireDanceGame: React.FC<CampfireDanceGameProps> = ({
     audioEngine.playXoangBeat(true);
   }, []);
 
+  // Ensure simulation stops when modal closes by any control
+  useEffect(() => {
+    if (!open) {
+      simRef.current.running = false;
+      keysRef.current = { left: false, right: false };
+    }
+  }, [open]);
+
   // Keyboard bindings for 2D campfire controls
   useEffect(() => {
     if (!open) return;
@@ -568,34 +580,68 @@ export const CampfireDanceGame: React.FC<CampfireDanceGameProps> = ({
   useEffect(() => {
     if (!open || screen !== 'PLAYING') return;
 
+    const canvasEl = canvasRef.current;
+    if (!canvasEl) return;
+    const ctx = canvasEl.getContext('2d');
+    if (!ctx) return;
+
     let animId = 0;
     let lastTs = performance.now();
     let hudSyncAcc = 0;
+    let isHidden = document.visibilityState === 'hidden';
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let cachedBgGrad: CanvasGradient | null = null;
+
+    const syncCanvasSize = () => {
+      const rect = canvasEl.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      width = rect.width;
+      height = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const targetW = Math.round(width * dpr);
+      const targetH = Math.round(height * dpr);
+      if (canvasEl.width !== targetW || canvasEl.height !== targetH) {
+        canvasEl.width = targetW;
+        canvasEl.height = targetH;
+      }
+      const grad = ctx.createLinearGradient(0, 0, 0, height);
+      grad.addColorStop(0, '#0F0D0C');
+      grad.addColorStop(0.45, '#1B1512');
+      grad.addColorStop(1, '#261C16');
+      cachedBgGrad = grad;
+    };
+
+    syncCanvasSize();
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(syncCanvasSize) : null;
+    if (resizeObserver) {
+      resizeObserver.observe(canvasEl);
+    } else {
+      window.addEventListener('resize', syncCanvasSize, { passive: true });
+    }
 
     const fellowIds = ETHNIC_GROUPS.map((g) => g.id).filter(
       (id) => id !== chosenEthnicRef.current
     );
 
     const frame = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      animId = 0;
+      if (isHidden) return;
+      const dt = Math.min(0.05, Math.max(0, (now - lastTs) / 1000));
       lastTs = now;
 
       const sim = simRef.current;
-      const canvas = canvasRef.current;
-      if (!sim.running || !canvas) return;
-
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
-        canvas.width = Math.round(rect.width * dpr);
-        canvas.height = Math.round(rect.height * dpr);
+      if (!sim.running) return;
+      if (width <= 0 || height <= 0) {
+        syncCanvasSize();
+        animId = requestAnimationFrame(frame);
+        return;
       }
 
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      const width = rect.width;
-      const height = rect.height;
       const cx = width / 2;
       const cy = height / 2 + 12;
       const orbitRadius = Math.min(width, height) * 0.31;
@@ -672,8 +718,8 @@ export const CampfireDanceGame: React.FC<CampfireDanceGameProps> = ({
       }
       sim.sparks = sim.sparks.filter((s) => !s.collected && s.life > 0);
 
-      // Update ambient bonfire embers
-      if (Math.random() < 0.35 + sim.fireLevel * 0.004) {
+      // Update ambient bonfire embers (hard-capped at 90)
+      if (sim.embers.length < 90 && Math.random() < 0.35 + sim.fireLevel * 0.004) {
         sim.embers.push({
           x: cx + (Math.random() - 0.5) * 26,
           y: cy - 8,
@@ -696,6 +742,9 @@ export const CampfireDanceGame: React.FC<CampfireDanceGameProps> = ({
         n.alpha -= dt * 0.95;
       }
       sim.notes = sim.notes.filter((n) => n.alpha > 0);
+      if (sim.rings.length > 24) {
+        sim.rings.splice(0, sim.rings.length - 24);
+      }
 
       // Sync lightweight React HUD at ~10Hz
       hudSyncAcc += dt;
@@ -730,12 +779,8 @@ export const CampfireDanceGame: React.FC<CampfireDanceGameProps> = ({
       ctx.save();
       ctx.scale(dpr, dpr);
 
-      // Night highland sky & courtyard ground
-      const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
-      bgGrad.addColorStop(0, '#0F0D0C');
-      bgGrad.addColorStop(0.45, '#1B1512');
-      bgGrad.addColorStop(1, '#261C16');
-      ctx.fillStyle = bgGrad;
+      // Night highland sky & courtyard ground (cached gradient)
+      ctx.fillStyle = cachedBgGrad || '#1B1512';
       ctx.fillRect(0, 0, width, height);
 
       // Subtle Nhà Rông silhouette in top-left & Ngọc Linh ridge
@@ -957,8 +1002,34 @@ export const CampfireDanceGame: React.FC<CampfireDanceGameProps> = ({
       animId = requestAnimationFrame(frame);
     };
 
-    animId = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(animId);
+    const onVisibilityChange = () => {
+      isHidden = document.visibilityState === 'hidden';
+      if (!isHidden) {
+        if (!animId && simRef.current.running) {
+          lastTs = performance.now();
+          animId = requestAnimationFrame(frame);
+        }
+      } else if (animId) {
+        cancelAnimationFrame(animId);
+        animId = 0;
+      }
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    if (!isHidden) {
+      animId = requestAnimationFrame(frame);
+    }
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+      } else {
+        window.removeEventListener('resize', syncCanvasSize);
+      }
+      if (animId) cancelAnimationFrame(animId);
+      keysRef.current = { left: false, right: false };
+    };
   }, [open, screen, bestScore, onRecordDanceScore, spawnFloatingNote]);
 
   if (!open) return null;

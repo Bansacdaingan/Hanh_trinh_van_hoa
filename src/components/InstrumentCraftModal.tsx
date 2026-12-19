@@ -124,7 +124,7 @@ const INSTRUMENT_SPECS: CraftInstrumentSpec[] = [
     name: 'Dàn Đinh Tút (Giẻ Triêng)',
     ethnicId: 'gie-trieng',
     kind: 'bamboo-tubes',
-    shortDesc: 'Chế tác dàn 6 ống thổi tập thể cho lễ hội Cha Kchah vùng Đăk Glei.',
+    shortDesc: 'Chế tác dàn 6 ống thổi tập thể cho lễ hội Cha Kchah vùng thung lũng Pô Kô.',
     culturalNote:
       'Mỗi người thổi một ống nứa có đốt kín ở đáy; 6 ống hòa âm nối tiếp nhau tạo bè vang vọng giữa núi cao.',
     materials: [

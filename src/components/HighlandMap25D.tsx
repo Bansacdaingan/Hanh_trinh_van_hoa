@@ -12,6 +12,7 @@ import {
 import { useVisualEffects } from '../contexts/VisualEffectsContext';
 import { ETHNIC_GROUP_MAP } from '../data/ethnicGroups';
 import { LOCALITIES, LOCALITY_MAP } from '../data/localities';
+import { resolveAssetUrl } from '../utils/assetUrl';
 import { BrocadeDivider } from './BrocadeVisuals';
 
 interface HighlandMap25DProps {
@@ -188,7 +189,7 @@ export const HighlandMap25D: React.FC<HighlandMap25DProps> = ({
                     }}
                     role="button"
                     tabIndex={0}
-                    aria-label={`Chương ${loc.chapterNumber}: ${loc.mapLabel}`}
+                    aria-label={`Chương ${loc.chapterNumber}: Dân tộc ${ETHNIC_GROUP_MAP[loc.primaryEthnicGroup]?.name || loc.mapLabel}`}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
@@ -268,17 +269,6 @@ export const HighlandMap25D: React.FC<HighlandMap25DProps> = ({
                     NGỌC LINH 2.598m
                   </text>
                 </g>
-                <text
-                  x="98"
-                  y="74"
-                  textAnchor="middle"
-                  fill="#D6CEBE"
-                  fontSize="8.5"
-                  fontWeight="600"
-                  fontFamily="ui-monospace, monospace"
-                >
-                  ▲ ĐÈO LÒ XO
-                </text>
               </g>
 
               {LOCALITIES.map((loc) => {
@@ -289,10 +279,8 @@ export const HighlandMap25D: React.FC<HighlandMap25DProps> = ({
 
                 const pinFill = done ? '#166534' : unlocked ? '#9A2E20' : '#292524';
                 const pinStroke = isSelected ? '#FDE68A' : done ? '#86EFAC' : '#D97706';
-                const ethnicName = ETHNIC_GROUP_MAP[loc.primaryEthnicGroup]?.name || '';
-                const localityName = loc.mapLabel || loc.name;
-                const maxLen = Math.max(ethnicName.length * 1.3, localityName.length);
-                const tagWidth = Math.max(92, Math.round(maxLen * 5.2 + 18));
+                const ethnicName = ETHNIC_GROUP_MAP[loc.primaryEthnicGroup]?.name || loc.mapLabel || '';
+                const tagWidth = Math.max(76, Math.round(ethnicName.length * 8.2 + 20));
 
                 return (
                   <g
@@ -328,41 +316,28 @@ export const HighlandMap25D: React.FC<HighlandMap25DProps> = ({
                       0{loc.chapterNumber}
                     </text>
 
-                    {/* Ethnic Name on Top (Larger, Bold Gold) & Locality Name Below */}
+                    {/* Ethnic Group Tag (Clean Single-Line Pill, No Locality Name) */}
                     <rect
                       x={-tagWidth / 2}
                       y="16"
                       width={tagWidth}
-                      height="31"
+                      height="21"
                       rx="6"
                       fill="#12100E"
                       fillOpacity="0.96"
                       stroke={isSelected ? '#F59E0B' : '#3A3430'}
                       strokeWidth={isSelected ? 1.6 : 1}
                     />
-                    {/* Ethnic Group Name (Top, Larger, Gold) */}
                     <text
                       x="0"
-                      y="27.5"
+                      y="30.5"
                       textAnchor="middle"
-                      fill="#FDE68A"
+                      fill={isSelected ? '#FDE68A' : '#FBF9F5'}
                       fontSize="10.5"
                       fontWeight="700"
                       fontFamily="sans-serif"
                     >
                       {ethnicName}
-                    </text>
-                    {/* Locality Name (Bottom, Smaller, Cream-White) */}
-                    <text
-                      x="0"
-                      y="40"
-                      textAnchor="middle"
-                      fill="#E7E0D3"
-                      fontSize="7.8"
-                      fontWeight="600"
-                      fontFamily="sans-serif"
-                    >
-                      {localityName}
                     </text>
                   </g>
                 );
@@ -404,7 +379,7 @@ export const HighlandMap25D: React.FC<HighlandMap25DProps> = ({
 
           <div className="relative min-h-[190px] sm:min-h-[210px] rounded-lg overflow-hidden border border-[#D97706]/30 bg-[#12100E] flex items-end">
             <img
-              src={activeLoc.image}
+              src={resolveAssetUrl(activeLoc.image)}
               alt={activeLoc.imageCaption}
               referrerPolicy="no-referrer"
               className="absolute inset-0 w-full h-full object-cover opacity-90"
@@ -498,8 +473,8 @@ export const HighlandMap25D: React.FC<HighlandMap25DProps> = ({
             className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#9A2E20] hover:bg-[#B23525] text-[#FBF9F5] text-sm font-semibold cursor-pointer min-h-[46px] border border-[#F59E0B]/40 btn-glow-primary"
           >
             {isInProgress
-              ? `Tiếp tục Chương 0${activeLoc.chapterNumber}: ${activeLoc.mapLabel}`
-              : `Vào Chương 0${activeLoc.chapterNumber}: ${activeLoc.mapLabel}`}
+              ? `Tiếp tục Chương 0${activeLoc.chapterNumber}: Dân tộc ${primaryEth?.name || activeLoc.mapLabel}`
+              : `Vào Chương 0${activeLoc.chapterNumber}: Dân tộc ${primaryEth?.name || activeLoc.mapLabel}`}
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

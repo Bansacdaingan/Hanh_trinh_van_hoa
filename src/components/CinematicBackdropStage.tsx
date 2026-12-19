@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useVisualEffects } from '../contexts/VisualEffectsContext';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 export type BackdropSceneId =
   | 'dawn-panorama'
@@ -12,6 +13,7 @@ interface CinematicBackdropStageProps {
   scene: BackdropSceneId;
   ethnicAccentHex?: string;
   fixed?: boolean;
+  paused?: boolean;
   className?: string;
 }
 
@@ -102,6 +104,7 @@ export const CinematicBackdropStage: React.FC<CinematicBackdropStageProps> = ({
   scene,
   ethnicAccentHex = '#D97706',
   fixed = true,
+  paused = false,
   className = ''
 }) => {
   const { mode } = useVisualEffects();
@@ -111,9 +114,9 @@ export const CinematicBackdropStage: React.FC<CinematicBackdropStageProps> = ({
   const farRidgeRef = useRef<HTMLDivElement | null>(null);
   const midRidgeRef = useRef<HTMLDivElement | null>(null);
 
-  // Subtle GPU-only pointer & scroll parallax in cinematic desktop mode
+  // On-demand GPU-only pointer & scroll parallax in cinematic desktop mode
   useEffect(() => {
-    if (mode !== 'cinematic') {
+    if (mode !== 'cinematic' || paused) {
       if (farRidgeRef.current) farRidgeRef.current.style.transform = 'translate3d(0,0,0)';
       if (midRidgeRef.current) midRidgeRef.current.style.transform = 'translate3d(0,0,0)';
       return;
@@ -121,64 +124,135 @@ export const CinematicBackdropStage: React.FC<CinematicBackdropStageProps> = ({
 
     let targetX = 0;
     let targetY = 0;
+    let targetScroll = Math.min(28, (window.scrollY || 0) * 0.035);
     let currentX = 0;
     let currentY = 0;
+    let currentScroll = targetScroll;
     let rafId = 0;
 
-    const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
-      const nx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-      const ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-      targetX = nx;
-      targetY = ny;
-    };
-
-    const tick = () => {
-      const scrollFactor = Math.min(28, (window.scrollY || 0) * 0.035);
-      currentX += (targetX - currentX) * 0.06;
-      currentY += (targetY - currentY) * 0.06;
-
-      if (farRidgeRef.current) {
-        farRidgeRef.current.style.transform = `translate3d(${(-currentX * 8).toFixed(2)}px, ${(-currentY * 4 - scrollFactor * 0.35).toFixed(2)}px, 0)`;
-      }
-      if (midRidgeRef.current) {
-        midRidgeRef.current.style.transform = `translate3d(${(-currentX * 15).toFixed(2)}px, ${(-currentY * 7 - scrollFactor * 0.65).toFixed(2)}px, 0)`;
-      }
+    const scheduleTick = () => {
+      if (rafId || document.visibilityState === 'hidden') return;
       rafId = window.requestAnimationFrame(tick);
     };
 
+    const tick = () => {
+      rafId = 0;
+      if (document.visibilityState === 'hidden') return;
+
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+      const ds = targetScroll - currentScroll;
+
+      currentX += dx * 0.08;
+      currentY += dy * 0.08;
+      currentScroll += ds * 0.12;
+
+      if (farRidgeRef.current) {
+        farRidgeRef.current.style.transform = `translate3d(${(-currentX * 8).toFixed(2)}px, ${(-currentY * 4 - currentScroll * 0.35).toFixed(2)}px, 0)`;
+      }
+      if (midRidgeRef.current) {
+        midRidgeRef.current.style.transform = `translate3d(${(-currentX * 15).toFixed(2)}px, ${(-currentY * 7 - currentScroll * 0.65).toFixed(2)}px, 0)`;
+      }
+
+      if (Math.abs(dx) > 0.002 || Math.abs(dy) > 0.002 || Math.abs(ds) > 0.05) {
+        scheduleTick();
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      targetX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      targetY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      scheduleTick();
+    };
+
+    const onScroll = () => {
+      targetScroll = Math.min(28, (window.scrollY || 0) * 0.035);
+      scheduleTick();
+    };
+
     window.addEventListener('pointermove', onPointerMove, { passive: true });
-    rafId = window.requestAnimationFrame(tick);
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     return () => {
       window.removeEventListener('pointermove', onPointerMove);
-      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
     };
-  }, [mode]);
+  }, [mode, paused]);
 
-  // Lightweight 2D Canvas atmospheric motes (sunlight dust / firefly / hearth embers)
+  // Lightweight 2D Canvas atmospheric motes (pre-rendered sprites avoid per-frame gradient GC)
   useEffect(() => {
-    if (mode === 'minimal') return;
+    if (mode === 'minimal' || paused) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const particleCount = mode === 'cinematic' ? 26 : 11;
+    const createGlowSprite = (rgb: string): HTMLCanvasElement => {
+      const spriteSize = 32;
+      const off = document.createElement('canvas');
+      off.width = spriteSize;
+      off.height = spriteSize;
+      const octx = off.getContext('2d');
+      if (octx) {
+        const half = spriteSize / 2;
+        const grad = octx.createRadialGradient(half, half, 0, half, half, half);
+        grad.addColorStop(0, `rgba(${rgb}, 1)`);
+        grad.addColorStop(0.55, `rgba(${rgb}, 0.32)`);
+        grad.addColorStop(1, `rgba(${rgb}, 0)`);
+        octx.fillStyle = grad;
+        octx.fillRect(0, 0, spriteSize, spriteSize);
+      }
+      return off;
+    };
+
+    const primaryRgb =
+      cfg.particleHue === 'firefly'
+        ? '253, 224, 71'
+        : cfg.particleHue === 'ember'
+          ? '253, 230, 138'
+          : cfg.particleHue === 'mist'
+            ? '253, 230, 138'
+            : '253, 230, 138';
+    const accentRgb =
+      cfg.particleHue === 'firefly'
+        ? '190, 242, 100'
+        : cfg.particleHue === 'ember'
+          ? '251, 146, 60'
+          : cfg.particleHue === 'mist'
+            ? '165, 243, 252'
+            : '253, 230, 138';
+
+    const primarySprite = createGlowSprite(primaryRgb);
+    const accentSprite = createGlowSprite(accentRgb);
+
+    const particleCount = mode === 'cinematic' ? 22 : 10;
     let width = 0;
     let height = 0;
     let dpr = 1;
     let rafId = 0;
-    let isPaused = document.visibilityState === 'hidden';
+    let resizeTimer = 0;
+    let isHidden = document.visibilityState === 'hidden';
 
     const resize = () => {
       const parent = containerRef.current;
-      width = parent ? parent.clientWidth : window.innerWidth;
-      height = parent ? parent.clientHeight : window.innerHeight;
+      const nextW = parent ? parent.clientWidth : window.innerWidth;
+      const nextH = parent ? parent.clientHeight : window.innerHeight;
+      if (nextW <= 0 || nextH <= 0) return;
+      width = nextW;
+      height = nextH;
       dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const onResize = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 120);
     };
 
     resize();
@@ -200,72 +274,67 @@ export const CinematicBackdropStage: React.FC<CinematicBackdropStageProps> = ({
     let lastTime = performance.now();
 
     const render = (now: number) => {
-      if (isPaused) return;
-      const dt = Math.min(48, now - lastTime);
-      lastTime = now;
-      const step = dt / 16.67;
+      if (isHidden) {
+        rafId = 0;
+        return;
+      }
+      if (width > 0 && height > 0) {
+        const dt = Math.min(48, Math.max(0, now - lastTime));
+        lastTime = now;
+        const step = dt / 16.67;
 
-      ctx.clearRect(0, 0, width, height);
+        ctx.clearRect(0, 0, width, height);
 
-      for (const m of motes) {
-        m.x += m.vx * step;
-        m.y += m.vy * step;
-        m.phase += 0.02 * step;
+        for (const m of motes) {
+          m.x += m.vx * step;
+          m.y += m.vy * step;
+          m.phase += 0.02 * step;
 
-        if (m.x < -12) m.x = width + 12;
-        if (m.x > width + 12) m.x = -12;
-        if (m.y < -12) m.y = height + 12;
-        if (m.y > height + 12) m.y = -12;
+          if (m.x < -12) m.x = width + 12;
+          if (m.x > width + 12) m.x = -12;
+          if (m.y < -12) m.y = height + 12;
+          if (m.y > height + 12) m.y = -12;
 
-        const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(m.phase));
-        const alpha = m.alphaMax * twinkle;
+          const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(m.phase));
+          const alpha = m.alphaMax * twinkle;
+          const size = m.radius * 6.2;
+          const sprite = m.isCoolAccent ? accentSprite : primarySprite;
 
-        let rgb = '253, 230, 138'; // warm dawn gold
-        if (cfg.particleHue === 'firefly') {
-          rgb = m.isCoolAccent ? '190, 242, 100' : '253, 224, 71';
-        } else if (cfg.particleHue === 'ember') {
-          rgb = m.isCoolAccent ? '251, 146, 60' : '253, 230, 138';
-        } else if (cfg.particleHue === 'mist') {
-          rgb = m.isCoolAccent ? '165, 243, 252' : '253, 230, 138';
+          ctx.globalAlpha = alpha;
+          ctx.drawImage(sprite, m.x - size / 2, m.y - size / 2, size, size);
         }
-
-        const glowRadius = m.radius * 3.1;
-        const grad = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, glowRadius);
-        grad.addColorStop(0, `rgba(${rgb}, ${alpha.toFixed(3)})`);
-        grad.addColorStop(0.55, `rgba(${rgb}, ${(alpha * 0.32).toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${rgb}, 0)`);
-
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, glowRadius, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalAlpha = 1;
       }
 
       rafId = window.requestAnimationFrame(render);
     };
 
     const onVisibilityChange = () => {
-      isPaused = document.visibilityState === 'hidden';
-      if (!isPaused) {
-        lastTime = performance.now();
-        rafId = window.requestAnimationFrame(render);
-      } else {
+      isHidden = document.visibilityState === 'hidden';
+      if (!isHidden) {
+        if (!rafId) {
+          lastTime = performance.now();
+          rafId = window.requestAnimationFrame(render);
+        }
+      } else if (rafId) {
         window.cancelAnimationFrame(rafId);
+        rafId = 0;
       }
     };
 
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', onResize, { passive: true });
     document.addEventListener('visibilitychange', onVisibilityChange);
-    if (!isPaused) {
+    if (!isHidden) {
       rafId = window.requestAnimationFrame(render);
     }
 
     return () => {
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibilityChange);
-      window.cancelAnimationFrame(rafId);
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [mode, cfg.particleHue]);
+  }, [mode, cfg.particleHue, paused]);
 
   const positionClass = fixed ? 'fixed inset-0' : 'absolute inset-0';
 
@@ -278,7 +347,7 @@ export const CinematicBackdropStage: React.FC<CinematicBackdropStageProps> = ({
     >
       {/* Plane 1: Real Central Highlands Scenery + Measured Dark Scrim */}
       <img
-        src={cfg.imageSrc}
+        src={resolveAssetUrl(cfg.imageSrc)}
         alt=""
         referrerPolicy="no-referrer"
         className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ${cfg.imageOpacity}`}

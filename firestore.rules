@@ -1,0 +1,205 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'sonbedemualauriel@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidDateKey(id) {
+      return id is string && id.size() == 10 && id.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isValidWeekKey(id) {
+      return id is string && id.size() == 8 && id.matches('^20[0-9]{2}-W[0-9]{2}$');
+    }
+
+    function isValidMonthKey(id) {
+      return id is string && id.size() == 7 && id.matches('^20[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isValidDailyTrafficStat(data, dateKey) {
+      return data.keys().hasAll(['dateKey', 'weekKey', 'monthKey', 'pageViews', 'estimatedUsers', 'updatedAt']) &&
+        data.keys().hasOnly(['dateKey', 'weekKey', 'monthKey', 'pageViews', 'estimatedUsers', 'updatedAt']) &&
+        data.dateKey is string && data.dateKey == dateKey && isValidDateKey(data.dateKey) &&
+        data.weekKey is string && isValidWeekKey(data.weekKey) &&
+        data.monthKey is string && isValidMonthKey(data.monthKey) &&
+        data.pageViews is int && data.pageViews >= 1 &&
+        data.estimatedUsers is int && data.estimatedUsers >= 0 &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidWeeklyTrafficStat(data, weekKey) {
+      return data.keys().hasAll(['weekKey', 'startDate', 'monthKey', 'pageViews', 'estimatedUsers', 'updatedAt']) &&
+        data.keys().hasOnly(['weekKey', 'startDate', 'monthKey', 'pageViews', 'estimatedUsers', 'updatedAt']) &&
+        data.weekKey is string && data.weekKey == weekKey && isValidWeekKey(data.weekKey) &&
+        data.startDate is string && isValidDateKey(data.startDate) &&
+        data.monthKey is string && isValidMonthKey(data.monthKey) &&
+        data.pageViews is int && data.pageViews >= 1 &&
+        data.estimatedUsers is int && data.estimatedUsers >= 0 &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidMonthlyTrafficStat(data, monthKey) {
+      return data.keys().hasAll(['monthKey', 'pageViews', 'estimatedUsers', 'updatedAt']) &&
+        data.keys().hasOnly(['monthKey', 'pageViews', 'estimatedUsers', 'updatedAt']) &&
+        data.monthKey is string && data.monthKey == monthKey && isValidMonthKey(data.monthKey) &&
+        data.pageViews is int && data.pageViews >= 1 &&
+        data.estimatedUsers is int && data.estimatedUsers >= 0 &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidGlobalTrafficTotal(data, scopeId) {
+      return data.keys().hasAll(['scope', 'pageViews', 'estimatedUsers', 'updatedAt']) &&
+        data.keys().hasOnly(['scope', 'pageViews', 'estimatedUsers', 'updatedAt']) &&
+        scopeId == 'global' &&
+        data.scope is string && data.scope == 'global' &&
+        data.pageViews is int && data.pageViews >= 1 &&
+        data.estimatedUsers is int && data.estimatedUsers >= 0 &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidAnalyticsSettings(data, settingId) {
+      return data.keys().hasAll(['ga4MeasurementId', 'updatedAt']) &&
+        data.keys().hasOnly(['ga4MeasurementId', 'updatedAt']) &&
+        settingId == 'ga4' &&
+        data.ga4MeasurementId is string &&
+        data.ga4MeasurementId.size() <= 18 &&
+        data.ga4MeasurementId.matches('^$|^G-[A-Z0-9]{4,16}$') &&
+        data.updatedAt == request.time;
+    }
+
+    match /analytics_daily/{dateKey} {
+      allow get: if isValidDateKey(dateKey) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidDateKey(dateKey) &&
+        isValidDailyTrafficStat(incoming(), dateKey) &&
+        incoming().pageViews == 1 &&
+        (incoming().estimatedUsers == 0 || incoming().estimatedUsers == 1);
+      allow update: if isValidDateKey(dateKey) &&
+        isValidDailyTrafficStat(incoming(), dateKey) &&
+        incoming().dateKey == existing().dateKey &&
+        incoming().weekKey == existing().weekKey &&
+        incoming().monthKey == existing().monthKey &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['pageViews', 'estimatedUsers', 'updatedAt']) &&
+        (
+          isAdmin() ||
+          (
+            incoming().pageViews == existing().pageViews + 1 &&
+            incoming().estimatedUsers >= existing().estimatedUsers &&
+            incoming().estimatedUsers <= existing().estimatedUsers + 1
+          )
+        );
+      allow delete: if false;
+    }
+
+    match /analytics_weekly/{weekKey} {
+      allow get: if isValidWeekKey(weekKey) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidWeekKey(weekKey) &&
+        isValidWeeklyTrafficStat(incoming(), weekKey) &&
+        incoming().pageViews == 1 &&
+        (incoming().estimatedUsers == 0 || incoming().estimatedUsers == 1);
+      allow update: if isValidWeekKey(weekKey) &&
+        isValidWeeklyTrafficStat(incoming(), weekKey) &&
+        incoming().weekKey == existing().weekKey &&
+        incoming().startDate == existing().startDate &&
+        incoming().monthKey == existing().monthKey &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['pageViews', 'estimatedUsers', 'updatedAt']) &&
+        (
+          isAdmin() ||
+          (
+            incoming().pageViews == existing().pageViews + 1 &&
+            incoming().estimatedUsers >= existing().estimatedUsers &&
+            incoming().estimatedUsers <= existing().estimatedUsers + 1
+          )
+        );
+      allow delete: if false;
+    }
+
+    match /analytics_monthly/{monthKey} {
+      allow get: if isValidMonthKey(monthKey) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidMonthKey(monthKey) &&
+        isValidMonthlyTrafficStat(incoming(), monthKey) &&
+        incoming().pageViews == 1 &&
+        (incoming().estimatedUsers == 0 || incoming().estimatedUsers == 1);
+      allow update: if isValidMonthKey(monthKey) &&
+        isValidMonthlyTrafficStat(incoming(), monthKey) &&
+        incoming().monthKey == existing().monthKey &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['pageViews', 'estimatedUsers', 'updatedAt']) &&
+        (
+          isAdmin() ||
+          (
+            incoming().pageViews == existing().pageViews + 1 &&
+            incoming().estimatedUsers >= existing().estimatedUsers &&
+            incoming().estimatedUsers <= existing().estimatedUsers + 1
+          )
+        );
+      allow delete: if false;
+    }
+
+    match /analytics_totals/{scopeId} {
+      allow get: if scopeId == 'global' && isAdmin();
+      allow list: if isAdmin();
+      allow create: if scopeId == 'global' &&
+        isValidGlobalTrafficTotal(incoming(), scopeId) &&
+        incoming().pageViews == 1 &&
+        (incoming().estimatedUsers == 0 || incoming().estimatedUsers == 1);
+      allow update: if scopeId == 'global' &&
+        isValidGlobalTrafficTotal(incoming(), scopeId) &&
+        incoming().scope == existing().scope &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['pageViews', 'estimatedUsers', 'updatedAt']) &&
+        (
+          isAdmin() ||
+          (
+            incoming().pageViews == existing().pageViews + 1 &&
+            incoming().estimatedUsers >= existing().estimatedUsers &&
+            incoming().estimatedUsers <= existing().estimatedUsers + 1
+          )
+        );
+      allow delete: if false;
+    }
+
+    match /analytics_settings/{settingId} {
+      allow get: if settingId == 'ga4';
+      allow list: if isAdmin();
+      allow create: if settingId == 'ga4' &&
+        isAdmin() &&
+        isValidAnalyticsSettings(incoming(), settingId);
+      allow update: if settingId == 'ga4' &&
+        isAdmin() &&
+        isValidAnalyticsSettings(incoming(), settingId) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['ga4MeasurementId', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() && request.auth.uid == adminUid;
+      allow list, create, update, delete: if false;
+    }
+  }
+}

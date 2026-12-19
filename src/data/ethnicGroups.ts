@@ -31,8 +31,8 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
       "description": "Nhạc cụ ống nứa vỗ tay tạo cộng hưởng hơi ấm trầm của phụ nữ Xơ Đăng bên nương rẫy và bếp lửa nhà rông."
     },
     "shortSummary": "Cộng đồng cư dân bản địa đông đảo vùng núi cao Ngọc Linh – Xã Măng Ri – Xã Đăk Tô – Xã Đăk Hà, nổi tiếng với nghề rèn truyền thống, nhà rông và làn điệu Klong Put.",
-    "heroImage": "/src/assets/images/hero_tay_quang_ngai_1796053462937.jpg",
-    "heroImageCaption": "Không gian núi rừng Ngọc Linh và mái nhà rông truyền thống vùng cư trú Xơ Đăng.",
+    "heroImage": "/src/assets/images/xo_dang_authentic_brocade_1797620510783.jpg",
+    "heroImageCaption": "Không gian núi rừng Ngọc Linh, nhà rông mái dốc và nghệ nhân Xơ Đăng vỗ đàn Klông Pút đặt ngang trong sắc phục sọc ngang sóng sin hoa nhỏ kèm tấm choàng thổ cẩm.",
     "sections": {
       "costumeAndBrocade": {
         "title": "Thổ cẩm Xơ Đăng (Sọc ngang đa sắc & Sóng sin hoa nhỏ)",
@@ -49,7 +49,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
           "Sọc ngang đa sắc"
         ],
         "provenance": "Thông tin nghiên cứu",
-        "sourceCitation": "Tư liệu dân tộc học vùng Xơ Đăng Kon Tum – Tây Quảng Ngãi"
+        "sourceCitation": "Tư liệu dân tộc học vùng Xơ Đăng – Phía Tây tỉnh Quảng Ngãi (tỉnh Kon Tum cũ)"
       },
       "architecture": {
         "title": "Nhà rông cộng đồng Xơ Đăng",
@@ -64,7 +64,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
           "Già làng"
         ],
         "provenance": "Tư liệu lịch sử",
-        "sourceCitation": "Khảo sát kiến trúc nhà rông Tây Nguyên – Kon Tum"
+        "sourceCitation": "Khảo sát kiến trúc nhà rông không gian văn hóa Tây Nguyên"
       },
       "musicAndInstruments": {
         "title": "Klong Put & Cồng chiêng Xơ Đăng",
@@ -94,7 +94,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
           "Cây nêu"
         ],
         "provenance": "Tư liệu lịch sử",
-        "sourceCitation": "Lễ hội truyền thống các dân tộc vùng Tu Mơ Rông"
+        "sourceCitation": "Lễ hội truyền thống vùng núi Ngọc Linh – Xã Măng Ri"
       },
       "crafts": {
         "title": "Nghề rèn truyền thống Tơ-đrá & Đan lát",
@@ -168,23 +168,24 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
       "description": "Âm thanh thanh thoát, rộn rã như tiếng suối reo từ các ống tre vát đầu của đàn T’rưng hòa quyện tiếng chiêng đồng."
     },
     "shortSummary": "Cư dân lâu đời dọc lưu vực sông Đăk Bla với kiệt tác kiến trúc nhà rông mái lưỡi rìu cao vút, đàn T’rưng và sử thi Dam Noi.",
-    "heroImage": "/src/assets/images/gong_cultural_space_1796053463883.jpg",
-    "heroImageCaption": "Không gian diễn tấu cồng chiêng và đàn T’rưng của đồng bào Ba Na.",
+    "heroImage": "/src/assets/images/ba_na_authentic_brocade_1797620505794.jpg",
+    "heroImageCaption": "Nhà rông Ba Na mái lưỡi rìu bên sông Đăk Bla, nghệ nhân mặc thổ cẩm chàm đen phối đỏ nâu, vàng củ nghệ và xanh nhựa cây kpai bên đàn T’rưng.",
     "sections": {
       "costumeAndBrocade": {
-        "title": "Thổ cẩm Ba Na (Mặt trời 8 cánh)",
-        "summary": "Nền chàm đen phối dải đỏ, vàng, trắng cùng họa tiết mặt trời 8 cánh và lá dương xỉ.",
+        "title": "Thổ cẩm Ba Na (Mặt trời 8 cánh & Màu nhuộm tự nhiên)",
+        "summary": "Nền chàm đen phối đỏ nâu, vàng từ củ nghệ/vỏ cây kmếch và xanh từ nhựa cây truông nhây (kpai); nam mặc áo chui đầu cổ xẻ cộc tay đóng khố chữ T, nữ mặc áo chui đầu không xẻ cổ và váy quấn dải băng ngang.",
         "details": [
-          "Họa tiết mặt trời 8 cánh dệt tinh xảo trên thân áo nữ và dải khố lễ hội.",
-          "Phản ánh nhân sinh quan hài hòa giữa con người và thiên nhiên."
+          "Họa tiết mặt trời 8 cánh và lá dương xỉ dệt tinh xảo theo bố cục dải băng ngang trên thân áo và váy.",
+          "Màu vàng nhuộm từ củ nghệ hoặc vỏ cây kmếch, sắc xanh từ nhựa cây truông nhây (kpai) tạo vẻ đẹp trầm ấm hài hòa với núi rừng."
         ],
         "keyTerms": [
           "Mặt trời 8 cánh",
-          "Nền chàm đen",
-          "Dương xỉ"
+          "Củ nghệ & cây kmếch",
+          "Nhựa cây truông nhây",
+          "Áo chui đầu cổ xẻ / không xẻ"
         ],
         "provenance": "Thông tin nghiên cứu",
-        "sourceCitation": "Nghệ thuật dệt thổ cẩm Ba Na Kon Tum"
+        "sourceCitation": "Nghệ thuật dệt thổ cẩm Ba Na lưu vực sông Đăk Bla"
       },
       "architecture": {
         "title": "Nhà rông mái lưỡi rìu Ba Na",
@@ -300,8 +301,8 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
       "description": "Dàn ống nứa thổi tập thể từ 6–8 người tạo nên hợp âm vang vọng núi rừng trong những ngày hội Xã Đăk Pek."
     },
     "shortSummary": "Cư dân vùng biên giới phía Bắc Xã Đăk Pek – Đèo Lò Xo với nhà rông mái khum hình mai rùa, dàn nhạc ống thổi Đinh Tút và lễ hội Cha Kchah.",
-    "heroImage": "/src/assets/images/rattan_basketry_craft_1796053465357.jpg",
-    "heroImageCaption": "Nghề đan lát mây tre và chế tác nhạc cụ Đinh Tút của đồng bào Giẻ Triêng.",
+    "heroImage": "/src/assets/images/gie_trieng_authentic_brocade_1797620507622.jpg",
+    "heroImageCaption": "Nghệ nhân Giẻ Triêng thổi ống nứa Đinh Tút trong thổ cẩm dải ngang đỏ – cam – vàng họa tiết mai rùa đính cườm trước nhà rông mái vòm và bó củi hứa hôn.",
     "sections": {
       "costumeAndBrocade": {
         "title": "Thổ cẩm Giẻ Triêng (Mai rùa & Sọc ngang)",
@@ -315,17 +316,17 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
           "Bông tự nhiên"
         ],
         "provenance": "Thông tin nghiên cứu",
-        "sourceCitation": "Nghiên cứu văn hóa Giẻ Triêng vùng Đăk Glei"
+        "sourceCitation": "Nghiên cứu văn hóa Giẻ Triêng vùng Đăk Pek"
       },
       "architecture": {
         "title": "Nhà rông mái khum mai rùa",
-        "summary": "Kiểu mái cong vòm khum khác biệt giúp chống gió bão vùng núi cao Đăk Glei.",
+        "summary": "Kiểu mái cong vòm khum khác biệt giúp chống gió bão vùng núi cao thung lũng Pô Kô.",
         "details": [
           "Hai đầu mái uốn tròn mềm mại, vững chãi giữa thung lũng Pô Kô."
         ],
         "keyTerms": [
           "Mái mai rùa",
-          "Đăk Glei",
+          "Đăk Pek",
           "Pô Kô"
         ],
         "provenance": "Tư liệu lịch sử",
@@ -355,7 +356,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
           "Ăn than mới"
         ],
         "provenance": "Tư liệu lịch sử",
-        "sourceCitation": "Di sản lễ hội Đăk Glei"
+        "sourceCitation": "Di sản lễ hội vùng Đăk Pek"
       },
       "crafts": {
         "title": "Đan lát mây tre & Dệt sợi",
@@ -381,7 +382,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
           "Nếp nương"
         ],
         "provenance": "Nội dung giới thiệu",
-        "sourceCitation": "Ẩm thực Giẻ Triêng Đăk Glei"
+        "sourceCitation": "Ẩm thực Giẻ Triêng vùng Đăk Pek"
       },
       "oralHistoryAndHeritage": {
         "title": "Tập quán củi hứa hôn (Đinh Tút & Củi cưới)",
@@ -422,8 +423,8 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
       "description": "Chỉ gồm hai chiếc chiêng đồng cổ nhưng tạo được âm bồi sâu thẳm như tiếng sấm và tiếng gió đại ngàn."
     },
     "shortSummary": "Một trong những dân tộc ít người nhất Việt Nam sinh sống tập trung tại làng Đăk Mế (Xã Bờ Y – Xã Ngọc Hồi), lưu giữ báu vật Chiêng Tha và đàn K’long.",
-    "heroImage": "/src/assets/images/brocade_weaving_heritage_1796053462692.jpg",
-    "heroImageCaption": "Sắc phục thổ cẩm Brâu và hoa văn truyền thống tại làng Đăk Mế (Xã Bờ Y – Xã Ngọc Hồi).",
+    "heroImage": "/src/assets/images/brau_heritage_1797602232091.jpg",
+    "heroImageCaption": "Nghệ nhân Brâu làng Đăk Mế trong trang phục đen phối đỏ sóng nước đang nâng niu bộ Chiêng Tha linh thiêng.",
     "sections": {
       "costumeAndBrocade": {
         "title": "Thổ cẩm Brâu (Đen phối đỏ & Sóng nước)",
@@ -438,7 +439,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
           "Làng Đăk Mế"
         ],
         "provenance": "Thông tin nghiên cứu",
-        "sourceCitation": "Tư liệu văn hóa dân tộc Brâu – Ngọc Hồi"
+        "sourceCitation": "Tư liệu văn hóa dân tộc Brâu – Làng Đăk Mế, Xã Bờ Y"
       },
       "architecture": {
         "title": "Nhà rông làng Đăk Mế",
@@ -506,7 +507,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
           "Ống nứa"
         ],
         "provenance": "Nội dung giới thiệu",
-        "sourceCitation": "Ẩm thực truyền thống vùng Ngọc Hồi"
+        "sourceCitation": "Ẩm thực truyền thống khu vực Xã Bờ Y – Xã Ngọc Hồi"
       },
       "oralHistoryAndHeritage": {
         "title": "Ký ức truyền thuyết ngã ba biên giới",
@@ -546,15 +547,15 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
       "soundProfile": "ro-mam",
       "description": "Sự kết hợp mộc mạc giữa nhịp trống da trâu chắc nịch và dàn chiêng ngân trầm dẫn nhịp lễ hội Mở kho lúa."
     },
-    "shortSummary": "Cộng đồng dân tộc rất ít người gắn bó với di sản văn hóa Làng Le (Sa Thầy), nổi bật với sắc phục thổ cẩm màu trắng bông mộc và lễ Mở kho lúa.",
-    "heroImage": "/src/assets/images/harvest_festival_ritual_1796053465129.jpg",
-    "heroImageCaption": "Không gian lễ hội Mở kho lúa truyền thống tại Làng Le của người Rơ Măm.",
+    "shortSummary": "Cộng đồng dân tộc rất ít người gắn bó với di sản văn hóa Làng Le (xã Mô Rai), nổi bật với sắc phục thổ cẩm màu trắng bông mộc và lễ Mở kho lúa.",
+    "heroImage": "/src/assets/images/ro_mam_authentic_brocade_1797620505777.jpg",
+    "heroImageCaption": "Sắc phục vải bông trắng mộc viền đen – đỏ tinh tế của người Rơ Măm Làng Le trong lễ Mở cửa kho lúa.",
     "sections": {
       "costumeAndBrocade": {
         "title": "Thổ cẩm Rơ Măm (Màu trắng bông mộc)",
         "summary": "Đặc trưng nổi bật của trang phục Rơ Măm là nền màu trắng bông tự nhiên, điểm đường viền đen – đỏ mảnh.",
         "details": [
-          "Sợi bông trắng kéo tay tạo chất vải mộc thoáng nhẹ phù hợp khí hậu Sa Thầy.",
+          "Sợi bông trắng kéo tay tạo chất vải mộc thoáng nhẹ phù hợp khí hậu vùng thung lũng Mô Rai.",
           "Đường chỉ đen và đỏ nhỏ chạy dọc biên vải giữ nét thanh thoát, giản dị mà trang trọng."
         ],
         "keyTerms": [
@@ -563,7 +564,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
           "Làng Le"
         ],
         "provenance": "Thông tin nghiên cứu",
-        "sourceCitation": "Tư liệu trang phục dân tộc Rơ Măm – Sa Thầy"
+        "sourceCitation": "Tư liệu trang phục dân tộc Rơ Măm – Làng Le"
       },
       "architecture": {
         "title": "Nhà rông & Nhà sàn Làng Le",
@@ -622,7 +623,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
       },
       "cuisine": {
         "title": "Cơm gạo mới, thịt nướng & rượu cần",
-        "summary": "Ẩm thực gắn liền với thành quả mùa lúa nương Sa Thầy.",
+        "summary": "Ẩm thực gắn liền với thành quả mùa lúa nương Làng Le.",
         "details": [
           "Mâm cúng kho lúa dâng hương vị tinh túy nhất của hạt lúa mới thu hoạch."
         ],
@@ -673,8 +674,8 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
       "description": "Âm thanh thanh mảnh, ngân rung tự tình của đàn Broóc hòa cùng làn điệu hát Ta-lêu, Ka-choi."
     },
     "shortSummary": "Cộng đồng nổi tiếng với Di sản văn hóa phi vật thể quốc gia Nghề dệt thổ cẩm Làng Teng, đàn Broóc và làn điệu hát Ta-lêu.",
-    "heroImage": "/src/assets/images/nha_san_hre_village_1796053464534.jpg",
-    "heroImageCaption": "Nhà sàn truyền thống và khung cửi dệt thổ cẩm của đồng bào Hrê.",
+    "heroImage": "/src/assets/images/hre_lang_teng_authentic_brocade_1797620512750.jpg",
+    "heroImageCaption": "Nghệ nhân Hrê dệt thổ cẩm Làng Teng ba màu đen – đỏ – trắng với hoa văn mắt chim, răng cưa trên khung cửi truyền thống.",
     "sections": {
       "costumeAndBrocade": {
         "title": "Thổ cẩm Làng Teng (Đỏ – Đen – Trắng)",
@@ -760,7 +761,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
       },
       "oralHistoryAndHeritage": {
         "title": "Hành trình giao lưu Đông – Tây Trường Sơn",
-        "summary": "Người Hrê là cầu nối văn hóa giữa vùng núi Đông Quảng Ngãi với Kon Plông – Tây Quảng Ngãi.",
+        "summary": "Người Hrê là cầu nối văn hóa giữa vùng núi phía Đông với khu vực Xã Kon Plông – Măng Đen phía Tây tỉnh Quảng Ngãi.",
         "details": [
           "Các tuyến đường mòn qua đèo Violak lưu dấu giao thương muối, thổ cẩm và chiêng đồng."
         ],
@@ -769,7 +770,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
           "Giao lưu văn hóa"
         ],
         "provenance": "Tư liệu lịch sử",
-        "sourceCitation": "Địa chí Quảng Ngãi – Kon Tum"
+        "sourceCitation": "Địa chí văn hóa tỉnh Quảng Ngãi (vùng Quảng Ngãi – Kon Tum cũ)"
       }
     }
   },
@@ -798,8 +799,8 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
       "description": "Âm thanh rộn ràng, dứt khoát và vang xa của đàn Goong dây ống tre hòa cùng bộ cồng chiêng lớn."
     },
     "shortSummary": "Cư dân ngữ hệ Nam Đảo vùng hạ lưu sông Pô Kô – Sê San với chế độ mẫu hệ, nhà dài nối gian, nghệ thuật tượng nhà mồ và trường ca Đam San.",
-    "heroImage": "/src/assets/images/brocade_weaving_heritage_1796053462692.jpg",
-    "heroImageCaption": "Hoa văn thổ cẩm cam đất – chàm và không gian cồng chiêng vùng Gia Rai.",
+    "heroImage": "/src/assets/images/gia_rai_authentic_brocade_1797620509423.jpg",
+    "heroImageCaption": "Trên hiên nhà dài Gia Rai hướng sông Sê San: trang phục nữ nền chàm đen phối dải hoa văn đa sắc và nghệ nhân nam mặc khố đỏ – đen chơi đàn Goong bầu khô.",
     "sections": {
       "costumeAndBrocade": {
         "title": "Thổ cẩm Gia Rai (Bậc thang kỷ hà)",

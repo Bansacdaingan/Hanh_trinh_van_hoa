@@ -106,6 +106,7 @@ export type QuestionType =
   | 'craft'
   | 'cuisine'
   | 'history'
+  | 'wedding'
   | 'scenario';
 
 export type QuestionDifficultyTier = 'hieu-biet' | 'con-dan' | 'bac-thay';
@@ -121,6 +122,13 @@ export interface QuestionTierMeta {
   accentHex: string;
 }
 
+export interface NativeTermNote {
+  term: string;
+  language: string;
+  meaning: string;
+  showWithPrompt?: boolean;
+}
+
 export interface GameQuestion {
   id: string;
   localityId: string;
@@ -129,6 +137,7 @@ export interface GameQuestion {
   typeLabel: string;
   prompt: string;
   contextNote?: string;
+  nativeTerms?: NativeTermNote[];
   visualAid?: {
     kind: 'pattern' | 'architecture' | 'instrument';
     ethnicId: EthnicGroupId;

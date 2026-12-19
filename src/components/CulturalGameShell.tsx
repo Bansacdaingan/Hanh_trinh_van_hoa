@@ -46,10 +46,10 @@ import type {
   QuestionTierMeta
 } from '../types/cultural';
 import { audioEngine } from '../utils/audioEngine';
+import { resolveAssetUrl } from '../utils/assetUrl';
 import {
   ArchitectureDiagram,
-  BrocadeDivider,
-  EthnicPatternPreview
+  BrocadeDivider
 } from './BrocadeVisuals';
 import { type BackdropSceneId, CinematicBackdropStage } from './CinematicBackdropStage';
 import type { FolkloreFocusTab } from './EthnicFolkloreModal';
@@ -253,21 +253,24 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
       setSessionQuestions([]);
       setScreen('GRAND_FINALE');
     } else if (jumpTargetId === '__tiered__') {
-      setQuizMode('TIERED');
-      setTierScope('ALL');
-      setSessionQuestions(buildShuffledTieredQuestions('ALL'));
-      setQuestionIndex(0);
-      setSelectedOption(null);
-      setChapterPoints(0);
-      setChapterCorrectIds([]);
-      setCorrectStreak(0);
-      setScreen('PLAYING');
+      const nextTiered = buildShuffledTieredQuestions('ALL');
+      if (nextTiered.length > 0) {
+        setQuizMode('TIERED');
+        setTierScope('ALL');
+        setSessionQuestions(nextTiered);
+        setQuestionIndex(0);
+        setSelectedOption(null);
+        setChapterPoints(0);
+        setChapterCorrectIds([]);
+        setCorrectStreak(0);
+        setScreen('PLAYING');
+      }
     } else if (LOCALITY_MAP[jumpTargetId]) {
       const saved = savedChapterSessions[jumpTargetId];
       setQuizMode('CHAPTER');
       setActiveLocalityId(jumpTargetId);
       setShowStudyDetails(false);
-      if (saved) {
+      if (saved && saved.questions.length > 0) {
         setSessionQuestions(saved.questions);
         setQuestionIndex(saved.questionIndex);
         setSelectedOption(saved.selectedOption);
@@ -307,7 +310,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
       setShowStudyDetails(false);
       setTransitionPayload(null);
 
-      if (saved) {
+      if (saved && saved.questions.length > 0) {
         setSessionQuestions(saved.questions);
         setQuestionIndex(saved.questionIndex);
         setSelectedOption(saved.selectedOption);
@@ -330,9 +333,11 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
 
   const startTieredQuiz = useCallback(
     (scope: TierScope) => {
+      const nextQuestions = buildShuffledTieredQuestions(scope);
+      if (nextQuestions.length === 0) return;
       setQuizMode('TIERED');
       setTierScope(scope);
-      setSessionQuestions(buildShuffledTieredQuestions(scope));
+      setSessionQuestions(nextQuestions);
       setQuestionIndex(0);
       setSelectedOption(null);
       setChapterPoints(0);
@@ -345,13 +350,15 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
   );
 
   const beginQuestions = useCallback(() => {
+    const nextQuestions = buildShuffledChapterQuestions(activeLocality.id);
+    if (nextQuestions.length === 0) return;
     setSavedChapterSessions((prev) => {
       const next = { ...prev };
       delete next[activeLocality.id];
       return next;
     });
     setQuizMode('CHAPTER');
-    setSessionQuestions(buildShuffledChapterQuestions(activeLocality.id));
+    setSessionQuestions(nextQuestions);
     setQuestionIndex(0);
     setSelectedOption(null);
     setChapterPoints(0);
@@ -482,7 +489,14 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
         return;
       }
 
-      if (screen === 'TITLE_MENU' && (e.key === 'Enter' || e.key === ' ')) {
+      const isInteractiveElement =
+        target &&
+        (target.tagName === 'BUTTON' ||
+          target.tagName === 'A' ||
+          target.getAttribute('role') === 'button' ||
+          target.isContentEditable);
+
+      if (screen === 'TITLE_MENU' && !isInteractiveElement && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
         const nextLoc =
           LOCALITIES.find(
@@ -494,13 +508,13 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
         return;
       }
 
-      if (screen === 'STUDY_BRIEF' && (e.key === 'Enter' || e.key === ' ')) {
+      if (screen === 'STUDY_BRIEF' && !isInteractiveElement && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
         beginQuestions();
         return;
       }
 
-      if (screen === 'LEVEL_TRANSITION' && (e.key === 'Enter' || e.key === ' ')) {
+      if (screen === 'LEVEL_TRANSITION' && !isInteractiveElement && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
         handleContinueFromTransition();
         return;
@@ -515,7 +529,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
         if (selectedOption === null && pickedIdx >= 0 && pickedIdx < currentQuestion.options.length) {
           e.preventDefault();
           handleSelectAnswer(pickedIdx);
-        } else if (selectedOption !== null && e.key === 'Enter') {
+        } else if (selectedOption !== null && !isInteractiveElement && e.key === 'Enter') {
           e.preventDefault();
           handleNextQuestion();
         }
@@ -578,6 +592,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
         scene={activeBackdropScene}
         ethnicAccentHex={activeAccentHex}
         fixed
+        paused={hasExternalModalOpen}
       />
 
       {/* Top Clean Navigation HUD */}
@@ -609,7 +624,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
             <span className="text-xs text-[#D6CEBE] truncate hidden md:inline">
               {quizMode === 'TIERED'
                 ? tierScope === 'ALL'
-                  ? 'Thi nhanh 15 câu'
+                  ? `Thi nhanh ${TIERED_QUIZ_QUESTIONS.length} câu`
                   : `Cấp bậc: ${QUESTION_TIER_MAP[tierScope].name}`
                 : `Chương ${activeLocality.chapterNumber}/${LOCALITIES.length} · ${activeLocality.mapLabel}`}
             </span>
@@ -696,7 +711,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
               {/* Compact Atmospheric Hero Banner */}
               <div className="relative overflow-hidden border-b border-[#D97706]/25 min-h-[210px] sm:min-h-[245px]">
                 <img
-                  src="/src/assets/images/harvest_festival_ritual_1796053465129.jpg"
+                  src={resolveAssetUrl('/src/assets/images/harvest_festival_ritual_1796053465129.jpg')}
                   alt="Không gian lễ hội văn hóa Tây Quảng Ngãi"
                   referrerPolicy="no-referrer"
                   className="absolute inset-0 w-full h-full object-cover opacity-45"
@@ -712,6 +727,9 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                       <h1 className="font-serif text-2xl sm:text-4xl font-semibold text-[#FBF9F5] leading-tight [text-wrap:balance]">
                         Hành Trình Về Miền Di Sản Tây Quảng Ngãi
                       </h1>
+                      <p className="text-sm sm:text-base text-[#E7E0D3]/90 leading-relaxed">
+                        Theo bước chân qua bảy buôn làng đại ngàn, lắng nghe tiếng cồng chiêng và chạm vào từng dải thổ cẩm truyền đời.
+                      </p>
 
                       <div className="flex flex-wrap items-center gap-3 pt-1">
                         <button
@@ -835,7 +853,9 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                               <span className="font-mono text-[#F59E0B] tabular-nums">
                                 CHƯƠNG 0{loc.chapterNumber}
                               </span>
-                              {isPaused ? (
+                              {locQIds.length === 0 ? (
+                                <span className="text-[#A8A29E]">Chưa có câu hỏi</span>
+                              ) : isPaused ? (
                                 <span className="text-[#FDE68A]">Đang chơi dở</span>
                               ) : isCompleted ? (
                                 <span className="inline-flex items-center gap-1 text-[#86EFAC]">
@@ -862,10 +882,13 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
 
                           <div className="flex items-center justify-between text-xs pt-2 border-t border-[#D97706]/20 text-[#D6CEBE]">
                             <span className="font-mono tabular-nums">
-                              {locCorrectCount}/{locQIds.length} · {bestScore}đ
+                              {locQIds.length === 0
+                                ? 'Chưa có câu hỏi'
+                                : `${locCorrectCount}/${locQIds.length} · ${bestScore}đ`}
                             </span>
                             <span className="inline-flex items-center gap-1 font-medium text-[#FDE68A]">
-                              {isPaused ? 'Tiếp tục' : 'Vào'} <ArrowRight className="w-3.5 h-3.5" />
+                              {locQIds.length === 0 ? 'Đọc tư liệu' : isPaused ? 'Tiếp tục' : 'Vào'}{' '}
+                              <ArrowRight className="w-3.5 h-3.5" />
                             </span>
                           </div>
                         </button>
@@ -899,7 +922,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                             Sử Thi 7 Dân Tộc
                           </h3>
                           <p className="text-xs text-[#A8A29E] truncate">
-                            Tranh 2D · Thổ cẩm · Âm hưởng
+                            Tranh 2D · Truyền thuyết · Âm hưởng
                           </p>
                         </div>
                         <ArrowRight className="w-4 h-4 text-[#FDE68A] shrink-0" />
@@ -1037,8 +1060,13 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                         <button
                           key={tier.id}
                           type="button"
+                          disabled={tierCount === 0}
                           onClick={() => startTieredQuiz(tier.id)}
-                          className="px-3 py-1.5 rounded-md border border-[#44403C] bg-[#1C1917] hover:bg-[#292524] text-xs font-medium text-[#E7E0D3] cursor-pointer min-h-[38px]"
+                          className={`px-3 py-1.5 rounded-md border border-[#44403C] bg-[#1C1917] text-xs font-medium text-[#E7E0D3] min-h-[38px] ${
+                            tierCount === 0
+                              ? 'opacity-45 cursor-not-allowed'
+                              : 'hover:bg-[#292524] cursor-pointer'
+                          }`}
                         >
                           {tier.name} ({tierCount})
                         </button>
@@ -1046,8 +1074,13 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                     })}
                     <button
                       type="button"
+                      disabled={TIERED_QUIZ_QUESTIONS.length === 0}
                       onClick={() => startTieredQuiz('ALL')}
-                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md bg-[#9A2E20] hover:bg-[#B23525] text-[#FBF9F5] text-xs font-medium cursor-pointer min-h-[38px]"
+                      className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md bg-[#9A2E20] text-[#FBF9F5] text-xs font-medium min-h-[38px] ${
+                        TIERED_QUIZ_QUESTIONS.length === 0
+                          ? 'opacity-45 cursor-not-allowed'
+                          : 'hover:bg-[#B23525] cursor-pointer'
+                      }`}
                     >
                       <Play className="w-3.5 h-3.5" />
                       Thi {TIERED_QUIZ_QUESTIONS.length} câu
@@ -1064,7 +1097,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
               <div className="rounded-xl glass-card-dark overflow-hidden">
                 <div className="relative min-h-[240px] sm:min-h-[290px] bg-[#141210] flex items-end">
                   <img
-                    src={activeLocality.image}
+                    src={resolveAssetUrl(activeLocality.image)}
                     alt={activeLocality.imageCaption}
                     referrerPolicy="no-referrer"
                     className="absolute inset-0 w-full h-full object-cover opacity-85"
@@ -1072,10 +1105,9 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                   <div className="relative z-10 w-full bg-gradient-to-t from-[#181412] via-[#181412]/50 to-transparent p-6 pt-16">
                     <p className="font-mono text-xs text-[#F59E0B] mb-1">
                       CHƯƠNG 0{activeLocality.chapterNumber} ·{' '}
-                      {sessionQuestions.length ||
-                        CHAPTER_QUESTION_IDS_MAP[activeLocality.id]?.length ||
-                        10}{' '}
-                      CÂU
+                      {(CHAPTER_QUESTION_IDS_MAP[activeLocality.id]?.length ?? 0) > 0
+                        ? `${CHAPTER_QUESTION_IDS_MAP[activeLocality.id].length} CÂU`
+                        : 'CHƯA CÓ CÂU HỎI'}
                     </p>
                     <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#FBF9F5]">
                       {activeLocality.name}
@@ -1170,15 +1202,18 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
 
                     <button
                       type="button"
+                      disabled={(CHAPTER_QUESTION_IDS_MAP[activeLocality.id]?.length ?? 0) === 0}
                       onClick={beginQuestions}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#9A2E20] hover:bg-[#B23525] text-[#FBF9F5] text-sm font-semibold transition-colors cursor-pointer min-h-[44px]"
+                      className={`inline-flex items-center gap-2 px-6 py-3 rounded-md text-sm font-semibold transition-colors min-h-[44px] ${
+                        (CHAPTER_QUESTION_IDS_MAP[activeLocality.id]?.length ?? 0) === 0
+                          ? 'bg-[#292524] border border-[#44403C] text-[#A8A29E] cursor-not-allowed'
+                          : 'bg-[#9A2E20] hover:bg-[#B23525] text-[#FBF9F5] cursor-pointer'
+                      }`}
                     >
                       <Play className="w-4 h-4" />
-                      Bắt đầu{' '}
-                      {sessionQuestions.length ||
-                        CHAPTER_QUESTION_IDS_MAP[activeLocality.id]?.length ||
-                        10}{' '}
-                      câu
+                      {(CHAPTER_QUESTION_IDS_MAP[activeLocality.id]?.length ?? 0) === 0
+                        ? 'Chưa có câu hỏi'
+                        : `Vào hành trình ${CHAPTER_QUESTION_IDS_MAP[activeLocality.id].length} câu`}
                     </button>
                   </div>
                 </div>
@@ -1320,16 +1355,31 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                   <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#FBF9F5] leading-snug">
                     {currentQuestion.prompt}
                   </h2>
+
+                  {currentQuestion.nativeTerms &&
+                    currentQuestion.nativeTerms.some((t) => t.showWithPrompt) && (
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5 text-xs leading-relaxed">
+                        {currentQuestion.nativeTerms
+                          .filter((t) => t.showWithPrompt)
+                          .map((item) => (
+                            <span
+                              key={`${item.language}-${item.term}`}
+                              className="inline-flex flex-wrap items-baseline gap-1 text-[#D6CEBE]"
+                            >
+                              <span className="italic font-medium text-[#FDE68A]">
+                                {item.term}
+                              </span>
+                              <span className="text-[11px] text-[#A8A29E]">
+                                ({item.language}: {item.meaning})
+                              </span>
+                            </span>
+                          ))}
+                      </div>
+                    )}
                 </div>
 
-                {currentQuestion.visualAid && (
+                {currentQuestion.visualAid && currentQuestion.visualAid.kind !== 'pattern' && (
                   <div className="p-4 rounded-lg border border-[#3A3430] bg-[#F7F4EE] text-[#1C1917] space-y-2.5">
-                    {currentQuestion.visualAid.kind === 'pattern' && (
-                      <EthnicPatternPreview
-                        group={ETHNIC_GROUP_MAP[currentQuestion.visualAid.ethnicId]}
-                        compact
-                      />
-                    )}
                     {currentQuestion.visualAid.kind === 'architecture' && (
                       <ArchitectureDiagram
                         architectureType={
@@ -1342,7 +1392,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                       <div className="space-y-3">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <p className="text-xs text-[#44403C]">
-                            Âm sắc gợi ý kèm phụ đề tiếng dân tộc.
+                            Nghe âm thanh nhạc cụ để gợi nhớ vùng văn hóa này.
                           </p>
                           <div className="flex flex-wrap items-center gap-2 shrink-0">
                             <button
@@ -1477,6 +1527,28 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                       {currentQuestion.explanation}
                     </p>
 
+                    {currentQuestion.nativeTerms &&
+                      currentQuestion.nativeTerms.some((t) => !t.showWithPrompt) && (
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-relaxed">
+                          <span className="text-[11px] text-[#A8A29E]">Thuật ngữ bản địa:</span>
+                          {currentQuestion.nativeTerms
+                            .filter((t) => !t.showWithPrompt)
+                            .map((item) => (
+                              <span
+                                key={`${item.language}-${item.term}`}
+                                className="inline-flex flex-wrap items-baseline gap-1 text-[#D6CEBE]"
+                              >
+                                <span className="italic font-medium text-[#FDE68A]">
+                                  {item.term}
+                                </span>
+                                <span className="text-[11px] text-[#A8A29E]">
+                                  ({item.language}: {item.meaning})
+                                </span>
+                              </span>
+                            ))}
+                        </div>
+                      )}
+
                     <p className="text-xs text-[#A8A29E]">
                       Nguồn kiểm chứng: {currentQuestion.sourceCitation}
                     </p>
@@ -1488,8 +1560,10 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#9A2E20] hover:bg-[#B23525] text-[#FBF9F5] text-sm font-medium cursor-pointer min-h-[44px] border border-[#F59E0B]/35 btn-glow-primary"
                       >
                         {questionIndex + 1 < activeQuestions.length
-                          ? activeQuestions[questionIndex + 1]?.difficultyTier !==
-                            currentQuestion.difficultyTier
+                          ? currentQuestion.difficultyTier &&
+                            activeQuestions[questionIndex + 1]?.difficultyTier &&
+                            activeQuestions[questionIndex + 1].difficultyTier !==
+                              currentQuestion.difficultyTier
                             ? `Sang Cấp bậc ${
                                 QUESTION_TIER_MAP[
                                   activeQuestions[questionIndex + 1].difficultyTier!
@@ -1581,10 +1655,10 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                   </h2>
                   <p className="text-sm font-semibold text-[#F59E0B]">
                     {chapterCorrectIds.length >= Math.ceil(activeQuestions.length * 0.8)
-                      ? 'Cấp độ: Bậc thầy địa phương'
+                      ? 'Danh hiệu: Bậc thầy văn hóa'
                       : chapterCorrectIds.length >= Math.ceil(activeQuestions.length * 0.5)
-                        ? 'Cấp độ: Con dân Am hiểu'
-                        : 'Cấp độ: Hiểu biết Văn hóa'}
+                        ? 'Danh hiệu: Người con am hiểu'
+                        : 'Danh hiệu: Người bạn đại ngàn'}
                   </p>
                 </div>
 
@@ -1757,9 +1831,16 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2.5">
-                  {QUESTION_TIERS.map((tier) => {
-                    const tierQs = TIERED_QUIZ_QUESTIONS.filter(
+                <div
+                  className={`grid gap-2.5 ${
+                    tierScope === 'ALL' ? 'grid-cols-3' : 'grid-cols-1 sm:grid-cols-2'
+                  }`}
+                >
+                  {(tierScope === 'ALL'
+                    ? QUESTION_TIERS
+                    : QUESTION_TIERS.filter((tier) => tier.id === tierScope)
+                  ).map((tier) => {
+                    const tierQs = activeQuestions.filter(
                       (q) => q.difficultyTier === tier.id
                     );
                     const correctInRun = tierQs.filter((q) =>

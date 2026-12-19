@@ -16,12 +16,14 @@ import {
 } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
 import { useVisualEffects } from '../contexts/VisualEffectsContext';
+import { ETHNIC_BROCADE_PHOTO_MAP } from '../data/ethnicBrocadePhotos';
 import { ETHNIC_FOLKLORE_MAP } from '../data/ethnicFolklore';
 import { ETHNIC_GROUPS, ETHNIC_GROUP_MAP } from '../data/ethnicGroups';
 import { INSTRUMENT_AUDIO_PROFILE_MAP } from '../data/instrumentAudioProfiles';
 import type { EthnicGroupId } from '../types/cultural';
 import { audioEngine, type SubtitleCue } from '../utils/audioEngine';
-import { BrocadeDivider, EthnicPatternPreview } from './BrocadeVisuals';
+import { resolveAssetUrl } from '../utils/assetUrl';
+import { BrocadeDivider } from './BrocadeVisuals';
 import { CinematicBackdropStage } from './CinematicBackdropStage';
 
 export type FolkloreFocusTab = 'all' | 'instruments' | 'songs' | 'history-epic';
@@ -98,6 +100,7 @@ export const EthnicFolkloreModal: React.FC<EthnicFolkloreModalProps> = ({
   }, []);
 
   const group = ETHNIC_GROUP_MAP[selectedEthnicId] || ETHNIC_GROUPS[0];
+  const brocadePhoto = ETHNIC_BROCADE_PHOTO_MAP[group.id];
   const record = ETHNIC_FOLKLORE_MAP[group.id];
   const instrumentProfile = INSTRUMENT_AUDIO_PROFILE_MAP[group.id];
 
@@ -345,30 +348,47 @@ export const EthnicFolkloreModal: React.FC<EthnicFolkloreModalProps> = ({
                 {group.autonym} · {group.languageFamily}
               </p>
 
-              <div className="pt-1">
-                <EthnicPatternPreview group={group} compact />
-                <div className="flex items-center justify-between gap-2 mt-2">
-                  <span className="text-xs font-serif italic text-[#D6CEBE]">
-                    {group.patternName}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => toggleDetail('hero')}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#F59E0B] hover:underline cursor-pointer shrink-0"
+              {brocadePhoto && (
+                <div className="pt-1">
+                  <div
+                    className={`w-full h-44 sm:h-48 overflow-hidden rounded-lg border border-[#D97706]/40 ${
+                      brocadePhoto.bgClass || 'bg-[#141210]'
+                    }`}
                   >
-                    {expandedDetails.hero ? 'Thu gọn' : 'Tìm hiểu thêm'}
-                    {expandedDetails.hero ? (
-                      <ChevronUp className="w-3.5 h-3.5" />
-                    ) : (
-                      <ChevronDown className="w-3.5 h-3.5" />
-                    )}
-                  </button>
+                    <img
+                      src={resolveAssetUrl(brocadePhoto.src)}
+                      alt={brocadePhoto.alt}
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
                 </div>
+              )}
+
+              <p className="text-sm sm:text-base text-[#E7E0D3] leading-relaxed">
+                {group.shortSummary}
+              </p>
+
+              <div className="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-[#3A3430]/70">
+                <span className="text-xs font-serif italic text-[#D6CEBE]">
+                  {group.architectureLabel}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => toggleDetail('hero')}
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#F59E0B] hover:underline cursor-pointer shrink-0"
+                >
+                  {expandedDetails.hero ? 'Thu gọn' : 'Tìm hiểu thêm'}
+                  {expandedDetails.hero ? (
+                    <ChevronUp className="w-3.5 h-3.5" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  )}
+                </button>
               </div>
 
               {expandedDetails.hero && (
                 <div className="p-3.5 rounded-lg border border-[#3A3430] bg-[#1C1917] space-y-1.5 text-xs sm:text-sm text-[#E7E0D3] leading-relaxed animate-scene-enter">
-                  <p>{group.shortSummary}</p>
+                  <p className="font-semibold text-[#FDE68A]">{group.patternName}</p>
                   <p className="text-xs text-[#A8A29E]">{group.patternMeaning}</p>
                 </div>
               )}
@@ -377,7 +397,7 @@ export const EthnicFolkloreModal: React.FC<EthnicFolkloreModalProps> = ({
             <figure className="lg:col-span-5 space-y-1.5">
               <div className="overflow-hidden rounded-xl border border-[#3A3430] bg-[#141210]">
                 <img
-                  src={group.heroImage}
+                  src={resolveAssetUrl(group.heroImage)}
                   alt={record.heroCaption}
                   referrerPolicy="no-referrer"
                   className="w-full h-56 sm:h-64 object-cover"

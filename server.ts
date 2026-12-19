@@ -29,15 +29,24 @@ const VALID_ETHNIC_IDS = new Set([
 ]);
 
 const VALID_LOCALITY_IDS = [
-  'dak-glei',
+  'dak-pek',
   'bo-y-ngoc-hoi',
   'tu-mo-rong-dak-to',
   'mang-den-kon-plong',
   'kon-tum-dak-bla',
   'sa-thay-lang-le',
-  'sa-thay-jrai',
-  'ia-toi-ia-hdrai'
+  'sa-thay-ia-chim-ia-hdrai'
 ];
+
+const LEGACY_LOCALITY_MAP: Record<string, string> = {
+  'dak-glei': 'dak-pek',
+  'sa-thay-jrai': 'sa-thay-ia-chim-ia-hdrai',
+  'ia-toi-ia-hdrai': 'sa-thay-ia-chim-ia-hdrai'
+};
+
+function mapLocalityId(id: string): string {
+  return LEGACY_LOCALITY_MAP[id] || id;
+}
 
 const VALID_LOCALITY_SET = new Set(VALID_LOCALITY_IDS);
 const BAN_COOKIE_NAME = 'tqn_ban';
@@ -240,6 +249,7 @@ const stmtDeleteExpiredBans = db.prepare(`DELETE FROM bans WHERE expires_at <= ?
 
 let latestTopAnnouncement: TopAnnouncementRecord | null = null;
 let currentReigningLeaderId: string | null = null;
+let currentReigningLeaderName: string | null = null;
 let currentReigningScore = 0;
 
 function createDefaultProgress(): ProgressPayload {
@@ -526,7 +536,7 @@ function detectSensitiveOrProfaneText(raw: string): boolean {
 function computeAchievementsServer(completedIds: string[]): string[] {
   const earned: string[] = [];
   if (completedIds.length >= 1) earned.push('first-step');
-  if (completedIds.includes('dak-glei') && completedIds.includes('bo-y-ngoc-hoi')) {
+  if (completedIds.includes('dak-pek') && completedIds.includes('bo-y-ngoc-hoi')) {
     earned.push('gong-keeper');
   }
   if (
@@ -552,9 +562,13 @@ function sanitizeProgress(raw: unknown): { progress: ProgressPayload; rankingSco
 
   const chapterBestScores: Record<string, number> = {};
   if (input.chapterBestScores && typeof input.chapterBestScores === 'object') {
-    for (const [locId, val] of Object.entries(input.chapterBestScores)) {
+    for (const [rawLocId, val] of Object.entries(input.chapterBestScores)) {
+      const locId = mapLocalityId(rawLocId);
       if (VALID_LOCALITY_SET.has(locId) && typeof val === 'number' && Number.isFinite(val)) {
-        chapterBestScores[locId] = Math.max(0, Math.min(5000, Math.round(val)));
+        chapterBestScores[locId] = Math.max(
+          chapterBestScores[locId] || 0,
+          Math.max(0, Math.min(5000, Math.round(val)))
+        );
       }
     }
   }
@@ -562,9 +576,10 @@ function sanitizeProgress(raw: unknown): { progress: ProgressPayload; rankingSco
   const completedLocalityIds = Array.isArray(input.completedLocalityIds)
     ? Array.from(
         new Set(
-          input.completedLocalityIds.filter(
-            (id): id is string => typeof id === 'string' && VALID_LOCALITY_SET.has(id)
-          )
+          input.completedLocalityIds
+            .filter((id): id is string => typeof id === 'string')
+            .map(mapLocalityId)
+            .filter((id) => VALID_LOCALITY_SET.has(id))
         )
       )
     : [];
@@ -572,9 +587,10 @@ function sanitizeProgress(raw: unknown): { progress: ProgressPayload; rankingSco
   const unlockedLocalityIds = Array.isArray(input.unlockedLocalityIds)
     ? Array.from(
         new Set(
-          input.unlockedLocalityIds.filter(
-            (id): id is string => typeof id === 'string' && VALID_LOCALITY_SET.has(id)
-          )
+          input.unlockedLocalityIds
+            .filter((id): id is string => typeof id === 'string')
+            .map(mapLocalityId)
+            .filter((id) => VALID_LOCALITY_SET.has(id))
         )
       )
     : [VALID_LOCALITY_IDS[0]];
@@ -1149,6 +1165,7 @@ function initializeLeaderSnapshot(): void {
   const board = getLeaderboard(1);
   if (board.length > 0 && board[0].score > 0) {
     currentReigningLeaderId = board[0].id;
+    currentReigningLeaderName = board[0].displayName;
     currentReigningScore = board[0].score;
     latestTopAnnouncement = {
       leader: board[0],
@@ -1182,7 +1199,7 @@ function broadcastWs(eventType: string, payload: unknown): void {
   }
 }
 
-function evaluateAndBroadcastLeaderboard(triggerName?: string): void {
+function evaluateAndBroadcastLeaderboard(): void {
   const entries = getLeaderboard(50);
   const nextLeader = entries[0] || null;
 
@@ -1200,9 +1217,10 @@ function evaluateAndBroadcastLeaderboard(triggerName?: string): void {
     if (tookCrown) {
       const prevName =
         currentReigningLeaderId && currentReigningLeaderId !== nextLeader.id
-          ? triggerName || null
+          ? currentReigningLeaderName
           : null;
       currentReigningLeaderId = nextLeader.id;
+      currentReigningLeaderName = nextLeader.displayName;
       currentReigningScore = nextLeader.score;
       latestTopAnnouncement = {
         leader: nextLeader,
@@ -1214,12 +1232,25 @@ function evaluateAndBroadcastLeaderboard(triggerName?: string): void {
     }
   } else if (!nextLeader || nextLeader.score === 0) {
     currentReigningLeaderId = null;
+    currentReigningLeaderName = null;
     currentReigningScore = 0;
     latestTopAnnouncement = null;
   }
 }
 
+wss.on('error', (err) => {
+  console.error('WebSocket server error:', err);
+});
+
+server.on('error', (err) => {
+  console.error('HTTP server error:', err);
+});
+
 wss.on('connection', (ws) => {
+  ws.on('error', () => {
+    // Prevent abrupt client disconnect (e.g. ECONNRESET) from crashing Node
+  });
+
   try {
     ws.send(
       JSON.stringify({
@@ -1249,14 +1280,41 @@ wss.on('connection', (ws) => {
 });
 
 // Sweep expired 3-day bans and expired 5-day village flames every 30s
-setInterval(() => {
-  const now = Date.now();
-  stmtDeleteExpiredBans.run(now);
-  const extinguishedCount = enforceRegisteredStreakExpiry(now);
-  if (extinguishedCount > 0) {
-    evaluateAndBroadcastLeaderboard();
+const maintenanceInterval = setInterval(() => {
+  try {
+    const now = Date.now();
+    stmtDeleteExpiredBans.run(now);
+    const extinguishedCount = enforceRegisteredStreakExpiry(now);
+    if (extinguishedCount > 0) {
+      evaluateAndBroadcastLeaderboard();
+    }
+  } catch (err) {
+    console.error('Maintenance sweep error:', err);
   }
 }, 30_000);
+
+function handleShutdown(): void {
+  clearInterval(maintenanceInterval);
+  try {
+    wss.close();
+  } catch {
+    // Ignore close error
+  }
+  try {
+    server.close();
+  } catch {
+    // Ignore close error
+  }
+  try {
+    db.close();
+  } catch {
+    // Ignore close error
+  }
+  process.exit(0);
+}
+
+process.on('SIGINT', handleShutdown);
+process.on('SIGTERM', handleShutdown);
 
 // --- Entry, Profile Moderation & Progress API Routes ---
 
@@ -1308,6 +1366,7 @@ app.get('/api/auth/me', (req, res, next) => {
       stmtDeleteAccountById.run(acc.user.id);
       if (currentReigningLeaderId === acc.user.id) {
         currentReigningLeaderId = null;
+        currentReigningLeaderName = null;
         currentReigningScore = 0;
       }
       evaluateAndBroadcastLeaderboard();
@@ -1365,6 +1424,7 @@ app.post('/api/entry', (req, res, next) => {
         stmtDeleteAccountById.run(existingAuth.claims.sub);
         if (currentReigningLeaderId === existingAuth.claims.sub) {
           currentReigningLeaderId = null;
+          currentReigningLeaderName = null;
           currentReigningScore = 0;
         }
       }
@@ -1391,8 +1451,8 @@ app.post('/api/entry', (req, res, next) => {
       displayName,
       ethnicId,
       customTitle,
-      JSON.stringify(defaultProgress),
       now,
+      JSON.stringify(defaultProgress),
       now,
       now
     );
@@ -1453,6 +1513,7 @@ app.patch('/api/profile', requireAuth, (req: AuthenticatedRequest, res, next) =>
       stmtDeleteAccountById.run(authUser.id);
       if (currentReigningLeaderId === authUser.id) {
         currentReigningLeaderId = null;
+        currentReigningLeaderName = null;
         currentReigningScore = 0;
       }
       evaluateAndBroadcastLeaderboard();
@@ -1528,7 +1589,11 @@ app.post('/api/progress', requireAuth, (req: AuthenticatedRequest, res, next) =>
 
     stmtUpdateProgress.run(rankingScore, completedChapters, JSON.stringify(progress), now, authUser.id);
 
-    let updatedUser = acc.user;
+    let updatedUser = {
+      ...acc.user,
+      score: rankingScore,
+      completedChapters
+    };
     let litNewFlame = false;
     if (shouldIgnite) {
       const streakRes = recordPlayStreak(authUser.id, now);
@@ -1542,7 +1607,7 @@ app.post('/api/progress', requireAuth, (req: AuthenticatedRequest, res, next) =>
       }
     }
 
-    evaluateAndBroadcastLeaderboard(updatedUser.displayName);
+    evaluateAndBroadcastLeaderboard();
     res.json({
       score: rankingScore,
       completedChapters,

@@ -88,7 +88,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
         "lyricNote": "Phụ đề tiếng Xơ Đăng sử dụng phiên âm phổ thông minh họa phục vụ học tập văn hóa.",
         "culturalMeaning": "Gắn kết tình yêu thiên nhiên, ý thức bảo vệ rừng đầu nguồn và tinh thần đoàn kết buôn làng.",
         "provenance": "Thông tin nghiên cứu",
-        "sourceCitation": "Tư liệu dân ca Xơ Đăng vùng Tu Mơ Rông – Đăk Tô",
+        "sourceCitation": "Tư liệu dân ca Xơ Đăng vùng Xã Măng Ri – Xã Đăk Tô",
         "melodyNotes": [
           {
             "freq": 293.66,
@@ -216,7 +216,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
         }
       ],
       "provenance": "Tư liệu lịch sử",
-      "sourceCitation": "Địa chí Kon Tum – Văn hóa các dân tộc thiểu số Tây Quảng Ngãi"
+      "sourceCitation": "Địa chí văn hóa các dân tộc thiểu số phía Tây tỉnh Quảng Ngãi"
     },
     "anecdotes": [
       {
@@ -272,7 +272,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
         "lyricNote": "Âm sắc tre nứa tươi vui kết hợp tiếng chiêng đồng đệm nhịp.",
         "culturalMeaning": "Khẳng định niềm vui lao động và sự gắn kết bền chặt quanh mái nhà rông.",
         "provenance": "Thông tin nghiên cứu",
-        "sourceCitation": "Âm nhạc dân gian Ba Na – Kon Tum",
+        "sourceCitation": "Âm nhạc dân gian Ba Na lưu vực sông Đăk Bla",
         "melodyNotes": [
           {
             "freq": 523.25,
@@ -400,7 +400,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
         "lyricNote": "Âm thanh mô phỏng nhiều ống thổi hòa quyện nối tiếp nhau.",
         "culturalMeaning": "Thể hiện tinh thần đồng đội vì không ai có thể thổi trọn bản Đinh Tút một mình.",
         "provenance": "Thông tin nghiên cứu",
-        "sourceCitation": "Văn hóa dân tộc Giẻ Triêng vùng Đăk Glei",
+        "sourceCitation": "Văn hóa dân tộc Giẻ Triêng vùng Xã Đăk Pek – Lưu vực Pô Kô",
         "melodyNotes": [
           {
             "freq": 261.63,
@@ -447,9 +447,9 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
     ],
     "originAndHistory": {
       "title": "Cư dân núi cao nơi thượng nguồn sông Pô Kô",
-      "summary": "Người Giẻ Triêng (gồm các nhóm Giẻ, Triêng, Ve, Bơ-noong) gắn bó lâu đời với vùng núi cao Đăk Glei giáp ranh Trường Sơn.",
+      "summary": "Người Giẻ Triêng (gồm các nhóm Giẻ, Triêng, Ve, Bơ-noong) gắn bó lâu đời với vùng núi cao Đăk Pek giáp ranh Trường Sơn.",
       "paragraphs": [
-        "Khí hậu lạnh và gió mạnh vùng Đăk Glei đã hun đúc nên kiểu kiến trúc nhà rông mái khum hình mai rùa độc đáo, vừa chắc chắn vừa giữ ấm bếp lửa cộng đồng.",
+        "Khí hậu lạnh và gió mạnh vùng thung lũng Pô Kô đã hun đúc nên kiểu kiến trúc nhà rông mái khum hình mai rùa độc đáo, vừa chắc chắn vừa giữ ấm bếp lửa cộng đồng.",
         "Đời sống văn hóa Giẻ Triêng gắn liền với lễ hội Cha Kchah (Ăn than mới), dàn ống thổi Đinh Tút và tập quán chuẩn bị củi hứa hôn đầy trách nhiệm."
       ],
       "milestones": [
@@ -463,12 +463,12 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
         }
       ],
       "provenance": "Tư liệu lịch sử",
-      "sourceCitation": "Tư liệu dân tộc học Đăk Glei"
+      "sourceCitation": "Tư liệu dân tộc học Giẻ Triêng – thung lũng Pô Kô"
     },
     "anecdotes": [
       {
         "id": "gt-anec-1",
-        "setting": "Bên hiên nhà sàn Đăk Glei",
+        "setting": "Bên hiên nhà sàn vùng Đăk Pek",
         "title": "Những bó củi hứa hôn ngay ngắn và lời hứa thủy chung",
         "narrative": [
           "Trước khi lập gia đình, cô gái Giẻ Triêng tự tay lên rừng đốn và xếp những bó củi thẳng tắp, đều răm rắp dưới gầm sàn nhà trai.",
@@ -480,7 +480,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
     ],
     "epic": {
       "title": "Lời dặn bên bếp than hồng Cha Kchah",
-      "localGenreName": "Truyện kể phong tục Đăk Glei",
+      "localGenreName": "Truyện kể phong tục Giẻ Triêng",
       "heroOrTheme": "Làm mới ngọn lửa, giữ gìn nông cụ và mở đầu mùa vụ no ấm",
       "keyQuote": "“Một ống nứa chỉ có một tiếng, cả làng cùng thổi mới thành khúc Đinh Tút ngân vang.”",
       "performanceContext": "Kể và hát trong lễ hội Cha Kchah cuối mùa thu hoạch.",
@@ -519,7 +519,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
         "lyricNote": "Âm thanh tập trung vào độ ngân dài sâu lắng của hai chiếc chiêng đồng cổ.",
         "culturalMeaning": "Gìn giữ báu vật văn hóa quý hiếm của dân tộc Brâu tại vùng biên giới.",
         "provenance": "Thông tin nghiên cứu",
-        "sourceCitation": "Hồ sơ Di sản Chiêng Tha dân tộc Brâu – Ngọc Hồi",
+        "sourceCitation": "Hồ sơ Di sản Chiêng Tha dân tộc Brâu – Xã Bờ Y",
         "melodyNotes": [
           {
             "freq": 130.81,
@@ -556,7 +556,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
     ],
     "originAndHistory": {
       "title": "Làng Đăk Mế – Ngôi nhà chung của người Brâu Việt Nam",
-      "summary": "Người Brâu là một trong năm dân tộc rất ít người ở Việt Nam, sinh sống tập trung chủ yếu tại làng Đăk Mế (Bờ Y, Ngọc Hồi).",
+      "summary": "Người Brâu là một trong năm dân tộc rất ít người ở Việt Nam, sinh sống tập trung chủ yếu tại làng Đăk Mế (Xã Bờ Y, tỉnh Quảng Ngãi; trước đây thuộc huyện Ngọc Hồi).",
       "paragraphs": [
         "Dù dân số khiêm tốn, cộng đồng Brâu vẫn bảo tồn nguyên vẹn tiếng nói riêng thuộc ngữ hệ Môn – Khơ Me, trang phục nền đen phối đỏ và nghi thức trình diễn bộ Chiêng Tha gồm hai chiếc cổ quý giá.",
         "Mỗi dịp lễ Tết hay trỉa lúa, làng Đăk Mế lại rộn ràng tiếng chiêng, điệu múa Xoang và nghề dệt thổ cẩm truyền thống."
@@ -564,7 +564,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
       "milestones": [
         {
           "period": "Lịch sử định cư",
-          "event": "Hình thành cộng đồng Brâu gắn bó với ngã ba biên giới Ngọc Hồi."
+          "event": "Hình thành cộng đồng Brâu gắn bó với vùng ngã ba biên giới Xã Bờ Y."
         },
         {
           "period": "Bảo tồn di sản",
@@ -572,7 +572,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
         }
       ],
       "provenance": "Tư liệu lịch sử",
-      "sourceCitation": "Địa chí dân tộc Brâu – Ngọc Hồi"
+      "sourceCitation": "Địa chí dân tộc Brâu – Làng Đăk Mế, Xã Bờ Y"
     },
     "anecdotes": [
       {
@@ -628,7 +628,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
         "lyricNote": "Kết hợp âm chiêng trầm với tiếng trống da trâu giữ nhịp khoan thai.",
         "culturalMeaning": "Tôn vinh hạt lúa thiêng và tinh thần tương thân tương ái của dân tộc Rơ Măm.",
         "provenance": "Thông tin nghiên cứu",
-        "sourceCitation": "Hồ sơ văn hóa dân tộc Rơ Măm – Làng Le, Sa Thầy",
+        "sourceCitation": "Hồ sơ văn hóa dân tộc Rơ Măm – Làng Le, Xã Mô Rai",
         "melodyNotes": [
           {
             "freq": 174.61,
@@ -665,7 +665,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
     ],
     "originAndHistory": {
       "title": "Cộng đồng Rơ Măm gắn bó bên thung lũng Làng Le",
-      "summary": "Người Rơ Măm là một trong những dân tộc rất ít người của Việt Nam, sinh sống tập trung tại Làng Le (xã Mô Rai, huyện Sa Thầy).",
+      "summary": "Người Rơ Măm là một trong những dân tộc rất ít người của Việt Nam, sinh sống tập trung tại Làng Le (xã Mô Rai, trước đây thuộc huyện Sa Thầy).",
       "paragraphs": [
         "Bản sắc Rơ Măm tỏa sáng qua tập quán trồng bông kéo sợi dệt nên những bộ trang phục màu trắng tự nhiên giản dị mà thanh cao, chỉ điểm thêm các đường viền đen – đỏ mảnh.",
         "Lễ hội Mở kho lúa (Pơ Rơ) hằng năm là dịp quan trọng để bà con tạ ơn thần linh, thắt chặt tình làng nghĩa xóm và gìn giữ tiếng chiêng, điệu múa Xoang."
@@ -673,7 +673,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
       "milestones": [
         {
           "period": "Truyền thống",
-          "event": "Cư trú bền bỉ tại vùng thung lũng Mô Rai – Làng Le, Sa Thầy."
+          "event": "Cư trú bền bỉ tại vùng thung lũng Mô Rai – Làng Le."
         },
         {
           "period": "Hiện nay",
@@ -681,7 +681,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
         }
       ],
       "provenance": "Tư liệu lịch sử",
-      "sourceCitation": "Tư liệu dân tộc học Rơ Măm – Sa Thầy"
+      "sourceCitation": "Tư liệu dân tộc học Rơ Măm – Làng Le"
     },
     "anecdotes": [
       {
@@ -903,7 +903,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
     ],
     "originAndHistory": {
       "title": "Cộng đồng ngữ hệ Nam Đảo bên dòng Pô Kô – Sê San",
-      "summary": "Người Gia Rai (nhóm A-ráp tại Kon Tum – Tây Quảng Ngãi) thuộc ngữ hệ Nam Đảo, nổi bật với chế độ mẫu hệ và nhà dài nối gian.",
+      "summary": "Người Gia Rai (nhóm A-ráp tại khu vực phía Tây tỉnh Quảng Ngãi) thuộc ngữ hệ Nam Đảo, nổi bật với chế độ mẫu hệ và nhà dài nối gian.",
       "paragraphs": [
         "Trong ngôi nhà dài Gia Rai, người phụ nữ giữ vai trò chủ trì dòng họ và truyền nối tài sản, bếp lửa. Mỗi khi người con gái lập gia đình, ngôi nhà lại được nối dài thêm một gian mới hướng về phía mặt trời.",
         "Không gian văn hóa Gia Rai còn đặc sắc bởi nghệ thuật điêu khắc tượng nhà mồ trong lễ Pơ-thi, dàn cồng chiêng lớn và truyền thống hát kể sử thi Khan."

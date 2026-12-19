@@ -38,8 +38,11 @@ class HighlandAudioEngine {
   private reverbSend: GainNode | null = null;
   private noiseBuffer: AudioBuffer | null = null;
   private muted: boolean = false;
-  private activeNodes: Set<AudioScheduledSourceNode> = new Set();
+  private activeNodes: Map<AudioScheduledSourceNode, AudioNode[]> = new Map();
+  private transientNodes: Set<AudioScheduledSourceNode> = new Set();
   private activeTimers: Set<number> = new Set();
+  private isResuming: boolean = false;
+  private readonly maxConcurrentVoices = 48;
 
   constructor() {
     try {
@@ -65,8 +68,18 @@ class HighlandAudioEngine {
       }
       if (!this.ctx) return null;
 
-      if (this.ctx.state === 'suspended') {
-        this.ctx.resume().catch(() => {});
+      if (this.ctx.state === 'closed') {
+        return null;
+      }
+
+      if (this.ctx.state === 'suspended' && !this.isResuming) {
+        this.isResuming = true;
+        this.ctx
+          .resume()
+          .catch(() => {})
+          .finally(() => {
+            this.isResuming = false;
+          });
       }
 
       if (!this.masterGain) {
@@ -157,22 +170,63 @@ class HighlandAudioEngine {
     }
     this.activeTimers.clear();
 
-    for (const node of this.activeNodes) {
+    for (const [node, graphNodes] of this.activeNodes) {
       try {
+        node.onended = null;
         node.stop();
-        node.disconnect();
       } catch {
         // Ignore already stopped nodes
       }
+      this.disconnectNodes(graphNodes);
     }
     this.activeNodes.clear();
   }
 
-  private trackSource(node: AudioScheduledSourceNode, track: boolean) {
-    if (!track) return;
-    this.activeNodes.add(node);
+  private disconnectNodes(nodes: AudioNode[]): void {
+    for (const n of nodes) {
+      try {
+        n.disconnect();
+      } catch {
+        // Ignore already disconnected nodes
+      }
+    }
+  }
+
+  private canScheduleVoice(): boolean {
+    const totalActive = this.activeNodes.size + this.transientNodes.size;
+    if (totalActive < this.maxConcurrentVoices) return true;
+    // Evict oldest transient voice if possible to prevent audio overload during rapid input
+    const oldest = this.transientNodes.values().next().value;
+    if (oldest) {
+      this.transientNodes.delete(oldest);
+      try {
+        oldest.stop();
+      } catch {
+        // Ignore
+      }
+      return true;
+    }
+    return false;
+  }
+
+  private trackSource(
+    node: AudioScheduledSourceNode,
+    graphNodes: AudioNode[],
+    track: boolean
+  ) {
+    if (track) {
+      this.activeNodes.set(node, graphNodes);
+    } else {
+      this.transientNodes.add(node);
+    }
     node.onended = () => {
-      this.activeNodes.delete(node);
+      node.onended = null;
+      if (track) {
+        this.activeNodes.delete(node);
+      } else {
+        this.transientNodes.delete(node);
+      }
+      this.disconnectNodes(graphNodes);
     };
   }
 
@@ -186,21 +240,29 @@ class HighlandAudioEngine {
   ) {
     const ctx = this.getContext();
     if (!ctx || !this.masterGain || !this.noiseBuffer) return;
+    if (!Number.isFinite(centerFreq) || centerFreq <= 0 || !Number.isFinite(durSec) || durSec <= 0) {
+      return;
+    }
+    if (!track && !this.canScheduleVoice()) return;
 
     try {
-      const now = ctx.currentTime + Math.max(0, delaySec);
+      const safeFreq = Math.max(40, Math.min(12000, centerFreq));
+      const safeDur = Math.max(0.03, Math.min(10, durSec));
+      const safePeak = Math.max(0.001, Math.min(0.6, Number.isFinite(gainPeak) ? gainPeak : 0.05));
+      const safeQ = Math.max(0.1, Math.min(20, Number.isFinite(q) ? q : 1));
+      const now = ctx.currentTime + Math.max(0, Number.isFinite(delaySec) ? delaySec : 0);
       const src = ctx.createBufferSource();
       src.buffer = this.noiseBuffer;
 
       const filter = ctx.createBiquadFilter();
       filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(centerFreq, now);
-      filter.Q.setValueAtTime(q, now);
+      filter.frequency.setValueAtTime(safeFreq, now);
+      filter.Q.setValueAtTime(safeQ, now);
 
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(Math.max(0.001, gainPeak), now + Math.min(0.012, durSec * 0.35));
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.03, durSec));
+      gain.gain.linearRampToValueAtTime(safePeak, now + Math.min(0.012, safeDur * 0.35));
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + safeDur);
 
       src.connect(filter);
       filter.connect(gain);
@@ -209,9 +271,9 @@ class HighlandAudioEngine {
         gain.connect(this.reverbSend);
       }
 
-      this.trackSource(src, track);
+      this.trackSource(src, [src, filter, gain], track);
       src.start(now);
-      src.stop(now + Math.max(0.04, durSec) + 0.02);
+      src.stop(now + safeDur + 0.02);
     } catch {
       // Ignore audio errors
     }
@@ -229,28 +291,37 @@ class HighlandAudioEngine {
   ) {
     const ctx = this.getContext();
     if (!ctx || !this.masterGain) return;
+    if (!Number.isFinite(freq) || freq <= 0 || !Number.isFinite(duration) || duration <= 0) {
+      return;
+    }
+    if (!trackPreview && !this.canScheduleVoice()) return;
 
     try {
-      const safeDuration = Math.max(0.05, duration);
-      const safeAttack = Math.min(attack, safeDuration * 0.45);
-      const now = ctx.currentTime + Math.max(0, delay);
+      const safeFreq = Math.max(40, Math.min(12000, freq));
+      const safeDuration = Math.max(0.05, Math.min(12, duration));
+      const safeVol = Math.max(0.001, Math.min(0.6, Number.isFinite(volume) ? volume : 0.1));
+      const safeAttack = Math.max(0.002, Math.min(attack, safeDuration * 0.45));
+      const now = ctx.currentTime + Math.max(0, Number.isFinite(delay) ? delay : 0);
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
+      const graphNodes: AudioNode[] = [osc, gain];
 
       osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.setValueAtTime(safeFreq, now);
 
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(Math.max(0.001, volume), now + safeAttack);
+      gain.gain.linearRampToValueAtTime(safeVol, now + safeAttack);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + safeDuration);
 
-      if (filterCutoff) {
+      if (filterCutoff && Number.isFinite(filterCutoff) && filterCutoff > 0) {
+        const safeCutoff = Math.max(120, Math.min(16000, filterCutoff));
         const lpf = ctx.createBiquadFilter();
         lpf.type = 'lowpass';
-        lpf.frequency.setValueAtTime(filterCutoff, now);
-        lpf.frequency.exponentialRampToValueAtTime(Math.max(240, filterCutoff * 0.32), now + safeDuration);
+        lpf.frequency.setValueAtTime(safeCutoff, now);
+        lpf.frequency.exponentialRampToValueAtTime(Math.max(120, safeCutoff * 0.32), now + safeDuration);
         osc.connect(lpf);
         lpf.connect(gain);
+        graphNodes.push(lpf);
       } else {
         osc.connect(gain);
       }
@@ -260,7 +331,7 @@ class HighlandAudioEngine {
         gain.connect(this.reverbSend);
       }
 
-      this.trackSource(osc, trackPreview);
+      this.trackSource(osc, graphNodes, trackPreview);
       osc.start(now);
       osc.stop(now + safeDuration + 0.05);
     } catch {
@@ -399,21 +470,25 @@ class HighlandAudioEngine {
   private playWoodenDrumHit(delaySec: number, baseFreq: number, volume: number, track: boolean) {
     const ctx = this.getContext();
     if (!ctx || !this.masterGain) return;
+    if (!Number.isFinite(baseFreq) || baseFreq <= 0) return;
+    if (!track && !this.canScheduleVoice()) return;
     try {
-      const now = ctx.currentTime + Math.max(0, delaySec);
+      const safeFreq = Math.max(40, Math.min(1200, baseFreq));
+      const safeVol = Math.max(0.001, Math.min(0.5, Number.isFinite(volume) ? volume : 0.09));
+      const now = ctx.currentTime + Math.max(0, Number.isFinite(delaySec) ? delaySec : 0);
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(baseFreq * 1.65, now);
-      osc.frequency.exponentialRampToValueAtTime(baseFreq, now + 0.09);
+      osc.frequency.setValueAtTime(safeFreq * 1.65, now);
+      osc.frequency.exponentialRampToValueAtTime(safeFreq, now + 0.09);
 
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(volume, now + 0.006);
+      gain.gain.linearRampToValueAtTime(safeVol, now + 0.006);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
 
       osc.connect(gain);
       gain.connect(this.masterGain);
-      this.trackSource(osc, track);
+      this.trackSource(osc, [osc, gain], track);
       osc.start(now);
       osc.stop(now + 0.32);
     } catch {

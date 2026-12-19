@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
   ChevronDown,
@@ -14,7 +14,7 @@ import { useVisualEffects } from '../contexts/VisualEffectsContext';
 import { ETHNIC_GROUPS, ETHNIC_GROUP_MAP } from '../data/ethnicGroups';
 import type { EthnicGroupId } from '../types/cultural';
 import { audioEngine } from '../utils/audioEngine';
-import { BrocadeDivider, EthnicPatternPreview } from './BrocadeVisuals';
+import { BrocadeDivider } from './BrocadeVisuals';
 
 interface BrocadeWeaveModalProps {
   open: boolean;
@@ -74,20 +74,21 @@ const ETHNIC_WEAVE_BLUEPRINTS: Record<EthnicGroupId, EthnicWeaveBlueprint> = {
   },
   'ba-na': {
     ethnicId: 'ba-na',
-    baseHex: '#1C1917',
-    warpHex: '#3A322C',
-    dyeSummary: 'Thổ cẩm Ba Na dùng nền chàm đen chủ đạo kết hợp dải đỏ nâu, vàng đất và ngôi sao mặt trời 8 cánh.',
+    baseHex: '#121820',
+    warpHex: '#283342',
+    dyeSummary: 'Thổ cẩm Ba Na dùng nền chàm đen chủ đạo kết hợp vàng nhuộm củ nghệ/cây kmếch, xanh từ nhựa cây truông nhây (kpai) và mặt trời 8 cánh.',
     spools: [
-      { id: 'ochre', label: 'Nâu đỏ vỏ cây', hex: '#B45309', sourceNote: 'Sắc nâu đỏ ấm quen thuộc trên áo lễ Ba Na' },
-      { id: 'gold', label: 'Vàng đất mặt trời', hex: '#D97706', sourceNote: 'Tạo tia sáng mặt trời 8 cánh' },
-      { id: 'cream', label: 'Trắng ngà sợi bông', hex: '#F7F4EE', sourceNote: 'Làm nổi đường nét sao 8 cánh trên nền chàm' }
+      { id: 'ochre', label: 'Nâu đỏ vỏ cây', hex: '#B45309', sourceNote: 'Sắc nâu đỏ ấm quen thuộc trên dải băng ngang Ba Na' },
+      { id: 'gold', label: 'Vàng nghệ / cây kmếch', hex: '#D97706', sourceNote: 'Nhuộm từ củ nghệ rừng hoặc vỏ cây kmếch' },
+      { id: 'green', label: 'Xanh cây truông nhây', hex: '#2E7D5B', sourceNote: 'Sắc xanh lấy từ nhựa cây truông nhây (kpai)' },
+      { id: 'cream', label: 'Trắng ngà sợi bông', hex: '#F7F4EE', sourceNote: 'Làm nổi đường nét sao 8 cánh trên nền chàm đen' }
     ],
     rows: [
-      { id: 'r1', label: 'Biên trên: Dải nâu đỏ', targetSpoolId: 'ochre', kind: 'stripe', hint: 'Đưa sợi nâu đỏ dệt dải viền chắc chắn ở đầu tấm vải.' },
-      { id: 'r2', label: 'Chỉ phụ: Trắng ngà đứt đoạn', targetSpoolId: 'cream', kind: 'dash', hint: 'Sợi trắng ngà chạy chỉ đứt gợi ánh sao.' },
-      { id: 'r3', label: 'Trung tâm 1: Tia vàng 8 cánh', targetSpoolId: 'gold', kind: 'motif', hint: 'Cài khung tia vàng đất cho họa tiết mặt trời 8 cánh.' },
+      { id: 'r1', label: 'Biên trên: Dải nâu đỏ', targetSpoolId: 'ochre', kind: 'stripe', hint: 'Đưa sợi nâu đỏ dệt dải băng ngang ở đầu tấm vải.' },
+      { id: 'r2', label: 'Chỉ phụ: Xanh truông nhây', targetSpoolId: 'green', kind: 'dash', hint: 'Sợi xanh nhựa cây truông nhây (kpai) chạy đường viền cân đối.' },
+      { id: 'r3', label: 'Trung tâm 1: Tia vàng nghệ 8 cánh', targetSpoolId: 'gold', kind: 'motif', hint: 'Cài khung tia vàng củ nghệ cho họa tiết mặt trời 8 cánh.' },
       { id: 'r4', label: 'Trung tâm 2: Tâm sao trắng', targetSpoolId: 'cream', kind: 'motif', hint: 'Hoàn thiện cánh hoa dương xỉ và tâm sao bằng chỉ trắng.' },
-      { id: 'r5', label: 'Chỉ phụ: Trắng ngà đối xứng', targetSpoolId: 'cream', kind: 'dash', hint: 'Chạy đường chỉ trắng ngà đối xứng.' },
+      { id: 'r5', label: 'Chỉ phụ: Xanh truông nhây đối xứng', targetSpoolId: 'green', kind: 'dash', hint: 'Chạy đường chỉ xanh lá cây kpai đối xứng.' },
       { id: 'r6', label: 'Biên dưới: Dải nâu đỏ khép', targetSpoolId: 'ochre', kind: 'stripe', hint: 'Khép biên vải bằng dải nâu đỏ Ba Na.' }
     ]
   },
@@ -99,7 +100,7 @@ const ETHNIC_WEAVE_BLUEPRINTS: Record<EthnicGroupId, EthnicWeaveBlueprint> = {
     spools: [
       { id: 'cream', label: 'Trắng bông mộc', hex: '#F7F4EE', sourceNote: 'Sợi bông tự nhiên chưa nhuộm' },
       { id: 'ochre', label: 'Vàng hổ phách', hex: '#D97706', sourceNote: 'Chỉ vàng dệt khung mai rùa hình thoi' },
-      { id: 'rust', label: 'Nâu gỉ sắt', hex: '#9A6324', sourceNote: 'Nhuộm từ vỏ cây vùng núi Đăk Glei' }
+      { id: 'rust', label: 'Nâu gỉ sắt', hex: '#9A6324', sourceNote: 'Nhuộm từ vỏ cây rừng vùng núi cao Đăk Pek' }
     ],
     rows: [
       { id: 'r1', label: 'Biên trên: Sọc trắng bông', targetSpoolId: 'cream', kind: 'stripe', hint: 'Dệt sọc ngang trắng mộc ở mép trên.' },
@@ -674,14 +675,6 @@ export const BrocadeWeaveModal: React.FC<BrocadeWeaveModalProps> = ({
                   </g>
                 )}
               </svg>
-            </div>
-
-            {/* Official Museum Pattern Reference Strip for Comparison */}
-            <div className="space-y-1.5 pt-1">
-              <p className="text-[11px] font-mono uppercase tracking-wider text-[#A8A29E]">
-                Tư liệu hoa văn tham chiếu · {group.name}
-              </p>
-              <EthnicPatternPreview group={group} compact />
             </div>
           </div>
 
