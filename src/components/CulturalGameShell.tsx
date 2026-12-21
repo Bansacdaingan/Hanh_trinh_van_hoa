@@ -10,14 +10,12 @@ import {
   ChevronUp,
   EyeOff,
   Flame,
-  Hammer,
   LayoutGrid,
   Lock,
   Map as MapIcon,
   Maximize2,
   Minimize2,
   Music,
-  Palette,
   Play,
   RotateCcw,
   ScrollText,
@@ -126,8 +124,6 @@ interface CulturalGameShellProps {
   onOpenAchievements: () => void;
   onOpenFolklore?: (ethnicId?: EthnicGroupId, focus?: FolkloreFocusTab) => void;
   onOpenEpicBook?: (ethnicId?: EthnicGroupId) => void;
-  onOpenInstrumentCraft?: (ethnicId?: EthnicGroupId) => void;
-  onOpenBrocadeWeave?: (ethnicId?: EthnicGroupId) => void;
 }
 
 export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
@@ -144,9 +140,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
   onOpenCampfireGame,
   onOpenAchievements,
   onOpenFolklore,
-  onOpenEpicBook,
-  onOpenInstrumentCraft,
-  onOpenBrocadeWeave
+  onOpenEpicBook
 }) => {
   const { isReduced, toggleReducedEffects } = useVisualEffects();
   const [screen, setScreen] = useState<GameScreenState>('TITLE_MENU');
@@ -898,80 +892,33 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                 )}
               </div>
 
-              {/* Interactive 2D Studios: Concise Visual Cards */}
-              {(onOpenEpicBook || onOpenInstrumentCraft || onOpenBrocadeWeave) && (
+              {/* Interactive 2D Epic Book Showcase */}
+              {onOpenEpicBook && (
                 <div className="max-w-[1160px] mx-auto w-full px-5 sm:px-8 pt-2 pb-5 space-y-3">
                   <BrocadeDivider accentHex="#D97706" secondaryHex="#FDE68A" />
-                  <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#FBF9F5]">
-                    Trải nghiệm Tương tác 2D
-                  </h2>
+                  <div className="rounded-xl glass-card-dark p-5 sm:p-6 border border-[#D97706]/40 flex flex-col md:flex-row md:items-center justify-between gap-5 btn-glow-amber">
+                    <div className="space-y-1.5 min-w-0 max-w-2xl">
+                      <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#F59E0B]">
+                        <BookOpen className="w-4 h-4" />
+                        <span>Sách 2D Lật Trang Tương Tác</span>
+                      </div>
+                      <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#FBF9F5]">
+                        Sử Thi &amp; Truyền Thuyết 7 Dân Tộc Đại Ngàn
+                      </h2>
+                      <p className="text-xs sm:text-sm text-[#D6CEBE] leading-relaxed">
+                        Lật giở từng trang sách sử thi cổ truyền, chiêm ngưỡng hiện vật thổ cẩm thật và lắng nghe âm hưởng nhạc cụ độc bản của 7 cộng đồng Tây Quảng Ngãi.
+                      </p>
+                    </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-                    {onOpenEpicBook && (
-                      <button
-                        type="button"
-                        onClick={() => onOpenEpicBook('xo-dang')}
-                        className="text-left rounded-xl glass-card-dark p-4 flex items-center justify-between gap-4 border border-[#D97706]/40 hover:border-[#F59E0B] cursor-pointer transition-all btn-glow-amber"
-                      >
-                        <div className="space-y-1 min-w-0">
-                          <div className="flex items-center gap-2 text-xs font-mono text-[#F59E0B]">
-                            <BookOpen className="w-4 h-4" />
-                            <span>Sách 2D Lật Trang</span>
-                          </div>
-                          <h3 className="font-serif text-base font-semibold text-[#FBF9F5]">
-                            Sử Thi 7 Dân Tộc
-                          </h3>
-                          <p className="text-xs text-[#A8A29E] truncate">
-                            Tranh 2D · Truyền thuyết · Âm hưởng
-                          </p>
-                        </div>
-                        <ArrowRight className="w-4 h-4 text-[#FDE68A] shrink-0" />
-                      </button>
-                    )}
-
-                    {onOpenInstrumentCraft && (
-                      <button
-                        type="button"
-                        onClick={() => onOpenInstrumentCraft('ba-na')}
-                        className="text-left rounded-xl glass-card-dark p-4 flex items-center justify-between gap-4 border border-[#D97706]/40 hover:border-[#F59E0B] cursor-pointer transition-all btn-glow-amber"
-                      >
-                        <div className="space-y-1 min-w-0">
-                          <div className="flex items-center gap-2 text-xs font-mono text-[#F59E0B]">
-                            <Hammer className="w-4 h-4" />
-                            <span>Xưởng 2D &amp; Âm Thanh</span>
-                          </div>
-                          <h3 className="font-serif text-base font-semibold text-[#FBF9F5]">
-                            Chế Tác Nhạc Cụ
-                          </h3>
-                          <p className="text-xs text-[#A8A29E] truncate">
-                            T’rưng · Klong Put · Broóc · Goong
-                          </p>
-                        </div>
-                        <ArrowRight className="w-4 h-4 text-[#FDE68A] shrink-0" />
-                      </button>
-                    )}
-
-                    {onOpenBrocadeWeave && (
-                      <button
-                        type="button"
-                        onClick={() => onOpenBrocadeWeave('xo-dang')}
-                        className="text-left rounded-xl glass-card-dark p-4 flex items-center justify-between gap-4 border border-[#D97706]/40 hover:border-[#F59E0B] cursor-pointer transition-all btn-glow-amber"
-                      >
-                        <div className="space-y-1 min-w-0">
-                          <div className="flex items-center gap-2 text-xs font-mono text-[#F59E0B]">
-                            <Palette className="w-4 h-4" />
-                            <span>Khung Cửi Lưng 2D</span>
-                          </div>
-                          <h3 className="font-serif text-base font-semibold text-[#FBF9F5]">
-                            Dệt Thổ Cẩm 7 Dân Tộc
-                          </h3>
-                          <p className="text-xs text-[#A8A29E] truncate">
-                            Sóng sin · Mắt chim · Đen-đỏ · Trắng
-                          </p>
-                        </div>
-                        <ArrowRight className="w-4 h-4 text-[#FDE68A] shrink-0" />
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() => onOpenEpicBook('xo-dang')}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#9A2E20] hover:bg-[#B23525] text-sm font-medium text-[#FBF9F5] transition-all cursor-pointer whitespace-nowrap min-h-[44px] btn-glow-primary shrink-0 self-start md:self-auto"
+                    >
+                      <BookOpen className="w-4 h-4 text-[#FDE68A]" />
+                      <span>Mở Sách Sử Thi 2D</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
                   </div>
                 </div>
               )}

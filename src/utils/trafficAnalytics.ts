@@ -115,35 +115,54 @@ async function incrementBucket(
     updatePayload.estimatedUsers = increment(1);
   }
 
+  const createOrRetryUpdate = async (): Promise<boolean> => {
+    try {
+      await setDoc(docRef, createPayload);
+      return true;
+    } catch (createErr) {
+      const createCode = getErrorCode(createErr);
+      // Handle concurrent creation race at start of new day/week/month
+      if (createCode === 'permission-denied' || createCode === 'already-exists') {
+        try {
+          await updateDoc(docRef, updatePayload);
+          return true;
+        } catch (retryErr) {
+          console.warn(
+            'Analytics bucket retry skipped:',
+            JSON.stringify(buildFirestoreErrorInfo(retryErr, OperationType.UPDATE, path))
+          );
+          return false;
+        }
+      }
+      console.warn(
+        'Analytics bucket create skipped:',
+        JSON.stringify(buildFirestoreErrorInfo(createErr, OperationType.CREATE, path))
+      );
+      return false;
+    }
+  };
+
   try {
+    const snap = await getDoc(docRef);
+    if (!snap.exists()) {
+      return await createOrRetryUpdate();
+    }
     await updateDoc(docRef, updatePayload);
     return true;
   } catch (err) {
     const code = getErrorCode(err);
     if (code === 'not-found') {
+      return await createOrRetryUpdate();
+    }
+    if (code === 'permission-denied') {
       try {
-        await setDoc(docRef, createPayload);
+        await updateDoc(docRef, updatePayload);
         return true;
-      } catch (createErr) {
-        const createCode = getErrorCode(createErr);
-        // Handle rare concurrent creation race at start of new day/week/month
-        if (createCode === 'permission-denied' || createCode === 'already-exists') {
-          try {
-            await updateDoc(docRef, updatePayload);
-            return true;
-          } catch (retryErr) {
-            console.warn(
-              'Analytics bucket retry skipped:',
-              JSON.stringify(buildFirestoreErrorInfo(retryErr, OperationType.UPDATE, path))
-            );
-            return false;
-          }
+      } catch (fallbackErr) {
+        const fallbackCode = getErrorCode(fallbackErr);
+        if (fallbackCode === 'not-found' || fallbackCode === 'permission-denied') {
+          return await createOrRetryUpdate();
         }
-        console.warn(
-          'Analytics bucket create skipped:',
-          JSON.stringify(buildFirestoreErrorInfo(createErr, OperationType.CREATE, path))
-        );
-        return false;
       }
     }
     console.warn(
@@ -181,7 +200,7 @@ export function injectGa4Script(measurementId: string): void {
 }
 
 async function resolveAndInitGa4(): Promise<void> {
-  const envMeasurementId = (import.meta.env.VITE_GA_MEASUREMENT_ID || '').trim().toUpperCase();
+  const envMeasurementId = (import.meta.env?.VITE_GA_MEASUREMENT_ID || '').trim().toUpperCase();
   if (GA4_ID_PATTERN.test(envMeasurementId)) {
     injectGa4Script(envMeasurementId);
     return;

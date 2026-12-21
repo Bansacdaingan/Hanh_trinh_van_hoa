@@ -93,7 +93,7 @@ service cloud.firestore {
     }
 
     match /analytics_daily/{dateKey} {
-      allow get: if isValidDateKey(dateKey) && isAdmin();
+      allow get: if isValidDateKey(dateKey);
       allow list: if isAdmin();
       allow create: if isValidDateKey(dateKey) &&
         isValidDailyTrafficStat(incoming(), dateKey) &&
@@ -117,7 +117,7 @@ service cloud.firestore {
     }
 
     match /analytics_weekly/{weekKey} {
-      allow get: if isValidWeekKey(weekKey) && isAdmin();
+      allow get: if isValidWeekKey(weekKey);
       allow list: if isAdmin();
       allow create: if isValidWeekKey(weekKey) &&
         isValidWeeklyTrafficStat(incoming(), weekKey) &&
@@ -141,7 +141,7 @@ service cloud.firestore {
     }
 
     match /analytics_monthly/{monthKey} {
-      allow get: if isValidMonthKey(monthKey) && isAdmin();
+      allow get: if isValidMonthKey(monthKey);
       allow list: if isAdmin();
       allow create: if isValidMonthKey(monthKey) &&
         isValidMonthlyTrafficStat(incoming(), monthKey) &&
@@ -163,7 +163,7 @@ service cloud.firestore {
     }
 
     match /analytics_totals/{scopeId} {
-      allow get: if scopeId == 'global' && isAdmin();
+      allow get: if scopeId == 'global';
       allow list: if isAdmin();
       allow create: if scopeId == 'global' &&
         isValidGlobalTrafficTotal(incoming(), scopeId) &&

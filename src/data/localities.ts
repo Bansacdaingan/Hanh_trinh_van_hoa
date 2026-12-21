@@ -65,7 +65,7 @@ export const LOCALITIES: LocalityData[] = [
     ],
     culturalStoryTitle: 'Báu vật Chiêng Tha của người Brâu làng Đăk Mế',
     culturalStory: 'Tại làng Đăk Mế, nơi cư trú của người Brâu rất ít người, bà con xem bộ Chiêng Tha cổ như linh hồn của cộng đồng. Khi hai chiếc chiêng đồng cất tiếng giữa sân nhà rông, người Brâu trong sắc phục đen phối đỏ cùng nắm tay bước vào vòng múa Xoang chào đón mùa mới.',
-    image: '/src/assets/images/brau_heritage_1797602232091.jpg',
+    image: '/src/assets/images/brau_authentic_heritage_1797773878020.jpg',
     imageCaption: 'Nghệ nhân Brâu làng Đăk Mế trong sắc phục đen phối đỏ bên bộ Chiêng Tha cổ.',
     sourceNote: 'Hồ sơ văn hóa dân tộc Brâu – Di sản Chiêng Tha.'
   },

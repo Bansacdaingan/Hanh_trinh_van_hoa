@@ -423,7 +423,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
       "description": "Chỉ gồm hai chiếc chiêng đồng cổ nhưng tạo được âm bồi sâu thẳm như tiếng sấm và tiếng gió đại ngàn."
     },
     "shortSummary": "Một trong những dân tộc ít người nhất Việt Nam sinh sống tập trung tại làng Đăk Mế (Xã Bờ Y – Xã Ngọc Hồi), lưu giữ báu vật Chiêng Tha và đàn K’long.",
-    "heroImage": "/src/assets/images/brau_heritage_1797602232091.jpg",
+    "heroImage": "/src/assets/images/brau_authentic_heritage_1797773878020.jpg",
     "heroImageCaption": "Nghệ nhân Brâu làng Đăk Mế trong trang phục đen phối đỏ sóng nước đang nâng niu bộ Chiêng Tha linh thiêng.",
     "sections": {
       "costumeAndBrocade": {

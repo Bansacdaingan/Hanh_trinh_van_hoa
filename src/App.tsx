@@ -16,12 +16,7 @@ const EthnicFolkloreModal = lazy(() =>
 const EpicBook2DModal = lazy(() =>
   import('./components/EpicBook2DModal').then((m) => ({ default: m.EpicBook2DModal }))
 );
-const InstrumentCraftModal = lazy(() =>
-  import('./components/InstrumentCraftModal').then((m) => ({ default: m.InstrumentCraftModal }))
-);
-const BrocadeWeaveModal = lazy(() =>
-  import('./components/BrocadeWeaveModal').then((m) => ({ default: m.BrocadeWeaveModal }))
-);
+
 import type { FolkloreFocusTab } from './components/EthnicFolkloreModal';
 import { ACHIEVEMENTS, GAME_QUESTIONS, TIERED_QUIZ_QUESTIONS } from './data/gameData';
 import { LOCALITIES } from './data/localities';
@@ -177,12 +172,7 @@ export default function App() {
   }>({});
   const [epicBookOpen, setEpicBookOpen] = useState(false);
   const [epicBookEthnic, setEpicBookEthnic] = useState<EthnicGroupId | undefined>(undefined);
-  const [instrumentCraftOpen, setInstrumentCraftOpen] = useState(false);
-  const [instrumentCraftEthnic, setInstrumentCraftEthnic] = useState<EthnicGroupId | undefined>(
-    undefined
-  );
-  const [brocadeWeaveOpen, setBrocadeWeaveOpen] = useState(false);
-  const [brocadeWeaveEthnic, setBrocadeWeaveEthnic] = useState<EthnicGroupId | undefined>(undefined);
+
   const [isMuted, setIsMuted] = useState(() => audioEngine.isMuted());
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [progress, setProgress] = useState<PlayerProgress>(() => loadLocalProgress());
@@ -330,9 +320,7 @@ export default function App() {
     achievementsOpen ||
     campfireGameOpen ||
     folkloreOpen ||
-    epicBookOpen ||
-    instrumentCraftOpen ||
-    brocadeWeaveOpen;
+    epicBookOpen;
   const allChaptersCompleted = progress.completedLocalityIds.length >= LOCALITIES.length;
 
   const gameFallback = (
@@ -371,14 +359,6 @@ export default function App() {
               onOpenEpicBook={(ethnicId) => {
                 setEpicBookEthnic(ethnicId);
                 setEpicBookOpen(true);
-              }}
-              onOpenInstrumentCraft={(ethnicId) => {
-                setInstrumentCraftEthnic(ethnicId);
-                setInstrumentCraftOpen(true);
-              }}
-              onOpenBrocadeWeave={(ethnicId) => {
-                setBrocadeWeaveEthnic(ethnicId);
-                setBrocadeWeaveOpen(true);
               }}
             />
           </Suspense>
@@ -618,29 +598,6 @@ export default function App() {
             </Suspense>
           )}
 
-          {instrumentCraftOpen && (
-            <Suspense fallback={null}>
-              <InstrumentCraftModal
-                open={instrumentCraftOpen}
-                defaultEthnicId={instrumentCraftEthnic || 'ba-na'}
-                isMuted={isMuted}
-                onToggleMute={handleToggleMute}
-                onClose={() => setInstrumentCraftOpen(false)}
-              />
-            </Suspense>
-          )}
-
-          {brocadeWeaveOpen && (
-            <Suspense fallback={null}>
-              <BrocadeWeaveModal
-                open={brocadeWeaveOpen}
-                defaultEthnicId={brocadeWeaveEthnic || 'xo-dang'}
-                isMuted={isMuted}
-                onToggleMute={handleToggleMute}
-                onClose={() => setBrocadeWeaveOpen(false)}
-              />
-            </Suspense>
-          )}
         </div>
       </ErrorBoundary>
     </VisualEffectsProvider>
