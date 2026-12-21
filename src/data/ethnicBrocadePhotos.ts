@@ -54,7 +54,7 @@ export const ETHNIC_BROCADE_PHOTO_MAP: Partial<Record<EthnicGroupId, EthnicBroca
   'gia-rai': {
     src: '/assets/aistudio/Messenger_creation_85FF9ED0-5BE7-48D5-9AE3-C4ED6465E76C_13b9489f.jpeg',
     alt: 'Ảnh vải thổ cẩm truyền thống dân tộc Jrai (Gia Rai)',
-    caption: 'Dải thổ cẩm Jrai sắc cam vàng rực rỡ phối băng hoa văn hình thoi đỏ trắng và đường sọc chàm đặc trưng.',
+    caption: 'Dải thổ cẩm Jrai (Gia Rai) sắc cam vàng rực rỡ phối băng hoa văn hình thoi đỏ trắng và đường sọc chàm đặc trưng.',
     epicFit: 'cover',
     bgClass: 'bg-[#141210]'
   }

@@ -45,10 +45,7 @@ import type {
 } from '../types/cultural';
 import { audioEngine } from '../utils/audioEngine';
 import { resolveAssetUrl } from '../utils/assetUrl';
-import {
-  ArchitectureDiagram,
-  BrocadeDivider
-} from './BrocadeVisuals';
+import { BrocadeDivider } from './BrocadeVisuals';
 import { type BackdropSceneId, CinematicBackdropStage } from './CinematicBackdropStage';
 import type { FolkloreFocusTab } from './EthnicFolkloreModal';
 import { HighlandMap25D } from './HighlandMap25D';
@@ -1325,16 +1322,22 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                     )}
                 </div>
 
-                {currentQuestion.visualAid && currentQuestion.visualAid.kind !== 'pattern' && (
+                {currentQuestion.visualAid &&
+                  currentQuestion.visualAid.kind !== 'pattern' &&
+                  (currentQuestion.visualAid.kind !== 'architecture' ||
+                    Boolean(currentQuestion.visualAid.imageUrl)) && (
                   <div className="p-4 rounded-lg border border-[#3A3430] bg-[#F7F4EE] text-[#1C1917] space-y-2.5">
-                    {currentQuestion.visualAid.kind === 'architecture' && (
-                      <ArchitectureDiagram
-                        architectureType={
-                          ETHNIC_GROUP_MAP[currentQuestion.visualAid.ethnicId].architectureType
-                        }
-                        accentHex={ETHNIC_GROUP_MAP[currentQuestion.visualAid.ethnicId].accentHex}
-                      />
-                    )}
+                    {currentQuestion.visualAid.kind === 'architecture' &&
+                      currentQuestion.visualAid.imageUrl && (
+                        <div className="overflow-hidden rounded-lg border border-[#DDD5C7] bg-[#141210]">
+                          <img
+                            src={resolveAssetUrl(currentQuestion.visualAid.imageUrl)}
+                            alt={currentQuestion.visualAid.caption}
+                            referrerPolicy="no-referrer"
+                            className="w-full max-h-64 sm:max-h-72 object-cover object-center"
+                          />
+                        </div>
+                      )}
                     {currentQuestion.visualAid.kind === 'instrument' && (
                       <div className="space-y-3">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

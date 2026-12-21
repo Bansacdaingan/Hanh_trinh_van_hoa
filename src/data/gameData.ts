@@ -97,8 +97,8 @@ export const TIERED_QUIZ_QUESTIONS: GameQuestion[] = [
     "localityId": "sa-thay-ia-chim-ia-hdrai",
     "difficultyTier": "con-dan",
     "type": "architecture",
-    "typeLabel": "Nhà dài Gia Rai",
-    "prompt": "Nhà dài Gia Rai nối thêm gian mới khi nào?",
+    "typeLabel": "Nhà dài Jrai (Gia Rai) Tây Quảng Ngãi",
+    "prompt": "Tại vùng Tây Quảng Ngãi, nhà sàn dài của người Jrai (Gia Rai) nối thêm gian mới khi nào?",
     "options": [
       "Khi con gái lập gia đình",
       "Khi kho thóc rẫy đầy ắp",
@@ -106,8 +106,8 @@ export const TIERED_QUIZ_QUESTIONS: GameQuestion[] = [
       "Khi già làng cho phép mở rộng"
     ],
     "correctIndex": 0,
-    "explanation": "Nhà dài nối gian phản ánh cấu trúc gia đình mẫu hệ quây quần gắn bó qua các thế hệ của người Gia Rai.",
-    "sourceCitation": "Dân tộc học Gia Rai Tây Nguyên",
+    "explanation": "Nhà dài của đồng bào Jrai (Gia Rai) ở Tây Quảng Ngãi nối gian phản ánh cấu trúc gia đình mẫu hệ quây quần gắn bó qua các thế hệ.",
+    "sourceCitation": "Dân tộc học Jrai (Gia Rai) Tây Quảng Ngãi",
     "provenance": "Tư liệu lịch sử",
     "points": 150
   },
@@ -135,17 +135,17 @@ export const TIERED_QUIZ_QUESTIONS: GameQuestion[] = [
     "localityId": "sa-thay-ia-chim-ia-hdrai",
     "difficultyTier": "bac-thay",
     "type": "history",
-    "typeLabel": "Ngữ hệ 7 dân tộc",
-    "prompt": "Dân tộc nào thuộc ngữ hệ Nam Đảo trong 7 dân tộc?",
+    "typeLabel": "Ngữ hệ dân tộc Tây Quảng Ngãi",
+    "prompt": "Trong 7 dân tộc cư trú tại vùng Tây Quảng Ngãi, dân tộc nào thuộc ngữ hệ Nam Đảo?",
     "options": [
-      "Dân tộc Gia Rai",
+      "Dân tộc Jrai (Gia Rai)",
       "Dân tộc Xơ Đăng",
       "Dân tộc Ba Na",
       "Dân tộc Hrê"
     ],
     "correctIndex": 0,
-    "explanation": "Trong 7 dân tộc, có 6 dân tộc thuộc ngữ hệ Nam Á và riêng Gia Rai thuộc ngữ hệ Nam Đảo.",
-    "sourceCitation": "Phân loại ngữ hệ học Việt Nam",
+    "explanation": "Trong 7 dân tộc tại vùng Tây Quảng Ngãi, có 6 dân tộc thuộc ngữ hệ Nam Á và riêng người Jrai (Gia Rai) thuộc ngữ hệ Nam Đảo.",
+    "sourceCitation": "Phân loại ngữ hệ học các dân tộc Tây Quảng Ngãi",
     "provenance": "Thông tin nghiên cứu",
     "points": 220
   },

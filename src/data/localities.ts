@@ -208,8 +208,8 @@ export const LOCALITIES: LocalityData[] = [
   {
     id: 'sa-thay-ia-chim-ia-hdrai',
     chapterNumber: 7,
-    name: 'Không Gian Văn Hóa Dân Tộc Gia Rai',
-    mapLabel: 'Gia Rai',
+    name: 'Không Gian Văn Hóa Dân Tộc Jrai (Gia Rai)',
+    mapLabel: 'Jrai (Gia Rai)',
     mapSubLabel: 'Sử Thi Khan & Nhà Dài Mẫu Hệ',
     recognizedSpecialty: {
       name: 'Gạo dược liệu & Cá sông Sê San',
@@ -217,8 +217,8 @@ export const LOCALITIES: LocalityData[] = [
       iconType: 'gao-duoc-lieu',
       certificationNote: 'Sản vật vùng hợp lưu Pô Kô – Sê San và hệ sinh thái hồ thủy điện hạ lưu.'
     },
-    administrativeNote: 'Miền hợp lưu Pô Kô – Sê San giàu bản sắc mẫu hệ của đồng bào Gia Rai.',
-    subRegionLabel: 'Văn hóa Gia Rai · Sử Thi Khan & Chế Độ Mẫu Hệ',
+    administrativeNote: 'Miền hợp lưu Pô Kô – Sê San giàu bản sắc mẫu hệ của đồng bào Jrai (Gia Rai).',
+    subRegionLabel: 'Văn hóa Jrai (Gia Rai) · Sử Thi Khan & Chế Độ Mẫu Hệ',
     elevationOrTerrain: 'Đồi thoải ven lưu vực hợp lưu và thung lũng hồ sông Sê San',
     ethnicGroups: ['gia-rai', 'xo-dang'],
     primaryEthnicGroup: 'gia-rai',
@@ -227,17 +227,17 @@ export const LOCALITIES: LocalityData[] = [
     labelY: 348,
     mapColor: '#3B1E12',
     highlightColor: '#EA580C',
-    shortDescription: 'Miền hợp lưu và hạ lưu sông Sê San hùng vĩ nơi người Gia Rai gìn giữ chế độ mẫu hệ, tượng nhà mồ, khố nam dài hơn 6m, nghệ thuật sử thi Khan và vòng múa Xoang đại đoàn kết.',
+    shortDescription: 'Miền hợp lưu và hạ lưu sông Sê San hùng vĩ nơi người Jrai (Gia Rai) gìn giữ chế độ mẫu hệ, tượng nhà mồ, khố nam dài hơn 6m, nghệ thuật sử thi Khan và vòng múa Xoang đại đoàn kết.',
     culturalHighlights: [
-      'Nhà dài mẫu hệ Gia Rai nối thêm gian mới và không gian nghệ thuật tượng nhà mồ Pơ-thi.',
+      'Nhà dài mẫu hệ Jrai (Gia Rai) nối thêm gian mới và không gian nghệ thuật tượng nhà mồ Pơ-thi.',
       'Khố nam dài hơn 6m hoa văn đỏ – đen cùng trang phục truyền thống 5 sắc màu.',
       'Sử thi Khan và vòng múa Xoang kết nối bảy sắc thổ cẩm khép lại hành trình đại ngàn.'
     ],
-    culturalStoryTitle: 'Hội tụ sử thi và vòng múa Xoang của người Gia Rai',
-    culturalStory: 'Nơi dòng Pô Kô hòa cùng Sê San mênh mông, mái nhà dài Gia Rai và tiếng sử thi Khan vang lên kể về khát vọng giữ đất. Cả bảy cộng đồng dân tộc cùng nắm tay nhau trong vòng múa Xoang bất tận bên ánh lửa, khép lại hành trình khám phá di sản Tây Quảng Ngãi.',
+    culturalStoryTitle: 'Hội tụ sử thi và vòng múa Xoang của người Jrai (Gia Rai)',
+    culturalStory: 'Nơi dòng Pô Kô hòa cùng Sê San mênh mông, mái nhà dài Jrai (Gia Rai) và tiếng sử thi Khan vang lên kể về khát vọng giữ đất. Cả bảy cộng đồng dân tộc cùng nắm tay nhau trong vòng múa Xoang bất tận bên ánh lửa, khép lại hành trình khám phá di sản Tây Quảng Ngãi.',
     image: '/src/assets/images/gia_rai_authentic_brocade_1797620509423.jpg',
-    imageCaption: 'Hiên nhà dài Gia Rai bên sông Sê San với thổ cẩm chàm đen đa sắc, khố đỏ – đen và tiếng đàn Goong bầu khô.',
-    sourceNote: 'Tư liệu văn hóa tổng hợp dân tộc Gia Rai – sông Sê San.'
+    imageCaption: 'Hiên nhà dài Jrai (Gia Rai) bên sông Sê San với thổ cẩm chàm đen đa sắc, khố đỏ – đen và tiếng đàn Goong bầu khô.',
+    sourceNote: 'Tư liệu văn hóa tổng hợp dân tộc Jrai (Gia Rai) – sông Sê San.'
   }
 ];
 

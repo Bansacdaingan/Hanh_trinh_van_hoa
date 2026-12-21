@@ -104,7 +104,7 @@ const COSTUME_PALETTES: Record<EthnicGroupId, CostumePalette> = {
   },
   'gia-rai': {
     id: 'gia-rai',
-    name: 'Gia Rai',
+    name: 'Jrai (Gia Rai)',
     costumeLabel: 'Áo dài tay 5 sắc màu (đen, đỏ, vàng, xanh, trắng) & khố đỏ đen',
     motifDetail: 'Họa tiết bậc thang kỷ hà · Khố nam dài hơn 6m',
     tunic: '#1C1917',

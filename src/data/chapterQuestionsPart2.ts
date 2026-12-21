@@ -72,7 +72,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     visualAid: {
       kind: 'architecture',
       ethnicId: 'ba-na',
-      caption: 'Sơ đồ nhà rông Ba Na mái dốc đứng cao vút hình lưỡi rìu.'
+      caption: 'Nhà rông truyền thống của đồng bào Ba Na.',
+      imageUrl: '/assets/aistudio/1797839296294_8b44bfbb.png'
     },
     options: [
       'Hình lưỡi rìu',
@@ -339,7 +340,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     visualAid: {
       kind: 'architecture',
       ethnicId: 'ro-mam',
-      caption: 'Nhà sàn dài hai cầu thang và nhà rông trung tâm tại Làng Le.'
+      caption: 'Không gian nhà rông và sân chung trung tâm tại Làng Le của đồng bào Rơ Măm.',
+      imageUrl: '/assets/aistudio/1797839029625_0ff7cacd.png'
     },
     options: [
       'Hướng vào sân chung quanh nhà rông',
@@ -422,25 +424,26 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
   },
 
   // =========================================================
-  // CHƯƠNG 7: GIA RAI (Xã Ia Tơi – Xã Sa Thầy) - 10 CÂU HỎI NHẬN BIẾT
+  // =========================================================
+  // CHƯƠNG 7: JRAI (GIA RAI) (Vùng Tây Quảng Ngãi: Xã Ia Chim – Xã Ia Tơi – Sa Thầy) - 10 CÂU HỎI
   // =========================================================
   {
     id: 'q-jr-1',
     localityId: 'sa-thay-ia-chim-ia-hdrai',
     difficultyTier: 'hieu-biet',
     type: 'history',
-    typeLabel: 'Địa bàn cư trú Gia Rai',
-    prompt: 'Người Gia Rai sống tập trung đông nhất ở tỉnh nào?',
+    typeLabel: 'Địa bàn cư trú Jrai (Gia Rai) Tây Quảng Ngãi',
+    prompt: 'Ở vùng Tây Quảng Ngãi, địa bàn cư trú lâu đời của cộng đồng người Jrai (Gia Rai) gắn liền với lưu vực nào?',
     options: [
-      'Tỉnh Gia Lai (và vùng Xã Ia Tơi – Xã Sa Thầy)',
-      'Tỉnh Đắk Lắk và Lâm Đồng',
-      'Tỉnh Kon Tum và Quảng Ngãi',
-      'Tỉnh Đắk Nông và Bình Phước'
+      'Lưu vực sông Sê San và hợp lưu Pô Kô',
+      'Lưu vực sông Trà Bồng',
+      'Thung lũng sông Vệ',
+      'Vùng hạ lưu sông Trà Khúc'
     ],
     correctIndex: 0,
     explanation:
-      'Người Gia Rai đông nhất ở tỉnh Gia Lai, một phần ở Xã Ia Tơi – Xã Sa Thầy (Tây Quảng Ngãi; Kon Tum cũ) và phía Bắc Đắk Lắk.',
-    sourceCitation: 'Địa chí dân tộc Gia Rai Tây Nguyên',
+      'Tại Tây Quảng Ngãi, người Jrai (Gia Rai) sinh sống tập trung ven lưu vực sông Sê San và vùng hợp lưu Pô Kô – Sê San (thuộc địa bàn các xã Ia Tơi, Ia Chim, Sa Thầy).',
+    sourceCitation: 'Địa chí văn hóa dân tộc Jrai (Gia Rai) vùng Tây Quảng Ngãi',
     provenance: 'Tư liệu lịch sử',
     points: 100
   },
@@ -449,8 +452,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     localityId: 'sa-thay-ia-chim-ia-hdrai',
     difficultyTier: 'hieu-biet',
     type: 'history',
-    typeLabel: 'Chế độ mẫu hệ Gia Rai',
-    prompt: 'Trong gia đình mẫu hệ Gia Rai, con cái mang họ ai?',
+    typeLabel: 'Chế độ mẫu hệ Jrai (Gia Rai) Tây Quảng Ngãi',
+    prompt: 'Trong phong tục gia đình của người Jrai (Gia Rai) ở Tây Quảng Ngãi, chế độ mẫu hệ thể hiện qua việc con cái mang họ ai?',
     options: [
       'Họ mẹ',
       'Họ cha',
@@ -458,8 +461,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
       'Họ ông nội'
     ],
     correctIndex: 0,
-    explanation: 'Người Gia Rai theo chế độ mẫu hệ: con cái mang họ mẹ và phụ nữ giữ vai trò chủ gia đình.',
-    sourceCitation: 'Nghiên cứu xã hội mẫu hệ dân tộc Gia Rai',
+    explanation: 'Người Jrai (Gia Rai) ở Tây Quảng Ngãi gìn giữ chế độ mẫu hệ bền vững: con cái sinh ra đều mang họ mẹ và phụ nữ là chủ gia đình.',
+    sourceCitation: 'Nghiên cứu xã hội mẫu hệ dân tộc Jrai (Gia Rai) vùng Tây Quảng Ngãi',
     provenance: 'Tư liệu lịch sử',
     points: 100
   },
@@ -468,8 +471,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     localityId: 'sa-thay-ia-chim-ia-hdrai',
     difficultyTier: 'hieu-biet',
     type: 'festival',
-    typeLabel: 'Lễ hội truyền thống Gia Rai',
-    prompt: 'Từ "Yang" trong lễ hội của người Gia Rai nghĩa là gì?',
+    typeLabel: 'Tâm linh lễ hội Jrai (Gia Rai) Tây Quảng Ngãi',
+    prompt: 'Trong tín ngưỡng và lễ hội của người Jrai (Gia Rai) ở Tây Quảng Ngãi, từ "Yang" có ý nghĩa là gì?',
     options: [
       'Thần linh',
       'Tổ tiên dòng họ',
@@ -477,8 +480,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
       'Cây nêu thiêng'
     ],
     correctIndex: 0,
-    explanation: 'Các lễ mừng lúa mới, đâm trâu của người Gia Rai đều hướng đến tạ ơn thần linh (Yang).',
-    sourceCitation: 'Lễ hội cổ truyền của dân tộc Gia Rai',
+    explanation: 'Trong đời sống tâm linh của người Jrai (Gia Rai) ở Tây Quảng Ngãi, "Yang" là các đấng thần linh (như Yang Padai – Thần Lúa, Yang Ia – Thần Nước) được tạ ơn trong các mùa lễ hội.',
+    sourceCitation: 'Lễ hội cổ truyền dân tộc Jrai (Gia Rai) Tây Quảng Ngãi',
     provenance: 'Tư liệu lịch sử',
     points: 100
   },
@@ -487,8 +490,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     localityId: 'sa-thay-ia-chim-ia-hdrai',
     difficultyTier: 'hieu-biet',
     type: 'festival',
-    typeLabel: 'Nghi lễ nông nghiệp Gia Rai',
-    prompt: 'Người Gia Rai cúng Thần Lúa (Yang Padai) để cầu gì?',
+    typeLabel: 'Nghi lễ nông nghiệp Jrai (Gia Rai) Tây Quảng Ngãi',
+    prompt: 'Trong chu kỳ canh tác nương rẫy ở Tây Quảng Ngãi, người Jrai (Gia Rai) cúng Thần Lúa (Yang Padai) để cầu mong điều gì?',
     options: [
       'Hạt lúa tốt tươi, mùa màng bội thu',
       'Bảo vệ nguồn nước và bến nước đầu buôn',
@@ -496,8 +499,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
       'Cầu may mắn trước mỗi chuyến săn thú rừng'
     ],
     correctIndex: 0,
-    explanation: 'Người Gia Rai tin cây lúa có linh hồn nên cúng Thần Lúa từ lúc tra hạt đến lúc gặt về kho.',
-    sourceCitation: 'Nghi lễ nông nghiệp truyền thống Gia Rai',
+    explanation: 'Đồng bào Jrai (Gia Rai) ở Tây Quảng Ngãi tổ chức cúng Thần Lúa từ lúc gieo hạt đến khi tuốt lúa về kho để cầu mong hạt lúa trĩu bông, mùa màng no ấm.',
+    sourceCitation: 'Nghi lễ nông nghiệp người Jrai (Gia Rai) vùng Tây Quảng Ngãi',
     provenance: 'Thông tin nghiên cứu',
     points: 100
   },
@@ -506,8 +509,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     localityId: 'sa-thay-ia-chim-ia-hdrai',
     difficultyTier: 'con-dan',
     type: 'wedding',
-    typeLabel: 'Phong tục cưới hỏi Gia Rai',
-    prompt: 'Trong tục cưới người Gia Rai, nhà nào chủ động đi hỏi?',
+    typeLabel: 'Hôn nhân mẫu hệ Jrai (Gia Rai) Tây Quảng Ngãi',
+    prompt: 'Theo phong tục hôn nhân mẫu hệ của người Jrai (Gia Rai) ở vùng Tây Quảng Ngãi, bên nào giữ vai trò chủ động đi hỏi cưới?',
     options: [
       'Nhà gái đi hỏi chồng',
       'Nhà trai đi hỏi vợ',
@@ -515,8 +518,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
       'Đôi bên nhờ chủ tế làm mai mối cân bằng'
     ],
     correctIndex: 0,
-    explanation: 'Do theo chế độ mẫu hệ, nhà gái Gia Rai chủ động đi hỏi chồng và đón chú rể về nhà vợ.',
-    sourceCitation: 'Tập quán hôn nhân mẫu hệ Gia Rai',
+    explanation: 'Theo tập quán mẫu hệ của người Jrai (Gia Rai) tại Tây Quảng Ngãi, nhà gái chủ động nhờ mai mối đi dạm hỏi và rước chú rể về cư trú tại nhà vợ.',
+    sourceCitation: 'Tập quán hôn nhân mẫu hệ người Jrai (Gia Rai) Tây Quảng Ngãi',
     provenance: 'Tư liệu lịch sử',
     points: 150
   },
@@ -525,22 +528,23 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     localityId: 'sa-thay-ia-chim-ia-hdrai',
     difficultyTier: 'con-dan',
     type: 'architecture',
-    typeLabel: 'Nhà sàn dài Gia Rai',
-    prompt: 'Khi nào nhà sàn dài của người Gia Rai được nối thêm gian mới?',
+    typeLabel: 'Nhà rông Jrai (Gia Rai) Tây Quảng Ngãi',
+    prompt: 'Quan sát ảnh nhà rông truyền thống của người Jrai (Gia Rai) ở Tây Quảng Ngãi, công trình này giữ vai trò gì trong đời sống buôn làng?',
     visualAid: {
       kind: 'architecture',
       ethnicId: 'gia-rai',
-      caption: 'Kiến trúc nhà dài mẫu hệ nối gian của người Gia Rai.'
+      caption: 'Nhà rông truyền thống của đồng bào Jrai (Gia Rai) tại Tây Quảng Ngãi.',
+      imageUrl: '/assets/aistudio/1797839299424_5d181b51.png'
     },
     options: [
-      'Khi con gái lấy chồng',
-      'Khi kho thóc cũ đã chứa đầy ắp',
-      'Khi buôn làng tổ chức lễ hội mừng lúa mới',
-      'Khi có người trong gia đình làm già làng'
+      'Ngôi nhà chung sinh hoạt cộng đồng, hội họp và tổ chức lễ hội',
+      'Nơi ở riêng biệt của gia đình người trưởng buôn',
+      'Kho dự trữ thóc gạo riêng của từng gia đình',
+      'Nhà mồ truyền thống dựng ở phía Tây buôn làng'
     ],
     correctIndex: 0,
-    explanation: 'Theo chế độ mẫu hệ, mỗi khi con gái lập gia đình, ngôi nhà sàn dài lại được nối thêm một gian mới.',
-    sourceCitation: 'Kiến trúc truyền thống dân tộc Gia Rai',
+    explanation: 'Tại các buôn làng người Jrai (Gia Rai) vùng Tây Quảng Ngãi (như Ia Chim, Sa Thầy), nhà rông là trung tâm văn hóa – tâm linh chung để dân làng hội họp, đón khách quý, cất giữ cồng chiêng và tổ chức lễ hội.',
+    sourceCitation: 'Kiến trúc nhà rông truyền thống dân tộc Jrai (Gia Rai) vùng Tây Quảng Ngãi',
     provenance: 'Tư liệu lịch sử',
     points: 150
   },
@@ -549,17 +553,17 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     localityId: 'sa-thay-ia-chim-ia-hdrai',
     difficultyTier: 'con-dan',
     type: 'pattern',
-    typeLabel: 'Trang phục 5 màu Gia Rai',
-    prompt: 'Trang phục truyền thống người Gia Rai phối hợp mấy màu chủ đạo?',
+    typeLabel: 'Thổ cẩm Jrai (Gia Rai) Tây Quảng Ngãi',
+    prompt: 'Trang phục thổ cẩm truyền thống của người Jrai (Gia Rai) ở Tây Quảng Ngãi nổi bật với sự phối hợp của bao nhiêu màu sắc chủ đạo?',
     options: [
       '5 màu (đen, đỏ, vàng, xanh, trắng)',
       'Chỉ 1 màu trắng bông mộc',
-      'Chỉ 2 màu nâu và chàm trơn',
+      'Chỉ 2 màu nâu đất và chàm trơn',
       'Chỉ 3 màu đen, trắng, đỏ'
     ],
     correctIndex: 0,
-    explanation: 'Thổ cẩm Gia Rai nổi bật với 5 màu đen, đỏ, vàng, xanh, trắng trên áo tay dài và váy quấn.',
-    sourceCitation: 'Tư liệu trang phục truyền thống dân tộc Gia Rai',
+    explanation: 'Thổ cẩm người Jrai (Gia Rai) ở Tây Quảng Ngãi kết hợp khéo léo 5 sắc màu truyền thống (đen, đỏ, vàng, xanh, trắng) tạo nên hoa văn kỷ hà giàu tính biểu tượng.',
+    sourceCitation: 'Tư liệu trang phục thổ cẩm người Jrai (Gia Rai) Tây Quảng Ngãi',
     provenance: 'Thông tin nghiên cứu',
     points: 150
   },
@@ -568,17 +572,17 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     localityId: 'sa-thay-ia-chim-ia-hdrai',
     difficultyTier: 'bac-thay',
     type: 'history',
-    typeLabel: 'Tang ma & Lễ bỏ mả Gia Rai',
-    prompt: 'Lễ bỏ mả Pơ-thi của người Gia Rai gắn với công trình nào?',
+    typeLabel: 'Nhà mồ & Lễ Pơ-thi Jrai (Gia Rai) Tây Quảng Ngãi',
+    prompt: 'Ở vùng Tây Quảng Ngãi, lễ bỏ mả (Pơ-thi) của người Jrai (Gia Rai) gắn liền với công trình nghệ thuật dân gian nào?',
     options: [
-      'Nhà mồ và tượng gỗ',
+      'Nhà mồ và cụm tượng gỗ dân gian',
       'Cây nêu thiêng trước sân nhà rông',
       'Bến nước thiêng của buôn làng',
       'Kho thóc kiên cố dựng đầu làng'
     ],
     correctIndex: 0,
-    explanation: 'Lễ Pơ-thi diễn ra quanh nhà mồ và tượng gỗ để tiễn người khuất về với tổ tiên, kết thúc tang chế.',
-    sourceCitation: 'Tín ngưỡng tang ma và lễ Pơ-thi của người Gia Rai',
+    explanation: 'Lễ bỏ mả Pơ-thi của người Jrai (Gia Rai) ở Tây Quảng Ngãi diễn ra quanh khu nhà mồ rực rỡ với hàng tượng gỗ dân gian độc đáo, hoàn tất chu trình tang chế.',
+    sourceCitation: 'Nghệ thuật nhà mồ và tượng gỗ Jrai (Gia Rai) Tây Quảng Ngãi',
     provenance: 'Tư liệu lịch sử',
     points: 220
   },
@@ -587,22 +591,22 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     localityId: 'sa-thay-ia-chim-ia-hdrai',
     difficultyTier: 'bac-thay',
     type: 'scenario',
-    typeLabel: 'Khố nam Gia Rai',
-    prompt: 'Khố nam truyền thống của người Gia Rai dài khoảng bao nhiêu?',
+    typeLabel: 'Trang phục nam Jrai (Gia Rai) Tây Quảng Ngãi',
+    prompt: 'Trong trang phục truyền thống của đàn ông Jrai (Gia Rai) ở Tây Quảng Ngãi, chiếc khố lễ hội có kích thước đặc trưng nào?',
     visualAid: {
       kind: 'pattern',
       ethnicId: 'gia-rai',
-      caption: 'Hoa văn thổ cẩm bậc thang kỷ hà và tông đỏ – đen truyền thống Gia Rai.'
+      caption: 'Hoa văn thổ cẩm bậc thang kỷ hà và tông đỏ – đen truyền thống Jrai (Gia Rai).'
     },
     options: [
-      'Dài hơn 6 m',
+      'Dài hơn 6 m dệt hoa văn đỏ – đen',
       'Dài khoảng 3 đến 4 m',
       'Dài khoảng 1,5 đến 2 m',
       'Dài dưới 1 m'
     ],
     correctIndex: 0,
-    explanation: 'Khố nam Gia Rai dài hơn 6 m hoa văn đỏ – đen, được quấn gọn nhiều vòng quanh hông và thả tà trước sau.',
-    sourceCitation: 'Nghiên cứu trang phục và văn hóa mặc dân tộc Gia Rai',
+    explanation: 'Đàn ông Jrai (Gia Rai) ở Tây Quảng Ngãi vào dịp đại lễ đóng khố dài hơn 6 mét có dải hoa văn đỏ – đen cầu kỳ, quấn nhiều vòng quanh hông và thả tà trang trọng.',
+    sourceCitation: 'Nghiên cứu trang phục dân tộc Jrai (Gia Rai) vùng Tây Quảng Ngãi',
     provenance: 'Thông tin nghiên cứu',
     points: 220
   },
@@ -611,22 +615,22 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     localityId: 'sa-thay-ia-chim-ia-hdrai',
     difficultyTier: 'bac-thay',
     type: 'scenario',
-    typeLabel: 'Ứng xử với cồng chiêng Gia Rai',
-    prompt: 'Thấy dàn cồng chiêng treo trong nhà dài Gia Rai, ta nên làm gì?',
+    typeLabel: 'Không gian văn hóa cồng chiêng Tây Quảng Ngãi',
+    prompt: 'Khi ghé thăm nhà dài của người Jrai (Gia Rai) ở Tây Quảng Ngãi, thấy dàn cồng chiêng treo trang trọng, ta nên ứng xử như thế nào?',
     visualAid: {
       kind: 'instrument',
       ethnicId: 'gia-rai',
-      caption: 'Âm hưởng cồng chiêng và đàn Goong truyền thống của người Gia Rai.'
+      caption: 'Âm hưởng cồng chiêng và đàn Goong truyền thống của người Jrai (Gia Rai).'
     },
     options: [
-      'Chỉ quan sát, không tự ý gõ nghịch',
+      'Chỉ quan sát trang nghiêm, không tự ý gõ nghịch',
       'Tự ý nhấc dùi gõ thử âm vang',
       'Đổi chỗ treo các chiêng trong bộ',
       'Tháo chiêng mang ra sân ngoài chụp ảnh'
     ],
     correctIndex: 0,
-    explanation: 'Cồng chiêng là vật thiêng, chỉ diễn tấu trong dịp lễ trang trọng dưới sự cho phép của gia đình hoặc nghệ nhân.',
-    sourceCitation: 'Không gian văn hóa Cồng chiêng Tây Nguyên – UNESCO',
+    explanation: 'Với người Jrai (Gia Rai) Tây Quảng Ngãi, cồng chiêng là linh khí thiêng liêng truyền đời, chỉ nghệ nhân và người có phận sự mới được tấu chiêng trong các dịp lễ hội.',
+    sourceCitation: 'Không gian văn hóa cồng chiêng Jrai (Gia Rai) – Tây Quảng Ngãi',
     provenance: 'Thông tin nghiên cứu',
     points: 220
   }

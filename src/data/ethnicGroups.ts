@@ -776,8 +776,8 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
   },
   {
     "id": "gia-rai",
-    "name": "Gia Rai",
-    "autonym": "Gia-rai (Jrai, Chơ-rai, Hơ-drung, A-ráp)",
+    "name": "Jrai (Gia Rai)",
+    "autonym": "Jrai (Gia Rai, Chơ-rai, Hơ-drung, A-ráp)",
     "subgroups": [
       "A-ráp",
       "Hơ-drung"
@@ -790,9 +790,9 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
     "secondaryHex": "#1E293B",
     "patternMotif": "terraced-step",
     "patternName": "Bậc thang kỷ hà & Tam giác đối xứng",
-    "patternMeaning": "Họa tiết bậc thang cam đất, vàng, chàm biểu trưng cho sự vươn lên và gắn kết gia đình mẫu hệ Gia Rai bên dòng Sê San.",
+    "patternMeaning": "Họa tiết bậc thang cam đất, vàng, chàm biểu trưng cho sự vươn lên và gắn kết gia đình mẫu hệ Jrai (Gia Rai) bên dòng Sê San.",
     "architectureType": "nha-dai-gia-rai",
-    "architectureLabel": "Nhà dài mẫu hệ Gia Rai nối gian theo thế hệ",
+    "architectureLabel": "Nhà dài mẫu hệ Jrai (Gia Rai) nối gian theo thế hệ",
     "signatureInstrument": {
       "name": "Đàn Tơ-nưng / Goong & Cồng chiêng A-ráp",
       "soundProfile": "gia-rai",
@@ -800,10 +800,10 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
     },
     "shortSummary": "Cư dân ngữ hệ Nam Đảo vùng hạ lưu sông Pô Kô – Sê San với chế độ mẫu hệ, nhà dài nối gian, nghệ thuật tượng nhà mồ và trường ca Đam San.",
     "heroImage": "/src/assets/images/gia_rai_authentic_brocade_1797620509423.jpg",
-    "heroImageCaption": "Trên hiên nhà dài Gia Rai hướng sông Sê San: trang phục nữ nền chàm đen phối dải hoa văn đa sắc và nghệ nhân nam mặc khố đỏ – đen chơi đàn Goong bầu khô.",
+    "heroImageCaption": "Trên hiên nhà dài Jrai (Gia Rai) hướng sông Sê San: trang phục nữ nền chàm đen phối dải hoa văn đa sắc và nghệ nhân nam mặc khố đỏ – đen chơi đàn Goong bầu khô.",
     "sections": {
       "costumeAndBrocade": {
-        "title": "Thổ cẩm Gia Rai (Bậc thang kỷ hà)",
+        "title": "Thổ cẩm Jrai (Gia Rai) (Bậc thang kỷ hà)",
         "summary": "Nền chàm đậm kết hợp dải đỏ cam, vàng và họa tiết bậc thang, hình tam giác cân xứng.",
         "details": [
           "Các dải tua rua thổ cẩm đung đưa tạo nhịp thị giác sống động khi múa Xoang."
@@ -814,10 +814,10 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
           "Nền chàm"
         ],
         "provenance": "Thông tin nghiên cứu",
-        "sourceCitation": "Trang phục dân tộc Gia Rai Tây Nguyên"
+        "sourceCitation": "Trang phục dân tộc Jrai (Gia Rai) Tây Quảng Ngãi"
       },
       "architecture": {
-        "title": "Nhà dài mẫu hệ Gia Rai",
+        "title": "Nhà dài mẫu hệ Jrai (Gia Rai)",
         "summary": "Mỗi khi con gái lập gia đình, ngôi nhà lại được nối dài thêm một gian mới.",
         "details": [
           "Phản ánh truyền thống mẫu hệ đặc trưng của nhóm cư dân ngữ hệ Nam Đảo."
@@ -828,11 +828,11 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
           "Nối gian"
         ],
         "provenance": "Tư liệu lịch sử",
-        "sourceCitation": "Kiến trúc nhà dài Gia Rai"
+        "sourceCitation": "Kiến trúc nhà dài Jrai (Gia Rai)"
       },
       "musicAndInstruments": {
         "title": "Đàn Goong & Cồng chiêng Sê San",
-        "summary": "Đàn Goong là nhạc cụ tâm tình phổ biến của chàng trai Gia Rai bên bến nước.",
+        "summary": "Đàn Goong là nhạc cụ tâm tình phổ biến của chàng trai Jrai (Gia Rai) bên bến nước.",
         "details": [
           "Kết hợp trống Hơ-gơr và dàn chiêng nhiều chiếc trong đại lễ buôn làng."
         ],
@@ -842,13 +842,13 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
           "Cồng chiêng"
         ],
         "provenance": "Thông tin nghiên cứu",
-        "sourceCitation": "Âm nhạc truyền thống Gia Rai"
+        "sourceCitation": "Âm nhạc truyền thống Jrai (Gia Rai)"
       },
       "festivals": {
         "title": "Lễ Bỏ mả (Pơ-thi) & Tượng nhà mồ",
         "summary": "Lễ tiễn đưa linh hồn người đã khuất về thế giới tổ tiên trong không khí nghệ thuật tổng hợp.",
         "details": [
-          "Tượng nhà mồ, trống chiêng và vòng múa Xoang tạo nên lễ hội văn hóa lớn nhất của người Gia Rai."
+          "Tượng nhà mồ, trống chiêng và vòng múa Xoang tạo nên lễ hội văn hóa lớn nhất của người Jrai (Gia Rai)."
         ],
         "keyTerms": [
           "Lễ Pơ-thi",
@@ -856,7 +856,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
           "Múa Xoang"
         ],
         "provenance": "Tư liệu lịch sử",
-        "sourceCitation": "Di sản lễ hội Gia Rai"
+        "sourceCitation": "Di sản lễ hội Jrai (Gia Rai)"
       },
       "crafts": {
         "title": "Tạc tượng nhà mồ & Dệt thổ cẩm",
@@ -869,7 +869,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
           "Tượng nhà mồ"
         ],
         "provenance": "Thông tin nghiên cứu",
-        "sourceCitation": "Nghệ thuật tạo hình Gia Rai"
+        "sourceCitation": "Nghệ thuật tạo hình Jrai (Gia Rai)"
       },
       "cuisine": {
         "title": "Thịt bò một nắng, muối kiến vàng & cá Sê San",
@@ -885,7 +885,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
         "sourceCitation": "Ẩm thực vùng Ia Tơi – Sa Thầy"
       },
       "oralHistoryAndHeritage": {
-        "title": "Khan (Sử thi Gia Rai)",
+        "title": "Khan (Sử thi Jrai (Gia Rai))",
         "summary": "Truyền thống hát kể khan ca ngợi người anh hùng bảo vệ buôn làng và khát vọng tự do.",
         "details": [
           "Nghệ nhân kể khan trong đêm bên bếp lửa tạo nên trường học lịch sử truyền miệng."
@@ -895,7 +895,7 @@ export const ETHNIC_GROUPS: EthnicGroupProfile[] = [
           "Sử thi"
         ],
         "provenance": "Tư liệu lịch sử",
-        "sourceCitation": "Kho tàng sử thi Khan Gia Rai"
+        "sourceCitation": "Kho tàng sử thi Khan Jrai (Gia Rai)"
       }
     }
   }

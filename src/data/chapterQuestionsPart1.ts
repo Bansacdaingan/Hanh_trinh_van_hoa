@@ -34,7 +34,7 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
       'Gié, Triêng, Ve, Bnoong',
       'Tơ Đrá, Mnâm, Ca Dong, Xơ Teng',
       'Kinh, Mường, Thái, Tày',
-      'Ê Đê, Gia Rai, Ba Na, Chăm'
+      'Ê Đê, Jrai (Gia Rai), Ba Na, Chăm'
     ],
     correctIndex: 0,
     explanation: 'Các nhóm địa phương được ghi nhận của người Giẻ Triêng gồm Gié, Triêng, Ve và Bnoong.',
@@ -421,7 +421,7 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     options: [
       'Ca Dong, Tơ Đrá, Mnâm, Ha-lăng, Xơ-teng',
       'Gié, Triêng, Ve, Bnoong',
-      'Ê Đê, Gia Rai, Chăm, Raglai',
+      'Ê Đê, Jrai (Gia Rai), Chăm, Raglai',
       'Kinh, Mường, Tày, Nùng'
     ],
     correctIndex: 0,

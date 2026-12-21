@@ -249,13 +249,13 @@ export const INSTRUMENT_AUDIO_PROFILE_MAP: Record<EthnicGroupId, InstrumentAudio
   },
   "gia-rai": {
     "ethnicId": "gia-rai",
-    "instrumentName": "Đàn Goong & Cồng chiêng Gia Rai",
+    "instrumentName": "Đàn Goong & Cồng chiêng Jrai (Gia Rai)",
     "ethnicTerm": "Goong",
     "organologyCategory": "Nhạc cụ dây gảy ống tre (Họ đàn ống tre Tây Nguyên)",
     "materials": "Ống tre lồ ô dài gắn nửa quả bầu khô làm hộp cộng hưởng và 10–12 dây kim loại",
     "playingTechnique": "Hai tay gảy luân phiên dây trầm và dây giai điệu, có thể phối với chiêng đồng",
     "acousticTimbre": "Trong sáng, rộn rã và khỏe khoắn mang âm hưởng sông Sê San",
-    "ethnicLanguageLabel": "Phụ đề tiếng Gia Rai (minh họa phiên âm)",
+    "ethnicLanguageLabel": "Phụ đề tiếng Jrai (Gia Rai) (minh họa phiên âm)",
     "quizClueSafeSubtitle": {
       "ethnicPhonetic": "“Goong... ting... vang bến nước Sê San...”",
       "vietnameseAcousticDesc": "Tiếng đàn dây ống tre rộn ràng đan xen âm chiêng đệm."

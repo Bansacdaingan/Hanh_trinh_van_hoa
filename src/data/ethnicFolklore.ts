@@ -832,7 +832,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
     "ethnicId": "gia-rai",
     "archiveCode": "HS-JR-07",
     "regionLabel": "Xã Ia Tơi · Xã Sa Thầy · Hạ lưu sông Sê San",
-    "heroCaption": "Hoa văn thổ cẩm cam đất – chàm và không gian cồng chiêng Gia Rai bên sông Sê San.",
+    "heroCaption": "Hoa văn thổ cẩm cam đất – chàm và không gian cồng chiêng Jrai (Gia Rai) bên sông Sê San.",
     "folkSongs": [
       {
         "id": "jr-song-1",
@@ -842,7 +842,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
         "accompaniment": "Đàn ống tre Goong & Cồng chiêng",
         "waveType": "triangle",
         "scaleNote": "Âm sắc dây kim loại trên ống tre khỏe khoắn, vang sáng (G3–B3–D4–G4)",
-        "ethnicLanguageLabel": "Phiên âm minh họa tiếng Gia Rai",
+        "ethnicLanguageLabel": "Phiên âm minh họa tiếng Jrai (Gia Rai)",
         "ethnicLyricLines": [
           "Sông Sê San lấp lánh ánh chiều, đàn Goong cất tiếng gọi",
           "Nhà dài nối thêm gian mới đón niềm vui thế hệ trẻ",
@@ -856,7 +856,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
         "lyricNote": "Âm điệu dây gảy rộn rã hòa cùng điểm chiêng đồng trầm ấm.",
         "culturalMeaning": "Ca ngợi tình cảm gia đình mẫu hệ, sức sống khỏe khoắn và khát vọng tự do.",
         "provenance": "Thông tin nghiên cứu",
-        "sourceCitation": "Âm nhạc dân gian Gia Rai – Lưu vực Sê San",
+        "sourceCitation": "Âm nhạc dân gian Jrai (Gia Rai) – Lưu vực Sê San",
         "melodyNotes": [
           {
             "freq": 196,
@@ -903,15 +903,15 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
     ],
     "originAndHistory": {
       "title": "Cộng đồng ngữ hệ Nam Đảo bên dòng Pô Kô – Sê San",
-      "summary": "Người Gia Rai (nhóm A-ráp tại khu vực phía Tây tỉnh Quảng Ngãi) thuộc ngữ hệ Nam Đảo, nổi bật với chế độ mẫu hệ và nhà dài nối gian.",
+      "summary": "Người Jrai (Gia Rai) (nhóm A-ráp tại khu vực phía Tây tỉnh Quảng Ngãi) thuộc ngữ hệ Nam Đảo, nổi bật với chế độ mẫu hệ và nhà dài nối gian.",
       "paragraphs": [
-        "Trong ngôi nhà dài Gia Rai, người phụ nữ giữ vai trò chủ trì dòng họ và truyền nối tài sản, bếp lửa. Mỗi khi người con gái lập gia đình, ngôi nhà lại được nối dài thêm một gian mới hướng về phía mặt trời.",
-        "Không gian văn hóa Gia Rai còn đặc sắc bởi nghệ thuật điêu khắc tượng nhà mồ trong lễ Pơ-thi, dàn cồng chiêng lớn và truyền thống hát kể sử thi Khan."
+        "Trong ngôi nhà dài Jrai (Gia Rai), người phụ nữ giữ vai trò chủ trì dòng họ và truyền nối tài sản, bếp lửa. Mỗi khi người con gái lập gia đình, ngôi nhà lại được nối dài thêm một gian mới hướng về phía mặt trời.",
+        "Không gian văn hóa Jrai (Gia Rai) còn đặc sắc bởi nghệ thuật điêu khắc tượng nhà mồ trong lễ Pơ-thi, dàn cồng chiêng lớn và truyền thống hát kể sử thi Khan."
       ],
       "milestones": [
         {
           "period": "Cộng đồng mẫu hệ",
-          "event": "Hình thành các buôn nhà dài Gia Rai ven hợp lưu sông Pô Kô – Sê San."
+          "event": "Hình thành các buôn nhà dài Jrai (Gia Rai) ven hợp lưu sông Pô Kô – Sê San."
         },
         {
           "period": "Nghệ thuật tổng hợp",
@@ -919,15 +919,15 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
         }
       ],
       "provenance": "Tư liệu lịch sử",
-      "sourceCitation": "Dân tộc học Gia Rai Tây Nguyên"
+      "sourceCitation": "Dân tộc học Jrai (Gia Rai) Tây Quảng Ngãi"
     },
     "anecdotes": [
       {
         "id": "jr-anec-1",
         "setting": "Dưới mái nhà dài bên sông Sê San",
-        "title": "Vì sao ngôi nhà dài Gia Rai có thể dài hàng chục mét",
+        "title": "Vì sao ngôi nhà dài Jrai (Gia Rai) có thể dài hàng chục mét",
         "narrative": [
-          "Khách phương xa đến buôn Gia Rai thường ngạc nhiên khi thấy những ngôi nhà sàn kéo dài hàng chục mét với nhiều cầu thang gỗ.",
+          "Khách phương xa đến buôn Jrai (Gia Rai) thường ngạc nhiên khi thấy những ngôi nhà sàn kéo dài hàng chục mét với nhiều cầu thang gỗ.",
           "Đó là dấu ấn của chế độ mẫu hệ: các thế hệ con gái cùng sống quây quần dưới một mái nhà chung, chỉ cần dựng nối thêm kèo cột chứ không tách lìa tình thân."
         ],
         "culturalLesson": "Kiến trúc nhà dài phản ánh trực tiếp cấu trúc gia đình mẫu hệ gắn bó bền chặt.",
@@ -936,7 +936,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
     ],
     "epic": {
       "title": "Hát Khan bên bếp lửa đại ngàn",
-      "localGenreName": "Sử thi Khan Gia Rai",
+      "localGenreName": "Sử thi Khan Jrai (Gia Rai)",
       "heroOrTheme": "Ca ngợi người anh hùng bảo vệ buôn làng và khát vọng chinh phục thiên nhiên",
       "keyQuote": "“Ngồi nghe nghệ nhân hát Khan một đêm, thấy cả núi rừng và dòng sông Sê San chuyển mình.”",
       "performanceContext": "Nghệ nhân ngâm kể nhịp nhàng bên bếp lửa nhà dài suốt đêm hội.",
@@ -944,7 +944,7 @@ export const ETHNIC_FOLKLORE_MAP: Record<EthnicGroupId, EthnicFolkloreProfile> =
         "Sử thi Khan truyền tải lý tưởng sống hào hiệp, lòng dũng cảm và đạo lý tôn trọng cộng đồng qua ngôn từ giàu hình ảnh."
       ],
       "provenance": "Tư liệu lịch sử",
-      "sourceCitation": "Tổng tập Sử thi Khan Gia Rai"
+      "sourceCitation": "Tổng tập Sử thi Khan Jrai (Gia Rai)"
     }
   }
 };

@@ -73,7 +73,7 @@ const SEVEN_ETHNIC_RIBBONS = [
   },
   {
     id: 'gia-rai',
-    name: 'Gia Rai',
+    name: 'Jrai (Gia Rai)',
     x: 524,
     base: '#B44318',
     band: '#1E293B',

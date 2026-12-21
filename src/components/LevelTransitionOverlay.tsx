@@ -67,7 +67,7 @@ const SEVEN_ETHNIC_CORDS = [
   },
   {
     id: 'gia-rai',
-    name: 'Gia Rai',
+    name: 'Jrai (Gia Rai)',
     primary: '#B44318',
     secondary: '#1F2937',
     accent: '#F59E0B',

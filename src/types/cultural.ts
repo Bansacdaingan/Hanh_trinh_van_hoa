@@ -142,6 +142,7 @@ export interface GameQuestion {
     kind: 'pattern' | 'architecture' | 'instrument';
     ethnicId: EthnicGroupId;
     caption: string;
+    imageUrl?: string;
   };
   options: string[];
   correctIndex: number;
