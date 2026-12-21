@@ -51,9 +51,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Hoạt động sản xuất truyền thống giữ vai trò quan trọng trong đời sống của người Giẻ Triêng là gì?',
     options: [
       'Trồng trọt trên rẫy',
-      'Đánh bắt cá ngoài biển',
-      'Trồng cây công nghiệp trong nhà kính',
-      'Chăn nuôi tuần lộc'
+      'Làm ruộng bậc thang chuyên canh',
+      'Chăn nuôi đại gia súc thả đồi',
+      'Săn bắn và hái lượm lâm sản'
     ],
     correctIndex: 0,
     explanation: 'Trồng trọt trên rẫy là hoạt động sản xuất truyền thống giữ vai trò quan trọng trong đời sống người Giẻ Triêng.',
@@ -70,9 +70,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Nhạc cụ nào giữ vị trí quan trọng trong đời sống âm nhạc truyền thống của người Giẻ Triêng?',
     options: [
       'Cồng chiêng',
-      'Đàn piano',
-      'Đàn violin',
-      'Kèn saxophone'
+      'Đàn Đinh Tút',
+      'Sáo Đinh Năm',
+      'Trống Hơ-gơr'
     ],
     correctIndex: 0,
     explanation: 'Cồng chiêng giữ vị trí quan trọng trong đời sống âm nhạc truyền thống của người Giẻ Triêng.',
@@ -89,9 +89,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Đàn m’bin puil và sáo talẹl được biết đến trong lĩnh vực văn hóa nào của người Giẻ Triêng?',
     options: [
       'Âm nhạc dân gian',
-      'Nghề làm gốm',
+      'Nghề dệt thổ cẩm',
       'Nghề rèn sắt',
-      'Nghề đánh bắt cá'
+      'Nghề đan lát mây tre'
     ],
     correctIndex: 0,
     explanation: 'Đàn m’bin puil và sáo talẹl thuộc lĩnh vực âm nhạc dân gian của người Giẻ Triêng.',
@@ -108,9 +108,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Trong sinh hoạt âm nhạc truyền thống, người Giẻ Triêng thường trình diễn cồng chiêng cùng với hoạt động nào?',
     options: [
       'Múa và các hình thức diễn xướng dân gian',
-      'Đua thuyền trên biển',
-      'Trình diễn thời trang hiện đại',
-      'Thi đấu thể thao dưới nước'
+      'Thi bắn cung nỏ truyền thống',
+      'Nghi thức dệt vải đầu mùa',
+      'Hội thi đấu vật giữa các làng'
     ],
     correctIndex: 0,
     explanation: 'Người Giẻ Triêng thường trình diễn cồng chiêng cùng múa và các hình thức diễn xướng dân gian.',
@@ -127,9 +127,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Vật dụng nào được biết đến với kỹ thuật đan lát công phu trong đời sống của người Giẻ Triêng?',
     options: [
       'Gùi',
-      'Bình thủy tinh',
-      'Đèn điện',
-      'Va-li nhựa'
+      'Nơm bắt cá suối',
+      'Chiếu cói dệt tay',
+      'Thúng tre sảy thóc'
     ],
     correctIndex: 0,
     explanation: 'Gùi là vật dụng được biết đến với kỹ thuật đan lát công phu trong đời sống của người Giẻ Triêng.',
@@ -146,9 +146,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Những làn điệu Nêng – Rẹt được ghi nhận trong sinh hoạt văn hóa nào của người Giẻ Triêng?',
     options: [
       'Hát đối đáp trong đám cưới',
-      'Hát trong lễ khai giảng',
-      'Hát trong cuộc thi thể thao',
-      'Hát trong nghi thức hàng hải'
+      'Hát trong lễ mừng rẫy lúa trổ bông',
+      'Hát khi cùng nhau đi săn thú rừng',
+      'Hát kể khan bên bếp lửa mùa đông'
     ],
     correctIndex: 0,
     explanation: 'Những làn điệu Nêng – Rẹt được ghi nhận trong sinh hoạt hát đối đáp đám cưới của người Giẻ Triêng.',
@@ -167,7 +167,7 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
       'Tìm hiểu nguồn gốc, cách sử dụng và ý nghĩa của nhạc cụ',
       'Tự đặt tên mới cho nhạc cụ',
       'Cho rằng nhạc cụ đó thuộc tất cả các dân tộc',
-      'Bỏ qua vì không phải nhạc cụ hiện đại'
+      'Chỉ xem bề ngoài mà không tìm hiểu nguồn gốc'
     ],
     correctIndex: 0,
     explanation: 'Tìm hiểu nguồn gốc, cách sử dụng và ý nghĩa giúp em hiểu đúng và tôn trọng giá trị nhạc cụ truyền thống.',
@@ -207,9 +207,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Người Brâu ở Việt Nam tập trung sinh sống lâu đời tại địa bàn nào?',
     options: [
       'Làng Đăk Mế, khu vực Bờ Y, Kon Tum trước đây',
-      'Đồng bằng sông Hồng',
-      'Vùng ven biển miền Trung',
-      'Đồng bằng sông Cửu Long'
+      'Vùng núi cao Hoàng Liên Sơn',
+      'Lưu vực sông Ba tỉnh Gia Lai',
+      'Vùng cao nguyên Đắk Lắk'
     ],
     correctIndex: 0,
     explanation: 'Người Brâu tập trung sinh sống lâu đời tại làng Đăk Mế, khu vực Bờ Y, Kon Tum trước đây.',
@@ -245,7 +245,7 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Chiêng Tha của người Brâu có đặc điểm nổi bật nào?',
     options: [
       'Gồm hai chiếc chiêng',
-      'Gồm một chiếc trống lớn',
+      'Gồm bộ ba chiếc chiêng ba âm',
       'Gồm sáu ống sáo tre',
       'Gồm ba chiếc đàn dây'
     ],
@@ -283,9 +283,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Nhà ở truyền thống của người Brâu thường thuộc kiểu kiến trúc nào?',
     options: [
       'Nhà sàn',
-      'Nhà mái vòm bằng đá',
-      'Nhà nổi trên biển',
-      'Nhà xây nhiều tầng bằng bê tông'
+      'Nhà trệt tường đất',
+      'Nhà chòi canh rẫy trên cây',
+      'Nhà vách nứa mái dốc đứng'
     ],
     correctIndex: 0,
     explanation: 'Nhà ở truyền thống của người Brâu thường thuộc kiểu nhà sàn.',
@@ -303,8 +303,8 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     options: [
       'Có phần sàn cao và phần sàn thấp với công năng khác nhau',
       'Tất cả không gian đều nằm dưới mặt đất',
-      'Chỉ có một phòng kín không có bếp',
-      'Toàn bộ ngôi nhà được dựng trên mặt nước'
+      'Chia thành các dãy phòng riêng biệt cho từng dòng họ',
+      'Không phân chia gian mà để trống hoàn toàn làm kho thóc'
     ],
     correctIndex: 0,
     explanation: 'Không gian nhà sàn truyền thống của người Brâu được chia thành phần sàn cao và phần sàn thấp với công năng khác nhau.',
@@ -321,9 +321,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Những lễ hội nào được ghi nhận trong đời sống văn hóa truyền thống của người Brâu?',
     options: [
       'Lễ gieo mạ, lễ cho Tha ăn, lễ mừng lúa mới',
-      'Lễ hội đua thuyền biển, lễ cầu ngư',
-      'Lễ hội chọi trâu vùng đồng bằng',
-      'Lễ hội hoa anh đào'
+      'Lễ cúng bến nước và mừng nhà rông mới',
+      'Lễ Pơ-thi (bỏ mả) và cúng giọt nước',
+      'Lễ kết nghĩa anh em và thổi tai cho trẻ'
     ],
     correctIndex: 0,
     explanation: 'Đời sống văn hóa truyền thống của người Brâu ghi nhận lễ gieo mạ, lễ cho Tha ăn và lễ mừng lúa mới.',
@@ -340,9 +340,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Hoạt động nào là trò chơi dân gian từng được ghi nhận trong đời sống của người Brâu?',
     options: [
       'Đi cà kheo',
-      'Trượt tuyết',
-      'Lướt ván biển',
-      'Khúc côn cầu trên băng'
+      'Bắn nỏ trúng đích',
+      'Đẩy gậy buôn làng',
+      'Kéo co truyền thống'
     ],
     correctIndex: 0,
     explanation: 'Đi cà kheo là trò chơi dân gian từng được ghi nhận trong đời sống của người Brâu.',
@@ -458,9 +458,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Công trình kiến trúc nào thường giữ vai trò quan trọng trong sinh hoạt cộng đồng của nhiều làng Xơ Đăng?',
     options: [
       'Nhà rông',
-      'Nhà hát hiện đại',
-      'Tháp đồng hồ',
-      'Nhà nổi trên sông'
+      'Nhà mồ có tượng bao quanh',
+      'Nhà chòi canh rẫy chung',
+      'Kho thóc cộng đồng của làng'
     ],
     correctIndex: 0,
     explanation: 'Nhà rông là công trình kiến trúc giữ vai trò quan trọng trong sinh hoạt cộng đồng của nhiều làng Xơ Đăng.',
@@ -477,9 +477,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Nhạc cụ nào sau đây được biết đến trong âm nhạc truyền thống của người Xơ Đăng?',
     options: [
       'Đàn t’rưng',
-      'Đàn piano',
-      'Kèn saxophone',
-      'Đàn accordion'
+      'Đàn Đinh Tút',
+      'Sáo trúc Klông Pút',
+      'Trống Chiêng Tha'
     ],
     correctIndex: 0,
     explanation: 'Đàn t’rưng được biết đến trong đời sống âm nhạc truyền thống của người Xơ Đăng.',
@@ -496,9 +496,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Nghề thủ công nào được ghi nhận trong đời sống truyền thống của người Xơ Đăng?',
     options: [
       'Đan lát và dệt thổ cẩm',
-      'Đóng tàu biển',
-      'Chế tạo máy bay',
-      'Sản xuất thủy tinh công nghiệp'
+      'Đẽo tượng gỗ và làm thuyền độc mộc',
+      'Làm đồ gốm nung thủ công',
+      'Chế tác cung nỏ săn bắn'
     ],
     correctIndex: 0,
     explanation: 'Đan lát và dệt thổ cẩm là các nghề thủ công được ghi nhận trong đời sống truyền thống người Xơ Đăng.',
@@ -515,9 +515,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Trong một số nhóm người Xơ Đăng, nghề truyền thống nào gắn với việc chế tác công cụ lao động bằng kim loại?',
     options: [
       'Nghề rèn',
-      'Nghề làm giấy',
-      'Nghề làm muối biển',
-      'Nghề đóng thuyền'
+      'Nghề đan gùi',
+      'Nghề tạc tượng',
+      'Nghề dệt vải'
     ],
     correctIndex: 0,
     explanation: 'Nghề rèn gắn với việc chế tác công cụ lao động bằng kim loại ở một số nhóm người Xơ Đăng.',
@@ -534,9 +534,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Các nghi lễ truyền thống của người Xơ Đăng thường gắn với những mong ước nào?',
     options: [
       'Cầu mùa, cầu an và tạ ơn thần linh',
-      'Cầu chiến thắng trong các giải đấu thể thao',
-      'Cầu tàu thuyền ra khơi',
-      'Cầu thành công trong các cuộc thi hiện đại'
+      'Cầu săn bắt được nhiều muông thú trên rừng',
+      'Cầu bình an cho đàn trâu bò không bị dịch bệnh',
+      'Cầu cho bến nước của buôn làng luôn dồi dào'
     ],
     correctIndex: 0,
     explanation: 'Các nghi lễ truyền thống của người Xơ Đăng thường hướng đến cầu mùa, cầu an và tạ ơn thần linh.',
@@ -614,9 +614,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Hoạt động sản xuất nào có vai trò quan trọng trong đời sống truyền thống của người Hrê?',
     options: [
       'Trồng lúa nước',
-      'Đánh bắt cá biển xa bờ',
-      'Nuôi tuần lộc',
-      'Trồng cây trong nhà kính công nghiệp'
+      'Làm nương rẫy du canh vùng núi cao',
+      'Chăn thả gia súc du mục',
+      'Săn bắn và khai thác lâm thổ sản'
     ],
     correctIndex: 0,
     explanation: 'Trồng lúa nước là hoạt động sản xuất có vai trò quan trọng trong đời sống truyền thống của người Hrê.',
@@ -633,9 +633,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Kiểu nhà truyền thống của người Hrê được Bảo tàng Dân tộc học Việt Nam giới thiệu là gì?',
     options: [
       'Nhà sàn',
-      'Nhà nổi trên biển',
-      'Nhà mái vòm bằng đá',
-      'Nhà đào sâu dưới đất'
+      'Nhà trệt tường đất',
+      'Nhà nửa sàn nửa đất',
+      'Nhà vách nứa che tạm trên nương'
     ],
     correctIndex: 0,
     explanation: 'Bảo tàng Dân tộc học Việt Nam giới thiệu nhà sàn là kiểu nhà truyền thống của người Hrê.',
@@ -652,9 +652,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Nghề thủ công nào được ghi nhận là phát triển trong đời sống truyền thống của người Hrê?',
     options: [
       'Dệt vải và đan lát',
-      'Đóng tàu biển',
-      'Làm đồ thủy tinh công nghiệp',
-      'Chế tạo ô tô'
+      'Đẽo thuyền độc mộc và tạc tượng',
+      'Làm đồ gốm tráng men',
+      'Luyện kim đúc đồng'
     ],
     correctIndex: 0,
     explanation: 'Dệt vải và đan lát phát triển mạnh trong đời sống truyền thống của người Hrê.',
@@ -671,9 +671,9 @@ export const CHAPTER_QUESTIONS_PART_1: GameQuestion[] = [
     prompt: 'Trong âm nhạc truyền thống của người Hrê, loại nhạc cụ nào có vị trí quan trọng?',
     options: [
       'Cồng chiêng',
-      'Đàn piano',
-      'Kèn saxophone',
-      'Đàn guitar điện'
+      'Đàn T’rưng',
+      'Sáo Đinh Tút',
+      'Đàn Goong'
     ],
     correctIndex: 0,
     explanation: 'Cồng chiêng giữ vị trí quan trọng trong âm nhạc truyền thống của người Hrê.',

@@ -14,8 +14,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     options: [
       'Sông Đăk Bla',
       'Sông Trà Bồng',
-      'Sông Cửu Long',
-      'Sông Hồng'
+      'Sông Pô Kô',
+      'Sông Trà Khúc'
     ],
     correctIndex: 0,
     explanation:
@@ -33,9 +33,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     prompt: 'Lễ đâm trâu của người Ba Na gọi là gì?',
     options: [
       'Lễ Koh Kpo',
-      'Lễ Đua ghe Ngo',
-      'Lễ Katê',
-      'Lễ Lồng Tồng'
+      'Lễ Mừng lúa mới',
+      'Lễ Pơ-thi (bỏ mả)',
+      'Lễ cúng giọt nước'
     ],
     correctIndex: 0,
     explanation: 'Koh Kpo (lễ đâm trâu) là đại lễ tạ ơn thần linh nổi tiếng trong đời sống người Ba Na.',
@@ -52,9 +52,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     prompt: 'Người Ba Na cúng thần lúa để cầu điều gì?',
     options: [
       'Mùa màng bội thu',
-      'Đi đánh cá biển',
-      'Bỏ hoang nương rẫy',
-      'Đi buôn gỗ'
+      'Cầu cho đàn gia súc sinh sôi khỏe mạnh',
+      'Cầu cho thợ rèn đúc được nhiều giáo mác',
+      'Cầu cho chuyến đi săn thuận lợi'
     ],
     correctIndex: 0,
     explanation: 'Các lễ phát rẫy, trỉa hạt, lúa trổ đòng và mừng cơm mới đều cầu cho hạt lúa đầy kho.',
@@ -77,8 +77,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     options: [
       'Hình lưỡi rìu',
       'Hình mai rùa',
-      'Mái bằng ngói',
-      'Mái vòm kính'
+      'Mái bằng thấp trải dài',
+      'Mái vách dốc hình thuyền'
     ],
     correctIndex: 0,
     explanation: 'Nhà rông Ba Na nổi tiếng với mái lưỡi rìu cao 14–18 m ghép bằng mộng gỗ và dây mây.',
@@ -95,9 +95,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     prompt: 'Sau khi cưới, vợ chồng người Ba Na thường ở đâu?',
     options: [
       'Luân phiên hai bên nhà',
-      'Chỉ ở nhà chồng',
-      'Chỉ ở nhà vợ',
-      'Rời làng ngay'
+      'Chỉ ở vĩnh viễn nhà chồng',
+      'Chỉ ở vĩnh viễn nhà vợ',
+      'Dựng chòi sống biệt lập trong rừng'
     ],
     correctIndex: 0,
     explanation: 'Người Ba Na theo chế độ song hệ, tôn trọng hai bên nên đôi trẻ thường ở luân phiên trước khi ở riêng.',
@@ -114,9 +114,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     prompt: 'Đàn ông Ba Na thường đóng loại khố nào?',
     options: [
       'Khố chữ T',
-      'Khố dài hơn 6 m',
-      'Quần trắng rộng',
-      'Váy hoa văn'
+      'Khố dài quấn buông chân',
+      'Quần chàm dệt ống rộng',
+      'Váy hoa văn quấn tầng'
     ],
     correctIndex: 0,
     explanation: 'Trang phục nam Ba Na gồm áo chui đầu cổ xẻ cộc tay, khố chữ T và khăn quấn kiểu đầu rìu.',
@@ -133,9 +133,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     prompt: 'Váy truyền thống phụ nữ Ba Na có màu nền gì?',
     options: [
       'Màu đen',
-      'Màu trắng mộc',
-      'Màu xanh ngọc',
-      'Màu vàng rực'
+      'Màu trắng bông mộc',
+      'Màu đỏ tươi trơn',
+      'Màu vàng đất vỏ cây'
     ],
     correctIndex: 0,
     explanation: 'Phụ nữ Ba Na mặc áo chui đầu không xẻ cổ cùng váy quấn nền đen có các dải hoa văn ngang.',
@@ -152,9 +152,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     prompt: 'Lễ bỏ mả của người Ba Na có ý nghĩa gì?',
     options: [
       'Tiễn người mất, dứt tang',
-      'Bắt đầu trồng lúa',
-      'Xây kho thóc mới',
-      'Hội đua thuyền'
+      'Cầu mùa màng bội thu cho mùa rẫy',
+      'Lễ kết nghĩa anh em giữa các buôn làng',
+      'Lễ khánh thành nhà rông mới'
     ],
     correctIndex: 0,
     explanation: 'Sau lễ bỏ mả (Pơ-thi), gia đình Ba Na chính thức tiễn linh hồn người khuất về với tổ tiên và dứt tang.',
@@ -176,9 +176,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     },
     options: [
       'Nắm tay múa theo chiêng',
-      'Bật loa nhạc át chiêng',
-      'Cắt ngang hàng chiêng',
-      'Leo nóc nhà rông'
+      'Tách riêng một góc nhảy tự do',
+      'Đi ngược lại chiều di chuyển của vòng Xoang',
+      'Chen ngang hàng nghệ nhân đánh chiêng đi trước'
     ],
     correctIndex: 0,
     explanation: 'Bước chân đều nhịp và thái độ vui vẻ, tôn trọng người dẫn vòng thể hiện tinh thần đoàn kết.',
@@ -200,9 +200,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     },
     options: [
       'Đàn T’rưng',
-      'Đàn tranh',
-      'Đàn bầu',
-      'Kèn harmonica'
+      'Đàn Goong',
+      'Đàn K’lông pút',
+      'Đàn Bro'
     ],
     correctIndex: 0,
     explanation: 'Đàn T’rưng làm từ các ống tre nứa gõ vang tiếng suối reo là nhạc cụ tiêu biểu của người Ba Na.',
@@ -224,8 +224,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     options: [
       'Làng Le, xã Mô Rai',
       'Làng Đăk Mế, xã Bờ Y',
-      'Làng Teng, xã Ba Thành',
-      'Làng Kon Klor, phường Kon Tum'
+      'Làng Kon Klor, phường Kon Tum',
+      'Làng Vi Rơ Ngheo, xã Đăk Tăng'
     ],
     correctIndex: 0,
     explanation:
@@ -244,7 +244,7 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     options: [
       '639 người',
       '525 người',
-      '6.300 người',
+      '850 người',
       '1.460 người'
     ],
     correctIndex: 0,
@@ -263,8 +263,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     options: [
       'Môn – Khơ Me (Nam Á)',
       'Nam Đảo',
-      'Hán – Tạng',
-      'Thái – Ka Đai'
+      'Tày – Thái',
+      'H’Mông – Dao'
     ],
     correctIndex: 0,
     explanation: 'Tiếng Rơ Măm thuộc ngữ chi Bahnaric, ngữ tộc Môn – Khơ Me (ngữ hệ Nam Á).',
@@ -281,9 +281,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     prompt: 'Lễ hội lớn nhất trong năm của người Rơ Măm là lễ gì?',
     options: [
       'Lễ Mở cửa kho lúa',
-      'Lễ Đua ghe Ngo',
-      'Lễ hội Katê',
-      'Lễ Lồng Tồng'
+      'Lễ Đâm trâu tạ ơn (Koh Kpo)',
+      'Lễ Cúng bến nước buôn làng',
+      'Lễ Bỏ mả (Pơ-thi)'
     ],
     correctIndex: 0,
     explanation: 'Trong Lễ Mở cửa kho lúa, người Rơ Măm cài cành lá xanh, trứng gà và ghè rượu lên cửa kho để cầu mùa.',
@@ -300,9 +300,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     prompt: 'Người Rơ Măm cúng thần lúa vào lúc nào?',
     options: [
       'Khi trỉa giống, lúa đòng và trước thu hoạch',
-      'Chỉ sau khi bán hết thóc gạo',
-      'Chỉ giữa mùa khô chưa phát rẫy',
-      'Chỉ khi có khách phương xa đến'
+      'Chỉ cúng một lần sau khi gùi lúa vào kho',
+      'Chỉ cúng vào đầu mùa khô trước khi phát rẫy',
+      'Chỉ cúng trong dịp làm lễ bỏ mả của làng'
     ],
     correctIndex: 0,
     explanation: 'Lễ cúng thần lúa gắn với 3 mốc: trỉa giống, lúa lên đòng và trước ngày tuốt lúa.',
@@ -319,7 +319,7 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     prompt: 'Sau khi cưới, đôi trẻ Rơ Măm thường sống ở nhà vợ khoảng bao lâu?',
     options: [
       'Khoảng 4–5 năm',
-      'Không ở nhà vợ ngày nào',
+      'Khoảng 1–2 tháng rồi về hẳn nhà chồng',
       'Bắt buộc ra ở riêng ngay đêm cưới',
       'Ở nhà vợ trọn đời không về nhà chồng'
     ],
@@ -344,8 +344,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     options: [
       'Hướng vào sân chung quanh nhà rông',
       'Quay lưng lại với nhà rông',
-      'Xếp thẳng hàng dọc quốc lộ',
-      'Dựng tách biệt sâu trong rừng'
+      'Hướng đón dòng chảy của suối Le',
+      'Dựng tách biệt sâu trong rừng già'
     ],
     correctIndex: 0,
     explanation: 'Các nhà sàn dài xếp quây quanh nhà rông và mở cửa chính vào sân chung giữa làng.',
@@ -363,8 +363,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     options: [
       'Phía Tây làng',
       'Phía Đông làng',
-      'Ngay trước cửa nhà rông',
-      'Giữa khoảng sân chung'
+      'Phía Bắc ven suối',
+      'Phía Nam sườn đồi'
     ],
     correctIndex: 0,
     explanation: 'Người Rơ Măm đặt nghĩa địa ở phía Tây làng; lễ bỏ mả có 2 người đeo mặt nạ nhảy múa rồi treo lại trên nhà mồ.',
@@ -386,9 +386,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     },
     options: [
       'Trắng bông mộc điểm viền đỏ – đen',
-      'Đen tuyền phủ kín toàn bộ',
-      'Xanh lá neon rực rỡ',
-      'Cam đất pha vàng kim'
+      'Đen tuyền phủ kín điểm chỉ vàng',
+      'Đỏ sẫm nhuộm vỏ rễ cây rừng',
+      'Nâu đất mộc không dệt hoa văn'
     ],
     correctIndex: 0,
     explanation: 'Người Rơ Măm giữ sắc trắng mộc tự nhiên của sợi bông, điểm dải viền đỏ – đen giản dị.',
@@ -411,8 +411,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     options: [
       'Đã được bỏ để bảo vệ sức khỏe',
       'Vẫn bắt buộc với mọi thanh niên',
-      'Mới xuất hiện những năm gần đây',
-      'Chỉ dành cho khách du lịch'
+      'Chỉ còn thực hiện tượng trưng trong đại lễ',
+      'Chỉ áp dụng với người giữ chức già làng'
     ],
     correctIndex: 0,
     explanation: 'Xưa kia cưa răng là dấu mốc trưởng thành; ngày nay đồng bào đã tự giác bỏ tục này để giữ sức khỏe.',
@@ -433,9 +433,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     prompt: 'Người Gia Rai sống tập trung đông nhất ở tỉnh nào?',
     options: [
       'Tỉnh Gia Lai (và vùng Xã Ia Tơi – Xã Sa Thầy)',
-      'Vùng núi Hoàng Liên Sơn',
-      'Đồng bằng sông Cửu Long',
-      'Ven biển Nam Trung Bộ'
+      'Tỉnh Đắk Lắk và Lâm Đồng',
+      'Tỉnh Kon Tum và Quảng Ngãi',
+      'Tỉnh Đắk Nông và Bình Phước'
     ],
     correctIndex: 0,
     explanation:
@@ -472,9 +472,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     prompt: 'Từ "Yang" trong lễ hội của người Gia Rai nghĩa là gì?',
     options: [
       'Thần linh',
-      'Cái chiêng đồng',
-      'Ngôi nhà sàn',
-      'Sông Sê San'
+      'Tổ tiên dòng họ',
+      'Chủ buôn (già làng)',
+      'Cây nêu thiêng'
     ],
     correctIndex: 0,
     explanation: 'Các lễ mừng lúa mới, đâm trâu của người Gia Rai đều hướng đến tạ ơn thần linh (Yang).',
@@ -491,9 +491,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     prompt: 'Người Gia Rai cúng Thần Lúa (Yang Padai) để cầu gì?',
     options: [
       'Hạt lúa tốt tươi, mùa màng bội thu',
-      'Xin phép đi khai thác gỗ rừng',
-      'Bỏ trồng lúa rẫy hoàn toàn',
-      'Thay thế việc làm cỏ hằng ngày'
+      'Bảo vệ nguồn nước và bến nước đầu buôn',
+      'Cầu bình an cho đàn trâu bò và voi thuần dưỡng',
+      'Cầu may mắn trước mỗi chuyến săn thú rừng'
     ],
     correctIndex: 0,
     explanation: 'Người Gia Rai tin cây lúa có linh hồn nên cúng Thần Lúa từ lúc tra hạt đến lúc gặt về kho.',
@@ -511,8 +511,8 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     options: [
       'Nhà gái đi hỏi chồng',
       'Nhà trai đi hỏi vợ',
-      'Hai bên bốc thăm chọn ngày',
-      'Không cần lễ vật hay mai mối'
+      'Do già làng chỉ định ghép đôi',
+      'Đôi bên nhờ chủ tế làm mai mối cân bằng'
     ],
     correctIndex: 0,
     explanation: 'Do theo chế độ mẫu hệ, nhà gái Gia Rai chủ động đi hỏi chồng và đón chú rể về nhà vợ.',
@@ -534,9 +534,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     },
     options: [
       'Khi con gái lấy chồng',
-      'Khi mở cửa hàng ven đường',
-      'Khi mua thêm máy móc',
-      'Không bao giờ nối thêm gian'
+      'Khi kho thóc cũ đã chứa đầy ắp',
+      'Khi buôn làng tổ chức lễ hội mừng lúa mới',
+      'Khi có người trong gia đình làm già làng'
     ],
     correctIndex: 0,
     explanation: 'Theo chế độ mẫu hệ, mỗi khi con gái lập gia đình, ngôi nhà sàn dài lại được nối thêm một gian mới.',
@@ -572,9 +572,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     prompt: 'Lễ bỏ mả Pơ-thi của người Gia Rai gắn với công trình nào?',
     options: [
       'Nhà mồ và tượng gỗ',
-      'Cổng tam quan bằng gạch',
-      'Tháp chuông bê tông',
-      'Chợ phiên đầu làng'
+      'Cây nêu thiêng trước sân nhà rông',
+      'Bến nước thiêng của buôn làng',
+      'Kho thóc kiên cố dựng đầu làng'
     ],
     correctIndex: 0,
     explanation: 'Lễ Pơ-thi diễn ra quanh nhà mồ và tượng gỗ để tiễn người khuất về với tổ tiên, kết thúc tang chế.',
@@ -596,9 +596,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     },
     options: [
       'Dài hơn 6 m',
-      'Chỉ dài 1 m',
-      'Chỉ dài 2 m',
-      'Ngắn dưới 50 cm'
+      'Dài khoảng 3 đến 4 m',
+      'Dài khoảng 1,5 đến 2 m',
+      'Dài dưới 1 m'
     ],
     correctIndex: 0,
     explanation: 'Khố nam Gia Rai dài hơn 6 m hoa văn đỏ – đen, được quấn gọn nhiều vòng quanh hông và thả tà trước sau.',
@@ -620,9 +620,9 @@ export const CHAPTER_QUESTIONS_PART_2: GameQuestion[] = [
     },
     options: [
       'Chỉ quan sát, không tự ý gõ nghịch',
-      'Lấy que củi gõ thử cho vui',
-      'Tháo xuống mang ra sân chụp ảnh',
-      'Gõ thật mạnh để quay clip'
+      'Tự ý nhấc dùi gõ thử âm vang',
+      'Đổi chỗ treo các chiêng trong bộ',
+      'Tháo chiêng mang ra sân ngoài chụp ảnh'
     ],
     correctIndex: 0,
     explanation: 'Cồng chiêng là vật thiêng, chỉ diễn tấu trong dịp lễ trang trọng dưới sự cho phép của gia đình hoặc nghệ nhân.',

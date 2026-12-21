@@ -63,9 +63,9 @@ export const TIERED_QUIZ_QUESTIONS: GameQuestion[] = [
     "prompt": "Màu nền chính của thổ cẩm người Rơ Măm là gì?",
     "options": [
       "Màu trắng bông mộc",
-      "Màu đen tuyền kín thân",
-      "Màu xanh lá neon",
-      "Màu cam đất pha vàng"
+      "Màu đen chàm sẫm",
+      "Màu đỏ sẫm vỏ cây",
+      "Màu nâu đất mộc"
     ],
     "correctIndex": 0,
     "explanation": "Trang phục Rơ Măm Làng Le nổi tiếng với nền vải bông trắng mộc không nhuộm, điểm viền hoặc hoa văn hình học đỏ.",
@@ -82,9 +82,9 @@ export const TIERED_QUIZ_QUESTIONS: GameQuestion[] = [
     "prompt": "Cột kèo nhà rông Ba Na nối với nhau bằng gì?",
     "options": [
       "Mộng gỗ và dây mây",
-      "Đinh vít thép",
-      "Mối hàn điện",
-      "Keo công nghiệp"
+      "Chốt tre và nẹp nứa",
+      "Khung sắt bọc kẽm",
+      "Dây dù bện chặt"
     ],
     "correctIndex": 0,
     "explanation": "Kỹ thuật ghép mộng gỗ và buộc dây mây giúp mái nhà rông đàn hồi bền bỉ qua nhiều mùa gió mưa.",
@@ -101,9 +101,9 @@ export const TIERED_QUIZ_QUESTIONS: GameQuestion[] = [
     "prompt": "Nhà dài Gia Rai nối thêm gian mới khi nào?",
     "options": [
       "Khi con gái lập gia đình",
-      "Khi cất thêm máy móc",
-      "Khi nước sông dâng cao",
-      "Khi mở quán ven đường"
+      "Khi kho thóc rẫy đầy ắp",
+      "Khi con trai lớn dựng vợ",
+      "Khi già làng cho phép mở rộng"
     ],
     "correctIndex": 0,
     "explanation": "Nhà dài nối gian phản ánh cấu trúc gia đình mẫu hệ quây quần gắn bó qua các thế hệ của người Gia Rai.",
@@ -121,8 +121,8 @@ export const TIERED_QUIZ_QUESTIONS: GameQuestion[] = [
     "options": [
       "Sông Đăk Bla",
       "Sông Trà Bồng",
-      "Sông Vệ",
-      "Sông Thu Bồn"
+      "Sông Pô Kô",
+      "Sông Trà Khúc"
     ],
     "correctIndex": 0,
     "explanation": "Sông Đăk Bla chảy từ Đông sang Tây qua vùng Ba Na trước khi hợp dòng với Pô Kô hình thành sông Sê San.",
@@ -158,9 +158,9 @@ export const TIERED_QUIZ_QUESTIONS: GameQuestion[] = [
     "prompt": "Trong lễ hội Tây Quảng Ngãi, múa Xoang thường đi cùng nhạc cụ nào?",
     "options": [
       "Cồng chiêng",
-      "Đàn nhị",
-      "Đàn tranh",
-      "Kèn harmonica"
+      "Đàn T’rưng",
+      "Sáo Đinh Tút",
+      "Trống Hơ-gơr"
     ],
     "correctIndex": 0,
     "explanation": "Âm nhạc cồng chiêng và vũ điệu Xoang cộng sinh tự nhiên: tiếng chiêng cất lên gọi bước chân nhập vòng, biến lễ hội thành di sản sống.",
