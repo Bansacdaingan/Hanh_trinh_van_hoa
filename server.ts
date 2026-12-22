@@ -1644,6 +1644,27 @@ app.use('/api', (err: unknown, _req: Request, res: Response, _next: NextFunction
 });
 
 async function startServer(): Promise<void> {
+  app.get('/tong_hop_lenh_va_phan_hoi.docx', (_req, res, next) => {
+    const candidates = [
+      path.resolve(__dirname, 'public', 'tong_hop_lenh_va_phan_hoi.docx'),
+      path.resolve(__dirname, 'dist', 'tong_hop_lenh_va_phan_hoi.docx'),
+    ];
+    const filePath = candidates.find((candidate) => fs.existsSync(candidate));
+    if (!filePath) {
+      next();
+      return;
+    }
+    res.setHeader(
+      'Content-Type',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    );
+    res.setHeader(
+      'Content-Disposition',
+      'attachment; filename="tong_hop_lenh_va_phan_hoi.docx"'
+    );
+    res.sendFile(filePath);
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({

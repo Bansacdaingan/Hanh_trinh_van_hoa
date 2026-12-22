@@ -16,6 +16,9 @@ const EthnicFolkloreModal = lazy(() =>
 const EpicBook2DModal = lazy(() =>
   import('./components/EpicBook2DModal').then((m) => ({ default: m.EpicBook2DModal }))
 );
+const GameGuideModal = lazy(() =>
+  import('./components/GameGuideModal').then((m) => ({ default: m.GameGuideModal }))
+);
 
 import type { FolkloreFocusTab } from './components/EthnicFolkloreModal';
 import { ACHIEVEMENTS, GAME_QUESTIONS, TIERED_QUIZ_QUESTIONS } from './data/gameData';
@@ -172,6 +175,7 @@ export default function App() {
   }>({});
   const [epicBookOpen, setEpicBookOpen] = useState(false);
   const [epicBookEthnic, setEpicBookEthnic] = useState<EthnicGroupId | undefined>(undefined);
+  const [guideOpen, setGuideOpen] = useState(false);
 
   const [isMuted, setIsMuted] = useState(() => audioEngine.isMuted());
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -320,7 +324,8 @@ export default function App() {
     achievementsOpen ||
     campfireGameOpen ||
     folkloreOpen ||
-    epicBookOpen;
+    epicBookOpen ||
+    guideOpen;
   const allChaptersCompleted = progress.completedLocalityIds.length >= LOCALITIES.length;
 
   const gameFallback = (
@@ -352,6 +357,7 @@ export default function App() {
                 setConfirmReset(false);
                 setAchievementsOpen(true);
               }}
+              onOpenGuide={() => setGuideOpen(true)}
               onOpenFolklore={(ethnicId, focus) => {
                 setFolkloreTarget({ ethnicId, focus });
                 setFolkloreOpen(true);
@@ -598,6 +604,23 @@ export default function App() {
             </Suspense>
           )}
 
+          {guideOpen && (
+            <Suspense fallback={null}>
+              <GameGuideModal
+                open={guideOpen}
+                onClose={() => setGuideOpen(false)}
+                onStartJourney={() => {
+                  const nextLoc =
+                    LOCALITIES.find(
+                      (l) =>
+                        progress.unlockedLocalityIds.includes(l.id) &&
+                        !progress.completedLocalityIds.includes(l.id)
+                    ) || LOCALITIES[0];
+                  setJumpTargetId(nextLoc.id);
+                }}
+              />
+            </Suspense>
+          )}
         </div>
       </ErrorBoundary>
     </VisualEffectsProvider>

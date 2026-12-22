@@ -10,6 +10,7 @@ import {
   ChevronUp,
   EyeOff,
   Flame,
+  HelpCircle,
   LayoutGrid,
   Lock,
   Map as MapIcon,
@@ -119,6 +120,7 @@ interface CulturalGameShellProps {
   onRecordTieredResult: (earnedPoints: number, correctQuestionIds: string[]) => void;
   onOpenCampfireGame: () => void;
   onOpenAchievements: () => void;
+  onOpenGuide?: () => void;
   onOpenFolklore?: (ethnicId?: EthnicGroupId, focus?: FolkloreFocusTab) => void;
   onOpenEpicBook?: (ethnicId?: EthnicGroupId) => void;
 }
@@ -136,6 +138,7 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
   onRecordTieredResult,
   onOpenCampfireGame,
   onOpenAchievements,
+  onOpenGuide,
   onOpenFolklore,
   onOpenEpicBook
 }) => {
@@ -631,6 +634,18 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
             </span>
           </div>
 
+          {onOpenGuide && (
+            <button
+              type="button"
+              onClick={onOpenGuide}
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded border border-[#D97706]/45 bg-[#241E17] hover:bg-[#2F271E] text-xs font-medium text-[#FDE68A] cursor-pointer whitespace-nowrap min-h-[38px]"
+            >
+              <HelpCircle className="w-3.5 h-3.5 text-[#F59E0B]" />
+              <span className="hidden sm:inline">Hướng dẫn chơi</span>
+              <span className="sm:hidden">Hướng dẫn</span>
+            </button>
+          )}
+
           {onOpenFolklore && (
             <button
               type="button"
@@ -733,6 +748,17 @@ export const CulturalGameShell: React.FC<CulturalGameShellProps> = ({
                             ? `Tiếp tục: Chương 0${nextTargetLocality.chapterNumber}`
                             : 'Bắt đầu Chương 1'}
                         </button>
+
+                        {onOpenGuide && (
+                          <button
+                            type="button"
+                            onClick={onOpenGuide}
+                            className="inline-flex items-center gap-2 px-4 py-3 rounded-md border border-[#D97706]/55 bg-[#1C1917]/90 hover:bg-[#292524] text-[#FDE68A] text-sm font-medium cursor-pointer min-h-[44px] whitespace-nowrap shrink-0"
+                          >
+                            <HelpCircle className="w-4 h-4 text-[#F59E0B]" />
+                            Hướng dẫn chơi
+                          </button>
+                        )}
 
                         {progress.completedLocalityIds.length >= LOCALITIES.length && (
                           <>
